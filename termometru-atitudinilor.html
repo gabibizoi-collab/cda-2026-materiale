@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termometrul atitudinilor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Lato:wght@400;700&display=swap">
+<style>
+/* VOICE: atelier de workshop, cald și precis; o singură întrebare, un singur instrument.
+   IDEA: termometrul de laborator: sala își „ia temperatura” față de IA, în timp real.
+   PICTURE: un termometru mare, cu mercur care urcă (entuziasm) sau coboară (îngrijorare), cu reperul Nature 2026 gravat pe scală.
+   COLOUR and TYPE: fond alb cald, cerneală violet-închis; rece = teal, cald = teracotă, violet la mijloc; Oswald pentru cifre și titluri, Lato pentru text.
+   LAYOUT: ecran = termometru la stânga, cifre și cod QR la dreapta; telefon = o coloană cu trei butoane mari. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF7,#16131F);--panel:light-dark(#FFFEFC,#211C2E);--ink:light-dark(#1E1B2E,#F2EEF7);--soft:light-dark(#5A566B,#BDB6CF);
+--line:light-dark(#E6E2EE,#3A3350);--tube:light-dark(#F0EDF5,#2C263C);--violet:light-dark(#5B3FA0,#B9A3F0);
+--cold:#1F7A74;--mid:#5B3FA0;--hot:#C2553C;--neon:#E6F24A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Oswald,'Arial Narrow',Arial,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+[hidden]{display:none!important}
+.banner{background:var(--neon);color:#1E1B2E;padding:10px max(4vw,16px);font-size:15px}
+.wrap{padding:clamp(20px,3vw,48px) max(4vw,16px)}
+.demo{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
+.demo .phone{border:10px solid var(--ink);border-radius:36px;background:var(--panel)}
+.demo .screen{border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700}
+.btn:hover{border-color:var(--violet)}
+/* telefon */
+.vote{padding:28px 22px 26px;display:flex;flex-direction:column;gap:14px}
+.vote .eyebrow{font-size:14px;color:var(--violet);font-weight:700;margin:0}
+.vote h1{font-size:32px;margin:0 0 8px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 18px;border-radius:18px;border:3px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font-family:Oswald,Arial,sans-serif;font-size:26px;font-weight:600;transition:transform .15s,border-color .2s,background-color .2s}
+.choice small{display:block;font:15px/1.3 Lato,Arial,sans-serif;color:var(--soft)}
+.choice .dot{width:22px;height:22px;border-radius:50%;flex:none}
+.choice[data-v=pos] .dot{background:var(--hot)}.choice[data-v=neu] .dot{background:var(--mid)}.choice[data-v=neg] .dot{background:var(--cold)}
+.choice[aria-pressed=true]{border-color:var(--ink);background:light-dark(#F1EDF8,#2E2742)}
+.choice:active{transform:scale(.98)}
+.status{min-height:48px;margin:4px 0 0;color:var(--soft);font-size:16px}
+/* ecran */
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(20px,3vw,44px);align-items:stretch}
+.thermo{position:relative;height:clamp(420px,72vh,760px);display:flex;flex-direction:column;align-items:center}
+.scale{position:relative;flex:1;width:100%}
+.tube{position:absolute;left:50%;top:0;bottom:-6px;width:64px;margin-left:-32px;border-radius:32px 32px 0 0;background:var(--tube);border:3px solid var(--line);border-bottom:0;overflow:hidden}
+.merc{position:absolute;inset:0;background:linear-gradient(to top,var(--cold),var(--mid) 50%,var(--hot))}
+.cover{position:absolute;left:0;right:0;top:0;height:50%;background:var(--tube);transition:height 1.4s cubic-bezier(.2,.9,.25,1)}
+.bulb{width:124px;height:124px;border-radius:50%;border:3px solid var(--line);background:var(--mid);display:grid;place-items:center;color:#fff;font-family:Oswald,Arial,sans-serif;font-size:30px;font-weight:700;position:relative;z-index:1;transition:background-color 1.4s}
+.tick{position:absolute;left:0;right:0;height:0;border-top:2px dashed transparent}
+.tick span{position:absolute;top:-13px;font-size:15px;line-height:1.2;color:var(--soft);white-space:nowrap}
+.tick.l span{right:calc(50% + 44px);text-align:right}.tick.r span{left:calc(50% + 44px)}
+.tick.mark{border-top-color:var(--ink)}
+.tick.mark span{color:var(--ink);font-weight:700}
+.tick.mark::before{content:"";position:absolute;left:calc(50% - 40px);width:80px;top:-2px;border-top:3px solid var(--ink)}
+.tick.mark{border-top:0}
+.tick.morning::before{border-top-style:dotted}
+.info{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.stage{min-height:100vh}
+.overall{padding:clamp(28px,4vw,64px) clamp(20px,3vw,44px) clamp(40px,5vw,80px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.overall .rows,.overall .legend{max-width:1240px}
+.overall h2{font-size:clamp(28px,3vw,44px);margin:0}
+.cmp{margin:0;font-size:clamp(18px,1.6vw,24px);max-width:46em}
+.demo .stage{min-height:0}
+.info .eyebrow{margin:0;color:var(--violet);font-weight:700;font-size:16px}
+.info h2{font-size:clamp(30px,3.6vw,52px);margin:0}
+.temp{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.temp .num{font-size:clamp(96px,13vw,220px);font-weight:700;line-height:.95;font-variant-numeric:tabular-nums}
+.temp p{margin:0;color:var(--soft);font-size:18px;max-width:22em}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.row b{font-family:Oswald,Arial,sans-serif;font-size:22px;font-weight:600}
+.bars{display:grid;gap:4px}
+.bar{height:20px;border-radius:6px;background:var(--tube);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.2s cubic-bezier(.2,.9,.25,1)}
+.bar.nat i{opacity:.45}
+.row .pc{font-family:Oswald,Arial,sans-serif;font-size:22px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .pc small{display:block;font:13px Lato,Arial,sans-serif;color:var(--soft)}
+.legend{font-size:15px;color:var(--soft);margin:0}
+.legend a{color:var(--violet)}
+.join{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.qr{width:180px;height:180px;background:#fff;padding:10px;border-radius:12px;display:grid;place-items:center;color:#1E1B2E;font-size:13px;text-align:center}
+.qr img,.qr canvas{width:160px!important;height:160px!important}
+.join p{margin:0;font-size:18px}
+.join a{color:var(--violet);overflow-wrap:anywhere}
+details{font-size:15px;color:var(--soft)}
+details summary{cursor:pointer;min-height:32px}
+.adm{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.adm input{min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px}
+.src{font-size:14px;color:var(--soft);margin:0}
+.src a{color:var(--violet)}
+.liveVote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.liveVote .choice{min-height:64px;font-size:24px;padding:12px 16px}
+.live .info{gap:18px}
+.resetRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+#resetBtn.armed{border-color:var(--hot);color:var(--hot)}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.demo .phone{max-width:400px}}
+@media(max-width:700px){.resetRow{display:none}.stage{grid-template-columns:minmax(0,1fr);min-height:0}.thermo{height:380px}.info{order:-1}.liveVote{grid-template-columns:minmax(0,1fr)}.temp .num{font-size:88px}}
+@media(prefers-reduced-motion:reduce){.cover,.bar i,.bulb{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div id="layout">
+    <section class="phone" id="phoneBox">
+      <div class="vote">
+        <p class="eyebrow">Termometrul atitudinilor</p>
+        <h1 id="vQuestion">Per ansamblu, ce atitudine aveți față de IA?</h1>
+        <button class="choice" data-v="pos" aria-pressed="false"><span class="dot"></span><span>Pozitivă<small>mai degrabă entuziasm</small></span></button>
+        <button class="choice" data-v="neu" aria-pressed="false"><span class="dot"></span><span>Neutră<small>nici, nici; depinde</small></span></button>
+        <button class="choice" data-v="neg" aria-pressed="false"><span class="dot"></span><span>Negativă<small>mai degrabă îngrijorare</small></span></button>
+        <p class="status" id="vStatus" aria-live="polite">Alegeți o variantă. Votul este anonim și îl puteți schimba.</p>
+        <p class="src" id="vNet"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="screenBox">
+      <div class="stage">
+        <div class="thermo" aria-hidden="true">
+          <div class="scale" id="scale">
+            <div class="tube"><div class="merc"></div><div class="cover" id="cover"></div></div>
+            <div class="tick r" style="top:0"><span>Pozitiv</span></div>
+            <div class="tick r" style="top:50%"><span>Echilibru</span></div>
+            <div class="tick r" style="top:calc(100% - 2px)"><span>Negativ</span></div>
+            <div class="tick l mark" id="natMark"><span>Nature 2026</span></div>
+          </div>
+          <div class="bulb" id="bulb">IA</div>
+        </div>
+
+        <div class="info">
+          <p class="eyebrow">Termometrul atitudinilor</p>
+          <h2 id="sQuestion">Per ansamblu, ce atitudine aveți față de IA?</h2>
+          <div class="liveVote" id="liveVote">
+            <button class="choice" data-v="pos" aria-pressed="false"><span class="dot"></span><span>Pozitivă</span></button>
+            <button class="choice" data-v="neu" aria-pressed="false"><span class="dot"></span><span>Neutră</span></button>
+            <button class="choice" data-v="neg" aria-pressed="false"><span class="dot"></span><span>Negativă</span></button>
+          </div>
+          <p class="status" id="lStatus" aria-live="polite">Votați direct aici. Votul este anonim și îl puteți schimba.</p>
+          <div class="temp" aria-live="polite">
+            <span class="num" id="tempNum">—</span>
+            <p id="tempTxt">Așteptăm primele voturi…</p>
+          </div>
+          <p class="src" id="netStatus"></p>
+        </div>
+      </div>
+      <div class="overall">
+        <h2>Valorile per ansamblu</h2>
+        <p class="cmp" id="cmpTxt">Când sosesc voturile, aici apare comparația cu cercetătorii din sondajul Nature.</p>
+        <div class="rows" id="rows"></div>
+        <p class="legend"><a href="https://doi.org/10.1038/d41586-026-01690-7">Sondajul Nature 2026</a> (1.907 cercetători). Temperatura = % pozitivi − % negativi.</p>
+        <div class="resetRow"><button class="btn" id="resetBtn">Golește rezultatele</button><span class="src" id="resetMsg" aria-live="polite"></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="tools" id="demoTools" hidden>
+    <button class="btn" id="sim">Simulează 10 voturi</button>
+    <button class="btn" id="simReset">Golește demonstrația</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+/* Termometrul atitudinilor. Un singur fișier: se pune pe site și gata.
+   Adrese:
+     termometru.html           -> pagina live: termometru, butoane de vot și rezultate. Aceeași adresă
+                                  pe proiector și în codul QR pentru telefoane.
+     termometru.html#simulare  -> simularea: telefon + termometru, cu butonul „Simulează 10 voturi” (doar local)
+     termometru.html#ecran-2   -> o altă sesiune, cu voturi separate (merge orice număr 2–99)
+   Golirea voturilor: butonul „Golește rezultatele” de jos (apăsat de două ori) sau Shift + R de două ori.
+   Voturile circulă printr-un serviciu public gratuit (HiveMQ), fără cont. Sunt anonime:
+   se transmite doar un cod aleator al telefonului și varianta aleasă. */
+const LIVE = true;                                   // false = mod demonstrativ, fără internet
+const SALA = 'uvt-gg-termometru-7k2q9x';             // numele „camerei” de vot; lăsați-l așa
+const BROKER = 'wss://broker.hivemq.com:8884/mqtt';  // serviciul public prin care circulă voturile
+const NATURE = {pos:30, neu:22, neg:48};             // Basu (2026), Nature, doi:10.1038/d41586-026-01690-7
+
+const $ = id => document.getElementById(id);
+const OPTS = [['pos','Pozitivă','var(--hot)'],['neu','Neutră','var(--mid)'],['neg','Negativă','var(--cold)']];
+const VALID = ['pos','neu','neg'];
+const labels = {pos:'Pozitivă', neu:'Neutră', neg:'Negativă'};
+let mode = 'demo', runda = '1', shown = 0, client = null, pending = null, renderT = null, armed = false;
+const votes = {};   // runda -> {codTelefon: varianta}
+
+function readHash(){
+  const m = /^(ecran|vot|simulare)(?:-(\d{1,2}))?$/.exec(location.hash.slice(1));
+  mode = 'demo';
+  runda = m && m[2] ? m[2] : '1';
+}
+function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+let voterId = store('termo-id');
+if(!voterId || !/^[a-z0-9]+$/.test(voterId)){ voterId = Math.random().toString(36).slice(2, 12); store('termo-id', voterId); }
+function topic(r){ return 'termometru/' + SALA + '/r' + r + '/v'; }
+function net(t){ $('netStatus').textContent = t; $('vNet').textContent = t; }
+const on = () => LIVE && mode !== 'demo';   // #simulare rămâne locală; restul e live
+function say(t){ $('vStatus').textContent = t; $('lStatus').textContent = t; }
+
+/* ---------- legătura cu serviciul de vot ---------- */
+function connect(){
+  if(!on()) return;
+  if(!window.mqtt){ net('Nu s-a putut încărca legătura pentru vot. Verificați internetul și reîncărcați pagina.');
+    say('Pagina nu se poate conecta. Verificați internetul și reîncărcați.'); return; }
+  client = window.mqtt.connect(BROKER, {clientId: 'termo_' + voterId + '_' + Math.random().toString(36).slice(2, 6),
+    clean: true, connectTimeout: 8000, reconnectPeriod: 3000});
+  client.on('connect', () => {
+    net('Conectat · voturile apar în timp real');
+    client.subscribe(topic(runda) + '/+', {qos: 1});
+    if(pending){ send(pending); pending = null; }
+  });
+  client.on('reconnect', () => net('Reconectare…'));
+  client.on('offline', () => net('Fără conexiune, reîncerc…'));
+  client.on('message', (t, payload) => {
+    const parts = t.split('/'); const r = (parts[2] || '').slice(1), id = parts[4] || '', v = String(payload);
+    if(!/^\d{1,2}$/.test(r) || !/^[a-z0-9_]+$/i.test(id)) return;
+    const m = votes[r] || (votes[r] = {});
+    if(VALID.includes(v)) m[id] = v; else delete m[id];
+    clearTimeout(renderT); renderT = setTimeout(refresh, 250);
+  });
+}
+function send(v){
+  client.publish(topic(runda) + '/' + voterId, v, {qos: 1, retain: true}, err => {
+    if(err){ say('Votul nu a ajuns. Apăsați din nou.'); return; }
+    store('termo-vot-' + runda, v);
+    say('Mulțumim! Ați votat: ' + labels[v] + '. Puteți schimba votul oricând.');
+  });
+}
+
+/* ---------- mod demonstrativ ---------- */
+function demoLoad(r){ if(votes[r]) return votes[r]; let m = {}; try{ m = JSON.parse(store('termo-demo-' + r) || '{}') || {}; }catch(e){} return (votes[r] = m); }
+function demoSave(r){ store('termo-demo-' + r, JSON.stringify(votes[r] || {})); }
+
+/* ---------- vot ---------- */
+function markChoice(v){ document.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); }
+document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.v; markChoice(v);
+  if(!on()){ demoLoad(runda)[voterId] = v; demoSave(runda); store('termo-vot-' + runda, v);
+    say('Mulțumim! Ați votat: ' + labels[v] + '. Puteți schimba votul oricând.'); refresh(); return; }
+  say('Se trimite…');
+  if(client && client.connected) send(v); else { pending = v; say('Se conectează… votul pleacă imediat.'); }
+}));
+
+/* ---------- ecran ---------- */
+$('rows').innerHTML = OPTS.map(([k, name, col]) =>
+  '<div class="row"><b>' + name + '</b><div class="bars"><div class="bar"><i id="b-' + k + '" style="background:' + col + '"></i></div>' +
+  '<div class="bar nat"><i style="background:' + col + ';width:' + NATURE[k] + '%"></i></div></div>' +
+  '<span class="pc"><span id="p-' + k + '">0%</span><small>Nature: ' + NATURE[k] + '%</small></span></div>').join('');
+const natTemp = NATURE.pos - NATURE.neg;
+function fmt(t){ return (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°'; }
+function placeMark(el, t, label){ el.style.top = ((100 - t) / 2) + '%'; el.querySelector('span').textContent = label + ' · ' + fmt(t); }
+placeMark($('natMark'), natTemp, 'Nature 2026');
+function mix(a, b, f){ const p = s => [1,3,5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b);
+  return 'rgb(' + A.map((x, i) => Math.round(x + (B[i] - x) * f)).join(',') + ')'; }
+function tempColor(t){ return t >= 0 ? mix('#5B3FA0', '#C2553C', t / 100) : mix('#5B3FA0', '#1F7A74', -t / 100); }
+function count(m){ const c = {pos:0, neu:0, neg:0}; for(const k in (m || {})){ if(m[k] in c) c[m[k]]++; } c.total = c.pos + c.neu + c.neg; return c; }
+function tempOf(c){ return Math.round((c.pos - c.neg) * 100 / c.total); }
+function countUp(to){
+  const from = shown, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1200;
+  const step = now => { const f = dur ? Math.min(1, (now - t0) / dur) : 1; const e = 1 - Math.pow(1 - f, 3);
+    shown = Math.round(from + (to - from) * e); $('tempNum').textContent = fmt(shown); if(f < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function refresh(){
+  const c = count(votes[runda]), n = c.total, pct = k => n ? Math.round(c[k] * 100 / n) : 0;
+  for(const [k] of OPTS){ $('b-' + k).style.width = pct(k) + '%'; $('p-' + k).textContent = pct(k) + '%'; }
+  if(!n){ $('cover').style.height = '50%'; $('bulb').style.backgroundColor = '#5B3FA0'; $('tempNum').textContent = '—'; shown = 0;
+    $('tempTxt').textContent = 'Așteptăm primele voturi…';
+    $('cmpTxt').textContent = 'Când sosesc voturile, aici apare comparația cu cercetătorii din sondajul Nature.'; return; }
+  const t = tempOf(c);
+  $('cover').style.height = ((100 - t) / 2) + '%';
+  $('bulb').style.backgroundColor = tempColor(t);
+  countUp(t);
+  const cmp = t > natTemp ? 'mai „caldă” decât' : t < natTemp ? 'mai „rece” decât' : 'la fel ca';
+  const r = n % 100, nv = n === 1 ? '1 vot' : (r >= 1 && r < 20 ? n + ' voturi' : n + ' de voturi');
+  $('tempTxt').textContent = nv;
+  $('cmpTxt').textContent = 'Sala are ' + fmt(t) + ' (' + nv + '), deci este ' + cmp + ' cercetătorii din sondajul Nature (' + fmt(natTemp) + ').';
+}
+
+function clearRound(){
+  const m = votes[runda] || {};
+  if(on() && client && client.connected){ Object.keys(m).forEach(id => client.publish(topic(runda) + '/' + id, '', {qos: 1, retain: true})); }
+  votes[runda] = {}; if(!on()) demoSave(runda);
+  store('termo-vot-' + runda, ''); markChoice(''); say('Votați direct aici. Votul este anonim și îl puteți schimba.'); refresh();
+}
+/* golirea voturilor: Shift + R de două ori la rând, pe ecran */
+let lastR = 0;
+addEventListener('keydown', e => {
+  if(!e.shiftKey || e.key.toLowerCase() !== 'r') return;
+  const now = Date.now();
+  if(now - lastR < 3000){ lastR = 0; clearRound(); net('Voturile au fost golite.'); }
+  else { lastR = now; net('Apăsați încă o dată Shift + R ca să goliți voturile.'); }
+});
+$('sim').addEventListener('click', () => {
+  const m = demoLoad(runda);
+  for(let i = 0; i < 10; i++){ const r = Math.random(); m['sim' + Math.random().toString(36).slice(2, 9)] = r < .3 ? 'pos' : r < .52 ? 'neu' : 'neg'; }
+  demoSave(runda); refresh();
+});
+$('simReset').addEventListener('click', clearRound);
+$('resetBtn').addEventListener('click', () => {
+  const btn = $('resetBtn');
+  if(!armed){ armed = true; btn.classList.add('armed'); btn.textContent = 'Sigur? Apăsați încă o dată';
+    setTimeout(() => { armed = false; btn.classList.remove('armed'); btn.textContent = 'Golește rezultatele'; }, 4000); return; }
+  armed = false; btn.classList.remove('armed'); btn.textContent = 'Golește rezultatele';
+  clearRound(); $('resetMsg').textContent = 'Rezultatele au fost golite. Termometrul e gata pentru o nouă votare.';
+  setTimeout(() => { $('resetMsg').textContent = ''; }, 6000);
+});
+
+/* ---------- vederi ---------- */
+function apply(){
+  readHash();
+  $('demoTools').hidden = mode !== 'demo';
+  $('layout').className = mode === 'demo' ? 'demo' : '';
+  $('phoneBox').hidden = mode !== 'demo'; $('liveVote').hidden = mode === 'demo'; $('lStatus').hidden = mode === 'demo';
+  $('app').style.padding = mode === 'demo' ? '' : '0';
+  document.body.classList.toggle('live', mode !== 'demo');
+  markChoice(store('termo-vot-' + runda));
+  for(const k in votes) delete votes[k];
+  if(!on()) demoLoad(runda);
+  refresh();
+  if(client){ client.end(true); client = null; }
+  connect();
+}
+addEventListener('hashchange', apply);
+apply();
+}
+</script>
+</body>
+</html>

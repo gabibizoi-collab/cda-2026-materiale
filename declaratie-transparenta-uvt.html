@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declarație de transparență academică · UVT - FPSE</title>
+<style>
+  :root{
+    --bg:#f7f1e8; --card:#fdfaf4; --ink:#2f2820; --muted:#6b5d4a;
+    --faint:#8a7d6a; --border:#e4d9c6; --rule:#ece3d4;
+    --sage:#6f7d52; --clay:#b06a44; --ochre:#a9762e; --taupe:#8a7d6a;
+    --serif:Cambria,Georgia,'Times New Roman',serif;
+    --sans:Calibri,'Segoe UI',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+  header.site{border-bottom:1px solid var(--rule);padding-bottom:26px;margin-bottom:8px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:600;margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,42px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+  .lede{font-family:var(--serif);font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:60ch;margin:0}
+  nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:30px 0 26px;border-bottom:1px solid var(--rule)}
+  nav.tabs button{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted);background:none;border:none;padding:11px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{color:var(--clay);border-bottom-color:var(--clay)}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .layout{display:grid;grid-template-columns:1fr;gap:30px}
+  @media(min-width:880px){.layout{grid-template-columns:1.15fr .85fr;align-items:start}}
+
+  h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+  .section-note{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:54ch}
+
+  label.field{display:block;margin-bottom:22px}
+  label.field span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px}
+  input[type=text]{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 13px}
+  input[type=text]:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(176,106,68,.12)}
+  select{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 11px;cursor:pointer}
+  select:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(176,106,68,.12)}
+
+  .modebar{margin-bottom:24px}
+  .modebar-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+  .segmented{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+  .segmented button{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);background:#fff;border:none;padding:10px 18px;cursor:pointer;transition:all .14s}
+  .segmented button+button{border-left:1px solid var(--border)}
+  .segmented button.active{background:var(--clay);color:#fff}
+  .modebar-note{font-size:12.5px;color:var(--faint);margin:9px 0 0;line-height:1.5}
+
+  .author-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 18px 2px;margin-bottom:22px}
+  .author-box .box-title{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 14px}
+  .author-box .field{margin-bottom:16px}
+  .author-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  @media(max-width:520px){.author-grid{grid-template-columns:1fr 1fr}}
+
+  .cat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 18px 16px;margin-bottom:16px}
+  .cat-head{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+  .cat-ico{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--border)}
+  .cat-title{font-family:var(--serif);font-size:17px;font-weight:600}
+  .cat-sub{font-size:12.5px;color:var(--faint);margin:0 0 13px 45px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{font-family:var(--sans);font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .14s;text-align:left}
+  .opt:hover{border-color:var(--faint)}
+  .opt[aria-pressed="true"]{color:#fff;border-color:transparent;font-weight:600}
+  .opt small{display:block;font-weight:400;opacity:.85;font-size:11px;margin-top:1px}
+  .opt-off{margin-left:auto;align-self:center;font-size:12px;color:var(--faint);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .opt-off:hover{color:var(--clay)}
+  .ai-extra{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);display:none}
+  .ai-extra.show{display:block}
+  .ai-extra label.field{margin-bottom:14px}
+  .ai-extra select{margin-bottom:6px}
+  .sublabel{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin:16px 0 8px}
+  .privacy-group{background:#fbf8f2;border:1px solid var(--border);border-radius:9px;padding:13px 13px 1px;margin-top:8px}
+  .privacy-group .pg-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 10px}
+  .checklist{display:flex;flex-direction:column;gap:7px}
+  .checkitem{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 12px}
+  .checkitem:hover{border-color:var(--faint)}
+  .checkitem input{margin:2px 0 0;flex:none;accent-color:var(--clay)}
+  .checkitem b{font-weight:600}
+  .checkitem em{font-style:normal;color:var(--faint);font-size:11.5px;display:block;margin-top:1px}
+  .role-wrap{display:flex;flex-direction:column;gap:6px}
+  .role-desc{width:100%}
+
+  .preview-wrap{position:sticky;top:20px}
+  .preview-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px;min-height:120px}
+  #preview{padding:18px}
+  .empty{color:var(--faint);font-size:13.5px;text-align:center;padding:34px 18px;font-style:italic}
+  .warn{background:#fdf6e9;border:1px solid #e9d9b5;border-left:4px solid var(--ochre);border-radius:9px;padding:11px 14px;margin-top:14px;font-size:12.5px;color:#7a5e2a;line-height:1.5}
+  .warn strong{color:#6a4f1f}
+  .warn ul{margin:5px 0 0;padding-left:18px}
+  .warn li{margin-bottom:3px}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .btn{font-family:var(--sans);font-size:13px;font-weight:600;border-radius:9px;padding:10px 15px;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--ink);transition:all .14s}
+  .btn:hover{border-color:var(--faint)}
+  .btn.primary{background:var(--clay);border-color:var(--clay);color:#fff}
+  .btn.primary:hover{background:#9a5b39}
+  .btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+  .btn.ghost:hover{color:var(--clay)}
+  .hint{font-size:12px;color:var(--faint);margin:13px 0 0;line-height:1.5}
+
+  .text-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:20px}
+  .text-card .tc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .text-card h3{font-family:var(--serif);font-size:16px;font-weight:600;margin:0}
+  .text-card .regen{font-size:12px;color:var(--clay);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .text-card textarea{width:100%;min-height:170px;font-family:var(--serif);font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--border);border-radius:9px;padding:12px;resize:vertical;line-height:1.55}
+  .text-card textarea:focus{outline:none;border-color:var(--clay)}
+
+  .ref-group{margin-bottom:30px}
+  .ref-group h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  .ref-group .rg-sub{font-size:13px;color:var(--muted);margin:0 0 15px}
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px}
+  .ref-item{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:15px}
+  .ref-item .b-row{margin-bottom:9px}
+  .ref-item .b-desc{font-size:12.5px;color:var(--muted);margin:0 0 11px;line-height:1.45}
+  .svgbtn{font-size:11.5px;font-weight:600;color:var(--muted);background:none;border:1px solid var(--border);border-radius:7px;padding:5px 10px;cursor:pointer}
+  .svgbtn:hover{color:var(--clay);border-color:var(--clay)}
+
+  .how{max-width:72ch}
+  .how h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:26px 0 4px}
+  .how p{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+  .how ol{color:var(--ink);font-size:14.5px;padding-left:22px;margin:0 0 14px}
+  .how ol li{margin-bottom:7px}
+  .how code{background:#efe7d8;border-radius:5px;padding:1px 6px;font-size:13px;font-family:'SF Mono',Menlo,Consolas,monospace}
+  .callout{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--ochre);border-radius:9px;padding:14px 17px;font-size:13.5px;color:var(--muted);margin:18px 0}
+
+  footer.site{margin-top:46px;border-top:1px solid var(--rule);padding-top:22px;font-size:12.5px;color:var(--faint);line-height:1.6}
+  footer.site a{color:var(--clay);text-decoration:none}
+  footer.site a:hover{text-decoration:underline}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:all .25s;z-index:200}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(47,40,32,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{background:var(--bg);border:1px solid var(--border);border-radius:16px;max-width:540px;width:100%;max-height:88vh;overflow:auto;padding:24px 24px 22px;box-shadow:0 24px 70px rgba(0,0,0,.32)}
+  .modal h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 4px}
+  .modal .m-sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+  .modal .save-img{display:block;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin:0 0 10px}
+  .modal .save-hint{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-left:4px solid var(--sage);border-radius:8px;padding:11px 13px;margin:0 0 14px;line-height:1.5}
+  .modal textarea{width:100%;min-height:120px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:9px;padding:11px;resize:vertical;line-height:1.45}
+  .modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <p class="eyebrow">UVT - FPSE · Integritate academică</p>
+    <h1>Declarație de transparență academică</h1>
+    <p class="lede">Construiește o declarație prin care arăți transparent cum ți-ai realizat lucrarea: surse, colaborare, utilizarea instrumentelor AI și formatul. Primești un set de pictograme și o declarație în format text, pe care le poți insera în lucrare, în Word, Google Docs sau pe platforma cursului.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="build">Construiește setul</button>
+    <button role="tab" aria-selected="false" data-tab="ref">Referință pictograme</button>
+    <button role="tab" aria-selected="false" data-tab="how">Cum se folosește</button>
+  </nav>
+
+  <!-- BUILD -->
+  <section class="panel active" id="panel-build">
+    <div class="layout">
+      <div>
+        <h2>Completează datele și alege ce se aplică</h2>
+        <p class="section-note">Alege tipul de lucrare, introdu datele autorului, apoi selectează pentru fiecare categorie situația care corespunde realității. Declararea descrie utilizarea; nu echivalează cu o permisiune de a folosi AI.</p>
+
+        <div class="modebar">
+          <span class="modebar-label">Tip de lucrare</span>
+          <div class="segmented" id="modeSeg">
+            <button data-mode="course" class="active">Curs / eseu</button>
+            <button data-mode="research">Cercetare / disertație</button>
+          </div>
+          <p class="modebar-note" id="modeNote">Mod simplu: activități uzuale de AI pentru teme și eseuri.</p>
+        </div>
+
+        <div class="author-box">
+          <p class="box-title">Date despre autor(i)</p>
+          <label class="field">
+            <span>Nume student / colegi</span>
+            <input type="text" id="auNume" placeholder="ex. Popescu Ana, Ionescu Mihai">
+          </label>
+          <div class="author-grid">
+            <label class="field"><span>Specializare</span><input type="text" id="auSpec" placeholder="ex. Psihologie"></label>
+            <label class="field"><span>An</span><input type="text" id="auAn" placeholder="ex. II"></label>
+            <label class="field"><span>Grupă</span><input type="text" id="auGrupa" placeholder="ex. 3"></label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Numele lucrării / activității (opțional)</span>
+          <input type="text" id="workName" placeholder="ex. Eseu — Etică în era inteligenței artificiale">
+        </label>
+
+        <div id="cats"></div>
+
+        <div class="cat" id="attestBox">
+          <div class="cat-head"><span class="cat-ico" id="attIco"></span><span class="cat-title">Verificare și responsabilitate</span></div>
+          <p class="cat-sub">Bifează doar ce ai realizat efectiv. Acestea devin afirmații în declarație.</p>
+          <div class="checklist">
+            <label class="checkitem"><input type="checkbox" data-att="reviewed"><span><b>Am analizat output-ul AI înainte de a-l folosi.</b></span></label>
+            <label class="checkitem"><input type="checkbox" data-att="verified"><span><b>Am verificat afirmațiile factuale și referințele</b><em>față de sursele originale.</em></span></label>
+            <label class="checkitem"><input type="checkbox" data-att="complete"><span><b>Această declarație include toată utilizarea AI relevantă</b><em>pentru această lucrare.</em></span></label>
+            <label class="checkitem"><input type="checkbox" data-att="resp"><span><b>Îmi asum responsabilitatea pentru acuratețea și integritatea lucrării.</b></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <h2 style="margin-bottom:12px">Previzualizare</h2>
+        <div class="preview-card">
+          <div id="preview"><div class="empty">Selectează cel puțin o opțiune pentru a genera declarația.</div></div>
+        </div>
+        <div id="warnings"></div>
+        <div class="actions">
+          <button class="btn primary" id="copyBtn">Copiază pictograme (HTML)</button>
+          <button class="btn" id="dlHtml">Salvează ca .html</button>
+          <button class="btn" id="dlPng">Salvează imagine (PNG)</button>
+          <button class="btn ghost" id="resetBtn">Resetează</button>
+        </div>
+        <p class="hint">Pictogramele folosesc doar SVG și stiluri „inline”, fără scripturi sau fișiere externe, astfel încât rezistă filtrelor editoarelor LMS. Pentru Word sau Google Docs, salvează imaginea PNG. Declarația în format text (mai jos) este utilă când profesorul cere o formulare scrisă.</p>
+
+        <div class="text-card" id="textCard" style="display:none">
+          <div class="tc-head">
+            <h3>Declarație în format text</h3>
+            <button class="regen" id="regenBtn">Regenerează din răspunsuri</button>
+          </div>
+          <textarea id="stmtText" spellcheck="false"></textarea>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn primary" id="copyText">Copiază textul</button>
+            <button class="btn" id="dlText">Salvează .txt</button>
+          </div>
+          <p class="hint">Poți edita liber textul înainte de a-l copia. „Regenerează” îl reconstruiește din selecțiile curente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="panel" id="panel-ref">
+    <h2>Referință completă</h2>
+    <p class="section-note">Toate categoriile și stările posibile. Apasă <strong>Salvează SVG</strong> pe orice pictogramă pentru un fișier scalabil, util în slide-uri, fișe sau materiale tipărite.</p>
+    <div id="refContent"></div>
+  </section>
+
+  <!-- HOW TO -->
+  <section class="panel" id="panel-how">
+    <div class="how">
+      <h2>Cum incluzi declarația în lucrare</h2>
+
+      <h3>Tipul de lucrare</h3>
+      <p>Folosește modul <strong>Curs / eseu</strong> pentru teme obișnuite: activități uzuale de AI. Folosește <strong>Cercetare / disertație</strong> pentru lucrări empirice (licență, disertație, articole), unde poți detalia rolul AI pe etapele cercetării, aliniat AID Framework.</p>
+
+      <h3>Varianta A · Word (.docx)</h3>
+      <ol>
+        <li>Completează datele și construiește setul, apoi apasă <strong>Salvează imagine (PNG)</strong>, ori copiază <strong>Declarația în format text</strong>.</li>
+        <li>Salvează imaginea (click dreapta → <em>Salvează imaginea ca…</em>, sau apăsare lungă pe mobil).</li>
+        <li>În Word: <code>Insert → Pictures → This Device</code> pentru imagine, sau lipește textul. Pentru lucrările de cercetare, declarația text se așază la final, ca o secțiune de mulțumiri.</li>
+      </ol>
+
+      <h3>Varianta B · Google Docs</h3>
+      <ol>
+        <li>Salvează imaginea PNG sau copiază textul declarației.</li>
+        <li>Pentru imagine: <code>Insert → Image → Upload from computer</code>.</li>
+        <li>Fixează declarația în zona corespunzătoare a lucrării.</li>
+      </ol>
+
+      <h3>Varianta C · Platformă LMS (Moodle, Blackboard etc.)</h3>
+      <ol>
+        <li>Apasă <strong>Copiază pictograme (HTML)</strong>.</li>
+        <li>În editorul platformei, deschide vizualizarea cod-sursă (butonul <code>&lt;/&gt;</code> sau „HTML”).</li>
+        <li>Lipește fragmentul și salvează; pictogramele apar direct în pagină.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>Declararea nu înseamnă permisiune.</strong> Conform Regulamentului UVT, lucrările nu pot fi generate integral cu instrumente de inteligență artificială, cu excepția cazurilor permise explicit de cadrul didactic prin fișa disciplinei. Verifică întotdeauna ce este permis; dacă regulile nu sunt clare, întreabă profesorul. <strong>Confidențialitate:</strong> nu partaja date personale sau sensibile cu instrumente AI publice; pentru date neanonimizate folosește, acolo unde există, o instanță instituțională protejată.
+      </div>
+
+      <h3>De ce contează</h3>
+      <p>Declararea transparentă a modului în care ai lucrat reflectă principiile integrității academice (originalitate, onestitate, transparență) și te protejează arătând clar ce contribuție este a ta și unde ai folosit sprijin (surse, colegi sau instrumente AI). Atestările pe care le bifezi transformă declarația într-un angajament asumat.</p>
+    </div>
+  </section>
+
+  <footer class="site">
+    Nivelurile de utilizare AI urmează <strong>AI Assessment Scale (AIAS)</strong>, de Perkins, Furze, Roe și MacVaugh, sub licență <a href="https://aiassessmentscale.com/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Secțiunea de confidențialitate, metadatele instrumentului și rolurile de cercetare sunt inspirate din <a href="https://aidframework.org/" target="_blank" rel="noopener">AID Framework</a> (Weaver, 2024), la rândul său adaptat după taxonomia CRediT.<br>
+    Declarația se aliniază <strong>Regulamentului privind utilizarea instrumentelor de inteligență artificială generativă în procesul educațional la UVT</strong> și Ghidului de conduită pentru studenți. Vezi <a href="https://www.uvt.ro/educatie/info-studenti-proces-educational/regulamente-metodologii-si-proceduri/" target="_blank" rel="noopener">regulamentele UVT pentru studenți</a> și <a href="https://www.uvt.ro/wp-content/uploads/2026/01/Anexa-1.-Regulament-privind-utilizarea-AI-in-educatie-la-UVT.pdf" target="_blank" rel="noopener">textul regulamentului (PDF)</a>.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<script>
+const ICON = {
+  book:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.6a4 4 0 0 1 0 7.75"/>',
+  spark:'<path d="M12 2.5l2.3 6.9 6.9 2.6-6.9 2.6L12 21.5l-2.3-6.9L2.8 12l6.9-2.6z"/>',
+  layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+  check:'<path d="M21.5 11.1V12a9.5 9.5 0 1 1-5.6-8.7"/><path d="M21.5 4.5 12 14l-2.8-2.8"/>',
+  lock:'<rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'
+};
+function svg(path,color,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';}
+document.getElementById('attIco').innerHTML=svg(ICON.check,'#6f7d52',19);
+
+const CATS = [
+  { id:'surse', title:'Surse și citare', icon:'book', color:'#6f7d52', sub:'Cum ai folosit sursele bibliografice.',
+    opts:[
+      {id:'fara', label:'Fără surse externe', desc:'Lucrarea nu folosește surse externe.', st:'Lucrarea nu folosește surse externe.'},
+      {id:'citate', label:'Surse citate integral', desc:'Toate sursele sunt citate conform stilului cerut.', st:'Toate sursele utilizate sunt citate integral, conform stilului cerut.'},
+      {id:'parafrazare', label:'Parafrazare cu atribuire', desc:'Ideile preluate sunt parafrazate și atribuite.', st:'Ideile preluate sunt parafrazate și atribuite surselor corespunzătoare.'}
+    ]},
+  { id:'colaborare', title:'Colaborare', icon:'users', color:'#b06a44', sub:'Cât din lucrare este contribuția ta directă.',
+    opts:[
+      {id:'individual', label:'Lucrare individuală', desc:'Realizată integral de mine.', st:'Lucrarea a fost realizată individual.'},
+      {id:'punctual', label:'Colaborare punctuală', desc:'Discuții și feedback cu colegi, redactare proprie.', st:'Am beneficiat de discuții și feedback din partea colegilor, însă redactarea îmi aparține.'},
+      {id:'echipa', label:'Lucru în echipă', desc:'Realizată împreună cu colegii.', st:'Lucrarea a fost realizată în echipă, împreună cu colegii.'}
+    ]},
+  { id:'ai', title:'Utilizare AI', icon:'spark', color:'#a9762e', sub:'Nivel conform AI Assessment Scale (AIAS).',
+    opts:[
+      {id:'l1', label:'Nivel 1 · Fără AI', short:'fără AI', desc:'Lucrarea este realizată integral fără asistență AI.'},
+      {id:'l2', label:'Nivel 2 · AI pentru planificare', short:'AI pentru planificare', desc:'AI folosit pentru idei, planificare și structurare; conținutul final îmi aparține.'},
+      {id:'l3', label:'Nivel 3 · AI colaborativ', short:'AI colaborativ', desc:'AI folosit pentru editare, feedback și reformulare, cu contribuție umană substanțială.'},
+      {id:'l4', label:'Nivel 4 · AI complet', short:'AI complet', desc:'AI folosit pentru părți semnificative ale lucrării, sub supervizare critică.'},
+      {id:'l5', label:'Nivel 5 · Explorare AI', short:'explorare AI', desc:'AI folosit creativ pe tot parcursul, putând depăși cerința inițială.'}
+    ]},
+  { id:'format', title:'Format și structură', icon:'layout', color:'#8a7d6a', sub:'Cum a fost organizată lucrarea.',
+    opts:[
+      {id:'proprie', label:'Structură proprie', desc:'Organizarea și formatul sunt alese de mine.', st:'Organizarea și formatul lucrării îmi aparțin.'},
+      {id:'sablon', label:'Șablon impus', desc:'Am respectat un șablon sau format cerut.', st:'Am respectat un șablon/format impus.'}
+    ]}
+];
+
+const AI_ACTIVITIES=[
+  {id:'brainstorm', label:'Brainstorming / explorarea ideilor', st:'explorarea ideilor'},
+  {id:'plan', label:'Structurare / plan', st:'structurarea lucrării'},
+  {id:'revizuire', label:'Revizuirea propriului text (claritate, gramatică, stil)', st:'revizuirea propriului text'},
+  {id:'surse', label:'Găsirea / înțelegerea surselor', st:'identificarea și înțelegerea surselor'},
+  {id:'redactare', label:'Redactare de text nou', st:'redactarea de text nou'},
+  {id:'traducere', label:'Traducere între limbi', st:'traducerea unor pasaje'},
+  {id:'explicare', label:'Explicarea conceptelor / exersare', st:'explicarea conceptelor și exersare'}
+];
+const RESEARCH_ROLES=[
+  {id:'conceptualizare', label:'Conceptualizare', hint:'ideea și întrebările de cercetare'},
+  {id:'metodologie', label:'Metodologie', hint:'designul studiului'},
+  {id:'info', label:'Colectarea informației', hint:'identificarea literaturii relevante'},
+  {id:'metoda_date', label:'Metoda de colectare a datelor', hint:'instrumente sau software'},
+  {id:'executie', label:'Execuție', hint:'conducerea procedurilor (ex. web scraping)'},
+  {id:'curare', label:'Curarea datelor', hint:'organizarea și gestionarea datelor'},
+  {id:'analiza', label:'Analiza datelor', hint:'analize statistice, text etc.'},
+  {id:'interpretare', label:'Interpretare', hint:'sintetizare, concluzii'},
+  {id:'vizualizare', label:'Vizualizare', hint:'grafice și reprezentări'},
+  {id:'redactare_edit', label:'Redactare: revizuire și editare', hint:'editarea manuscrisului'},
+  {id:'traducere_r', label:'Redactare: traducere', hint:'traducerea textului'},
+  {id:'administrare', label:'Administrarea proiectului', hint:'termene, buget, comunicare'}
+];
+const EXTENT=[['','Alege (opțional)'],['planning','Doar planificare'],['sections','Părți selectate'],['throughout','Pe tot parcursul'],['none','Niciun output generat păstrat']];
+const EXTENT_ST={planning:'doar în etapa de planificare',sections:'în părți selectate ale lucrării',throughout:'pe tot parcursul lucrării',none:'fără păstrarea vreunui output generat'};
+const OUTPUT=[['','Alege (opțional)'],['considered','Am luat în considerare sugestiile, fără a păstra conținut generat'],['adapted','Am adaptat o parte din conținutul generat'],['included','Am inclus conținut generat fără modificări']];
+const OUTPUT_ST={considered:'Am luat în considerare sugestiile AI, fără a păstra conținut generat.',adapted:'Am adaptat o parte din conținutul generat de AI pentru forma finală.',included:'Am inclus conținut generat de AI fără modificări.'};
+const PERM=[['','Alege'],['unknown','Nu sunt sigur(ă)'],['yes','Da, fișa disciplinei permite aceste utilizări'],['no','Nu, o parte nu este permisă']];
+const PRIV_DATA=[['','Alege (opțional)'],['none','Nu am partajat date identificabile sau sensibile'],['anonymized','Am folosit doar date anonimizate'],['identifiable','Am partajat date identificabile']];
+const PRIV_DATA_ST={none:'nu am partajat date identificabile sau sensibile cu instrumentele AI',anonymized:'am folosit doar date anonimizate',identifiable:'am partajat date identificabile cu instrumentele AI'};
+const PRIV_INST=[['','Alege (opțional)'],['institutional','Instanță instituțională (protejată)'],['public','Instanță publică / gratuită']];
+const PRIV_INST_ST={institutional:'am utilizat o instanță instituțională protejată',public:'am utilizat o instanță publică'};
+
+let state = { mode:'course', nume:'', spec:'', an:'', grupa:'', work:'', surse:null, colaborare:null, ai:null, format:null,
+  aiTool:'', aiVersion:'', aiDates:'', aiLimits:'', aiStages:'', aiActivities:[], roleSel:[], roleDesc:{}, aiExtent:'', aiOutput:'',
+  privData:'', privInstance:'', permission:'',
+  att:{reviewed:false,verified:false,complete:false,resp:false} };
+let stmtDirty=false;
+
+const catsEl = document.getElementById('cats');
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function raw(s){return s;}
+function optionsHTML(list,cur){return list.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>').join('');}
+function joinRo(arr){arr=arr.filter(Boolean); if(arr.length<=1)return arr.join(''); return arr.slice(0,-1).join(', ')+' și '+arr[arr.length-1];}
+
+function renderCats(){
+  catsEl.innerHTML = CATS.map(c=>{
+    const opts = c.opts.map(o=>{
+      const on = state[c.id]===o.id;
+      return '<button class="opt" data-cat="'+c.id+'" data-opt="'+o.id+'" aria-pressed="'+on+'" style="'+(on?'background:'+c.color+';':'')+'">'+o.label+'<small>'+o.desc+'</small></button>';
+    }).join('');
+    let extra='';
+    if(c.id==='ai'){
+      const show = state.ai && state.ai!=='l1';
+      let activityBlock;
+      if(state.mode==='research'){
+        activityBlock='<p class="sublabel">Roluri AI pe etapele cercetării</p><div class="checklist">'
+          + RESEARCH_ROLES.map(r=>{
+              const on=state.roleSel.includes(r.id);
+              return '<div class="role-wrap"><label class="checkitem"><input type="checkbox" class="role-check" data-role="'+r.id+'"'+(on?' checked':'')+'><span><b>'+r.label+'</b><em>'+r.hint+'</em></span></label>'
+                +(on?'<input type="text" class="role-desc" data-role="'+r.id+'" placeholder="Cum a ajutat AI (opțional)" value="'+esc(state.roleDesc[r.id]||'')+'">':'')+'</div>';
+            }).join('')
+          + '</div>';
+      } else {
+        activityBlock='<p class="sublabel">La ce a ajutat AI</p><div class="checklist">'
+          + AI_ACTIVITIES.map(a=>{
+              const on=state.aiActivities.includes(a.id);
+              return '<label class="checkitem"><input type="checkbox" class="act-check" data-act="'+a.id+'"'+(on?' checked':'')+'><span>'+a.label+'</span></label>';
+            }).join('')
+          + '</div>';
+      }
+      extra='<div class="ai-extra'+(show?' show':'')+'">'
+        +activityBlock
+        +'<label class="field" style="margin-top:16px"><span>Instrument(e) AI folosit(e)</span><input type="text" id="aiTool" placeholder="ex. ChatGPT, Claude, Gemini" value="'+esc(state.aiTool)+'"></label>'
+        +'<label class="field"><span>Versiune(i) model (opțional)</span><input type="text" id="aiVersion" placeholder="ex. GPT-4o, Claude Opus 4.1" value="'+esc(state.aiVersion)+'"></label>'
+        +'<label class="field"><span>Perioada de utilizare (opțional)</span><input type="text" id="aiDates" placeholder="ex. ianuarie–martie 2026" value="'+esc(state.aiDates)+'"></label>'
+        +'<label class="field"><span>Limitări / biasuri cunoscute (opțional)</span><input type="text" id="aiLimits" placeholder="ex. risc de halucinații" value="'+esc(state.aiLimits)+'"></label>'
+        +'<label class="field"><span>Alte etape / detalii (opțional)</span><input type="text" id="aiStages" placeholder="ex. formatarea bibliografiei" value="'+esc(state.aiStages)+'"></label>'
+        +'<p class="sublabel">Amploarea utilizării</p><select id="aiExtent">'+optionsHTML(EXTENT,state.aiExtent)+'</select>'
+        +'<p class="sublabel">Cum ai folosit output-ul</p><select id="aiOutput">'+optionsHTML(OUTPUT,state.aiOutput)+'</select>'
+        +'<div class="privacy-group"><p class="pg-title">'+svg(ICON.lock,'#8a7d6a',14)+'Confidențialitate și securitate</p>'
+        +'<label class="field"><span>Date partajate cu AI</span><select id="privData">'+optionsHTML(PRIV_DATA,state.privData)+'</select></label>'
+        +'<label class="field"><span>Instanța folosită</span><select id="privInstance">'+optionsHTML(PRIV_INST,state.privInstance)+'</select></label></div>'
+        +'<p class="sublabel">A fost permisă această utilizare?</p><select id="aiPermission">'+optionsHTML(PERM,state.permission)+'</select>'
+        +'</div>';
+    }
+    return '<div class="cat">'
+      +'<div class="cat-head"><span class="cat-ico">'+svg(ICON[c.icon],c.color,19)+'</span>'
+      +'<span class="cat-title">'+c.title+'</span>'
+      +'<button class="opt-off" data-cat="'+c.id+'">Nu includ</button></div>'
+      +'<p class="cat-sub">'+c.sub+'</p>'
+      +'<div class="opts">'+opts+'</div>'+extra+'</div>';
+  }).join('');
+}
+
+const TEXT_AI={aiTool:'aiTool',aiVersion:'aiVersion',aiDates:'aiDates',aiLimits:'aiLimits',aiStages:'aiStages'};
+const SELECT_AI={aiExtent:'aiExtent',aiOutput:'aiOutput',aiPermission:'permission',privData:'privData',privInstance:'privInstance'};
+
+catsEl.addEventListener('click',e=>{
+  const opt=e.target.closest('.opt'); const off=e.target.closest('.opt-off');
+  if(opt){const c=opt.dataset.cat,o=opt.dataset.opt; state[c]= state[c]===o?null:o; renderCats(); renderPreview();}
+  else if(off){state[off.dataset.cat]=null; renderCats(); renderPreview();}
+});
+catsEl.addEventListener('input',e=>{
+  if(TEXT_AI[e.target.id]){state[TEXT_AI[e.target.id]]=e.target.value; renderPreview();}
+  else if(e.target.classList.contains('role-desc')){state.roleDesc[e.target.dataset.role]=e.target.value; renderPreview();}
+});
+catsEl.addEventListener('change',e=>{
+  if(e.target.classList.contains('act-check')){
+    const id=e.target.dataset.act;
+    if(e.target.checked){if(!state.aiActivities.includes(id))state.aiActivities.push(id);}
+    else{state.aiActivities=state.aiActivities.filter(x=>x!==id);}
+    renderPreview();
+  } else if(e.target.classList.contains('role-check')){
+    const id=e.target.dataset.role;
+    if(e.target.checked){if(!state.roleSel.includes(id))state.roleSel.push(id);}
+    else{state.roleSel=state.roleSel.filter(x=>x!==id);}
+    renderCats(); renderPreview();
+  } else if(SELECT_AI[e.target.id]){state[SELECT_AI[e.target.id]]=e.target.value; renderPreview();}
+});
+document.getElementById('attestBox').addEventListener('change',e=>{
+  const k=e.target.dataset.att; if(k){state.att[k]=e.target.checked; renderPreview();}
+});
+const FIELD_MAP={workName:'work',auNume:'nume',auSpec:'spec',auAn:'an',auGrupa:'grupa'};
+Object.keys(FIELD_MAP).forEach(id=>{
+  document.getElementById(id).addEventListener('input',e=>{state[FIELD_MAP[id]]=e.target.value; renderPreview();});
+});
+
+/* ---- mode ---- */
+function updateModeUI(){
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+  document.getElementById('modeNote').textContent = state.mode==='research'
+    ? 'Roluri detaliate pe etapele cercetării (aliniat AID Framework): licență, disertație, lucrări empirice.'
+    : 'Mod simplu: activități uzuale de AI pentru teme și eseuri.';
+}
+document.getElementById('modeSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  state.mode=b.dataset.mode; updateModeUI(); renderCats(); renderPreview();
+});
+
+/* ---- shared builders ---- */
+function aiLevelNum(){return state.ai? state.ai.replace('l',''):'';}
+function aiUsedForList(){
+  const acts=state.aiActivities.map(id=>(AI_ACTIVITIES.find(a=>a.id===id)||{}).st).filter(Boolean);
+  const out=acts.slice();
+  if(state.aiStages.trim()) out.push(state.aiStages.trim());
+  return out;
+}
+function researchItems(e){
+  const items=RESEARCH_ROLES.filter(r=>state.roleSel.includes(r.id)).map(r=>{
+    const d=(state.roleDesc[r.id]||'').trim();
+    return d? (e(r.label)+': '+e(d)) : e(r.label);
+  });
+  if(state.aiStages.trim()) items.push('Alte detalii: '+e(state.aiStages.trim()));
+  return items;
+}
+function aiClause(e){
+  const names=state.aiTool.trim(), ver=state.aiVersion.trim(), dates=state.aiDates.trim();
+  const hasTool=names||ver||dates;
+  let detail='', research=false;
+  if(state.mode==='research'){ const it=researchItems(e); if(it.length){detail=it.join('; '); research=true;} }
+  else { const uf=aiUsedForList(); if(uf.length) detail=e(joinRo(uf)); }
+  if(!hasTool && !detail && !state.aiExtent && !state.aiOutput) return '';
+  let s='';
+  if(hasTool){
+    s = names? ('Pentru realizarea acestei lucrări a fost utilizat instrumentul '+e(names)) : 'Pentru realizarea acestei lucrări au fost utilizate instrumente de inteligență artificială';
+    if(ver) s+=' (versiuni: '+e(ver)+')';
+    if(dates) s+=', în perioada '+e(dates);
+    s+='.';
+  }
+  if(detail){
+    if(research) s+=(s?' ':'')+'Utilizarea AI pe etapele cercetării: '+detail+'.';
+    else s+=(s?' ':'')+(hasTool?'Acesta a fost utilizat pentru ':'AI a fost utilizat pentru ')+detail+'.';
+  }
+  if(state.aiExtent && EXTENT_ST[state.aiExtent]) s+=' Amploare: '+e(EXTENT_ST[state.aiExtent])+'.';
+  if(state.aiOutput && OUTPUT_ST[state.aiOutput]) s+=' '+e(OUTPUT_ST[state.aiOutput]);
+  return s;
+}
+function limitsSentence(e){return state.aiLimits.trim()? 'Limitări cunoscute ale modelului: '+e(state.aiLimits.trim())+'.' : '';}
+function privacyBits(){const b=[]; if(state.privData&&PRIV_DATA_ST[state.privData])b.push(PRIV_DATA_ST[state.privData]); if(state.privInstance&&PRIV_INST_ST[state.privInstance])b.push(PRIV_INST_ST[state.privInstance]); return b;}
+function privacySentence(){const b=privacyBits(); return b.length? 'Confidențialitate și securitate: '+b.join('; ')+'.' : '';}
+function attListShort(){
+  const a=[];
+  if(state.att.reviewed) a.push('am analizat output-ul AI înainte de a-l folosi');
+  if(state.att.verified) a.push('am verificat afirmațiile și referințele față de surse');
+  if(state.att.complete) a.push('declarația include toată utilizarea AI relevantă');
+  if(state.att.resp) a.push('îmi asum responsabilitatea pentru acuratețea și integritatea lucrării');
+  return a;
+}
+
+/* ---- badge block ---- */
+function badgeInline(cat,opt){
+  const ic = svg(ICON[cat.icon],cat.color,15);
+  return '<span style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;margin:0 7px 7px 0;border:1px solid #e4d9c6;border-left:4px solid '+cat.color+';border-radius:7px;background:#fdfaf4;font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:13px;line-height:1.3;color:#2f2820;vertical-align:middle;">'
+    +ic+'<span><strong>'+cat.title+':</strong> '+opt.label+'</span></span>';
+}
+function authorLineHTML(){
+  const meta=[];
+  if(state.spec.trim()) meta.push('Specializarea '+esc(state.spec.trim()));
+  if(state.an.trim()) meta.push('anul '+esc(state.an.trim()));
+  if(state.grupa.trim()) meta.push('grupa '+esc(state.grupa.trim()));
+  const m=meta.join(', '); const nume=state.nume.trim();
+  if(!nume && !m) return '';
+  let line=''; if(nume) line+='<strong style="color:#2f2820;">'+esc(nume)+'</strong>'; if(nume&&m) line+=' · '; line+=m;
+  return '<div style="font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:12px;color:#6b5d4a;margin-top:3px;">'+line+'</div>';
+}
+function buildSnippet(){
+  const active = CATS.filter(c=>state[c.id]);
+  if(!active.length) return '';
+  const badges = active.map(c=>badgeInline(c, c.opts.find(o=>o.id===state[c.id]))).join('');
+  const sml='font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:12px;color:#6b5d4a;margin:7px 0 0;';
+  let extra='';
+  if(state.ai && state.ai!=='l1'){
+    const c=aiClause(esc); if(c) extra+='<p style="'+sml+'font-style:italic;">'+c+'</p>';
+    const lim=limitsSentence(esc); if(lim) extra+='<p style="'+sml+'">'+lim+'</p>';
+    const pv=privacySentence(); if(pv) extra+='<p style="'+sml+'">'+esc(pv)+'</p>';
+  }
+  if(state.permission==='yes') extra+='<p style="'+sml+'">Utilizare AI conformă cu cerințele fișei disciplinei.</p>';
+  const atts=attListShort();
+  if(atts.length) extra+='<p style="'+sml+'">Confirm că: '+esc(joinRo(atts))+'.</p>';
+  const titleText = state.work.trim()? 'Declarație de transparență academică: '+esc(state.work.trim()) : 'Declarație de transparență academică';
+  const head='<div style="margin-bottom:11px;">'
+    +'<div style="font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#b06a44;font-weight:bold;margin-bottom:3px;">UVT - FPSE</div>'
+    +'<div style="font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:14px;font-weight:bold;color:#2f2820;">'+titleText+'</div>'
+    +authorLineHTML()+'</div>';
+  return '<div style="max-width:640px;margin:14px 0;padding:16px 18px;border:1px solid #e4d9c6;border-radius:12px;background:#f7f1e8;font-family:Georgia,&#39;Times New Roman&#39;,serif;">'
+    +head+'<div>'+badges+'</div>'+extra
+    +'<div style="font-size:11px;color:#8a7d6a;margin-top:11px;border-top:1px solid #ece3d4;padding-top:8px;line-height:1.5;">'
+    +'Niveluri de utilizare AI conform AI Assessment Scale (AIAS), de Perkins, Furze, Roe și MacVaugh, CC BY-NC-SA 4.0. '
+    +'Declarație realizată conform Regulamentului UVT privind utilizarea instrumentelor de inteligență artificială generativă în procesul educațional.</div></div>';
+}
+
+/* ---- text statement ---- */
+function generateStatement(){
+  const active = CATS.filter(c=>state[c.id]);
+  if(!active.length) return '';
+  const L=[];
+  L.push('DECLARAȚIE DE TRANSPARENȚĂ ACADEMICĂ · UVT - FPSE');
+  const meta=[];
+  if(state.spec.trim()) meta.push('specializarea '+state.spec.trim());
+  if(state.an.trim()) meta.push('anul '+state.an.trim());
+  if(state.grupa.trim()) meta.push('grupa '+state.grupa.trim());
+  if(state.nume.trim()||meta.length) L.push('Autor(i): '+[state.nume.trim(), meta.join(', ')].filter(Boolean).join('. ')+'.');
+  L.push('');
+  let intro='Cu privire la realizarea acestei lucrări';
+  if(state.work.trim()) intro+=' intitulate „'+state.work.trim()+'”';
+  intro+=', declar următoarele.';
+  const sents=[intro];
+  const get=(cid)=>{const c=CATS.find(x=>x.id===cid); if(!state[cid])return null; return c.opts.find(o=>o.id===state[cid]);};
+  const sS=get('surse'); if(sS) sents.push(sS.st);
+  const cS=get('colaborare'); if(cS) sents.push(cS.st);
+  const aS=get('ai');
+  if(aS){
+    if(state.ai==='l1'){ sents.push('Nu am utilizat instrumente de inteligență artificială pentru această lucrare.'); }
+    else{
+      let s='Am utilizat instrumente de inteligență artificială (nivelul '+aiLevelNum()+' al scalei AIAS: '+aS.short+').';
+      const c=aiClause(raw); if(c) s+=' '+c;
+      const lim=limitsSentence(raw); if(lim) s+=' '+lim;
+      const pv=privacySentence(); if(pv) s+=' '+pv;
+      if(state.permission==='yes') s+=' Această utilizare este conformă cu cerințele fișei disciplinei.';
+      sents.push(s);
+    }
+  }
+  const fS=get('format'); if(fS) sents.push(fS.st);
+  L.push(sents.join(' '));
+  const atts=attListShort();
+  if(atts.length){ L.push(''); L.push('Confirm că: '+joinRo(atts)+'.'); }
+  L.push('');
+  L.push('Niveluri de utilizare AI conform AI Assessment Scale (AIAS), de Perkins, Furze, Roe și MacVaugh. Rolurile de cercetare urmează AID Framework (Weaver, 2024). Declarație realizată conform Regulamentului UVT privind utilizarea instrumentelor de inteligență artificială generativă în procesul educațional.');
+  return L.join('\n');
+}
+
+/* ---- warnings ---- */
+function renderWarnings(){
+  const box=document.getElementById('warnings');
+  const active = CATS.filter(c=>state[c.id]);
+  if(!active.length){box.innerHTML=''; return;}
+  const w=[];
+  const aiHi = state.ai && state.ai!=='l1';
+  const noDetail = state.mode==='research' ? (state.roleSel.length===0 && !state.aiStages.trim()) : (state.aiActivities.length===0 && !state.aiStages.trim());
+  if(aiHi && state.permission!=='yes') w.push('Nu ai confirmat că utilizarea AI este permisă prin fișa disciplinei.');
+  if(aiHi && noDetail) w.push('Ai indicat utilizare AI, dar nu ai precizat la ce a ajutat.');
+  if(aiHi && !state.aiTool.trim()) w.push('Nu ai numit instrumentul AI folosit.');
+  if(aiHi && state.privData==='identifiable') w.push('Ai indicat partajarea de date identificabile cu AI. Verifică politica de confidențialitate și regulile de etică a cercetării.');
+  if(!state.att.resp) w.push('Nu ai confirmat asumarea responsabilității pentru lucrare.');
+  box.innerHTML = w.length? '<div class="warn"><strong>De verificat înainte de a folosi declarația:</strong><ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>' : '';
+}
+
+function renderPreview(){
+  const s=buildSnippet();
+  document.getElementById('preview').innerHTML = s || '<div class="empty">Selectează cel puțin o opțiune pentru a genera declarația.</div>';
+  const tc=document.getElementById('textCard');
+  if(s){tc.style.display='block'; if(!stmtDirty) document.getElementById('stmtText').value=generateStatement();}
+  else {tc.style.display='none';}
+  renderWarnings();
+}
+
+function toast(msg){const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* ---- modal export ---- */
+const modalBg=document.getElementById('modalBg'), modal=document.getElementById('modal');
+let _blobUrl=null;
+function closeModal(){modalBg.classList.remove('show'); modal.innerHTML=''; if(_blobUrl){URL.revokeObjectURL(_blobUrl); _blobUrl=null;}}
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function openExport(opts){
+  let html='<h3>'+opts.title+'</h3>';
+  if(opts.sub) html+='<p class="m-sub">'+opts.sub+'</p>';
+  if(opts.imgUrl){ html+='<img class="save-img" src="'+opts.imgUrl+'" alt="">';
+    html+='<p class="save-hint"><strong>Pe calculator:</strong> click dreapta pe imagine → <em>Salvează imaginea ca…</em><br><strong>Pe telefon / tabletă:</strong> apasă lung pe imagine → <em>Salvează imaginea</em>.</p>'; }
+  if(opts.code){ html+='<textarea readonly id="exCode" onclick="this.select()"></textarea>'; }
+  html+='<div class="modal-actions">';
+  if(opts.code) html+='<button class="btn primary" id="exCopy">Copiază</button>';
+  html+='<a class="btn" id="exDl" download="'+opts.filename+'">Încearcă descărcarea</a>';
+  html+='<button class="btn ghost" id="exClose">Închide</button></div>';
+  modal.innerHTML=html;
+  if(opts.code) document.getElementById('exCode').value=opts.codeContent;
+  const a=document.getElementById('exDl');
+  if(opts.imgUrl && !opts.code){a.href=opts.imgUrl;}
+  else{_blobUrl=URL.createObjectURL(new Blob([opts.codeContent],{type:opts.mime||'text/plain'})); a.href=_blobUrl;}
+  if(opts.code) document.getElementById('exCopy').addEventListener('click',()=>{navigator.clipboard.writeText(opts.codeContent).then(()=>toast('Copiat.')).catch(()=>{const t=document.getElementById('exCode');t.select();document.execCommand('copy');toast('Copiat.');});});
+  document.getElementById('exClose').addEventListener('click',closeModal);
+  modalBg.classList.add('show');
+}
+
+/* ---- actions ---- */
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const s=buildSnippet(); if(!s){toast('Selectează mai întâi o opțiune.');return;}
+  navigator.clipboard.writeText(s).then(()=>toast('HTML copiat, lipește în editorul cod-sursă.')).catch(()=>openExport({title:'Cod HTML',sub:'Copiază și lipește în editorul cod-sursă al platformei.',code:true,codeContent:s,filename:'declaratie.html',mime:'text/html'}));
+});
+document.getElementById('dlHtml').addEventListener('click',()=>{
+  const s=buildSnippet(); if(!s){toast('Selectează mai întâi o opțiune.');return;}
+  const doc='<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>Declarație de transparență</title></head><body style="margin:24px;background:#fff;">'+s+'</body></html>';
+  openExport({title:'Fișier HTML',sub:'Copiază codul și salvează-l ca fișier .html, sau folosește butonul de descărcare.',code:true,codeContent:doc,filename:'declaratie-transparenta.html',mime:'text/html'});
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  state={mode:'course',nume:'',spec:'',an:'',grupa:'',work:'',surse:null,colaborare:null,ai:null,format:null,aiTool:'',aiVersion:'',aiDates:'',aiLimits:'',aiStages:'',aiActivities:[],roleSel:[],roleDesc:{},aiExtent:'',aiOutput:'',privData:'',privInstance:'',permission:'',att:{reviewed:false,verified:false,complete:false,resp:false}};
+  stmtDirty=false;
+  ['workName','auNume','auSpec','auAn','auGrupa'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('#attestBox input').forEach(i=>i.checked=false);
+  updateModeUI(); renderCats(); renderPreview();
+});
+document.getElementById('dlPng').addEventListener('click',()=>{
+  const s=buildSnippet(); if(!s){toast('Selectează mai întâi o opțiune.');return;}
+  try{
+    const holder=document.createElement('div');
+    holder.style.cssText='display:inline-block;background:#fff;padding:18px;position:fixed;left:-9999px;top:0;';
+    holder.innerHTML=s; document.body.appendChild(holder);
+    const w=Math.ceil(holder.offsetWidth), h=Math.ceil(holder.offsetHeight);
+    const xml=new XMLSerializer().serializeToString(holder.firstChild); document.body.removeChild(holder);
+    const data='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="background:#fff;padding:18px;display:inline-block;">'+xml+'</div></foreignObject></svg>';
+    const img=new Image();
+    img.onload=()=>{
+      const sc=2, cv=document.createElement('canvas'); cv.width=w*sc; cv.height=h*sc;
+      const ctx=cv.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); ctx.scale(sc,sc); ctx.drawImage(img,0,0);
+      let url; try{url=cv.toDataURL('image/png');}catch(e){url=null;}
+      if(url) openExport({title:'Imagine PNG',sub:'Salvează imaginea pentru a o insera în Word, Google Docs sau în lucrare.',imgUrl:url,filename:'declaratie-transparenta.png'});
+      else openExport({title:'Cod HTML (alternativă)',sub:'Imaginea nu a putut fi generată aici. Copiază codul HTML.',code:true,codeContent:s,filename:'declaratie.html',mime:'text/html'});
+    };
+    img.onerror=()=>openExport({title:'Cod HTML (alternativă)',sub:'Imaginea nu a putut fi generată aici. Copiază codul HTML.',code:true,codeContent:s,filename:'declaratie.html',mime:'text/html'});
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(data);
+  }catch(err){openExport({title:'Cod HTML (alternativă)',sub:'Imaginea nu a putut fi generată aici. Copiază codul HTML.',code:true,codeContent:s,filename:'declaratie.html',mime:'text/html'});}
+});
+
+/* ---- text statement actions ---- */
+const stmtEl=document.getElementById('stmtText');
+stmtEl.addEventListener('input',()=>{stmtDirty=true;});
+document.getElementById('regenBtn').addEventListener('click',()=>{stmtDirty=false; stmtEl.value=generateStatement(); toast('Text regenerat din răspunsuri.');});
+document.getElementById('copyText').addEventListener('click',()=>{
+  const t=stmtEl.value.trim(); if(!t){toast('Nu există text de copiat.');return;}
+  navigator.clipboard.writeText(t).then(()=>toast('Text copiat.')).catch(()=>{stmtEl.select();document.execCommand('copy');toast('Text copiat.');});
+});
+document.getElementById('dlText').addEventListener('click',()=>{
+  const t=stmtEl.value.trim(); if(!t){toast('Nu există text de salvat.');return;}
+  openExport({title:'Declarație (text)',sub:'Copiază textul sau folosește butonul de descărcare.',code:true,codeContent:t,filename:'declaratie-transparenta.txt',mime:'text/plain'});
+});
+
+/* ---- reference tab ---- */
+function standaloneSVG(cat,opt){
+  const charW=7.1, pad=14, icon=18, gap=9;
+  const textW=Math.ceil(('   '+cat.title+': '+opt.label).length*charW);
+  const w=pad+icon+gap+textW+pad, h=40; const ic=ICON[cat.icon];
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'
+    +'<rect x="0.5" y="0.5" width="'+(w-1)+'" height="'+(h-1)+'" rx="8" fill="#fdfaf4" stroke="#e4d9c6"/>'
+    +'<rect x="0.5" y="0.5" width="4" height="'+(h-1)+'" rx="2" fill="'+cat.color+'"/>'
+    +'<g transform="translate('+pad+','+((h-icon)/2)+')" fill="none" stroke="'+cat.color+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g transform="scale('+(icon/24)+')">'+ic+'</g></g>'
+    +'<text x="'+(pad+icon+gap)+'" y="'+(h/2+4.5)+'" font-family="Georgia, serif" font-size="13.5" fill="#2f2820"><tspan font-weight="bold">'+cat.title+':</tspan> '+opt.label.replace(/&/g,'&amp;')+'</text></svg>';
+}
+const refEl=document.getElementById('refContent');
+refEl.innerHTML=CATS.map(c=>{
+  const items=c.opts.map(o=>'<div class="ref-item"><div class="b-row">'+badgePreview(c,o)+'</div><p class="b-desc">'+o.desc+'</p><button class="svgbtn" data-cat="'+c.id+'" data-opt="'+o.id+'">Salvează SVG</button></div>').join('');
+  return '<div class="ref-group"><h3>'+svg(ICON[c.icon],c.color,20)+c.title+'</h3><p class="rg-sub">'+c.sub+'</p><div class="ref-grid">'+items+'</div></div>';
+}).join('');
+function badgePreview(cat,opt){
+  return '<span style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid #e4d9c6;border-left:4px solid '+cat.color+';border-radius:7px;background:#fdfaf4;font-family:Georgia,serif;font-size:13px;color:#2f2820;">'
+    +svg(ICON[cat.icon],cat.color,15)+'<span><strong>'+cat.title+':</strong> '+opt.label+'</span></span>';
+}
+refEl.addEventListener('click',e=>{
+  const b=e.target.closest('.svgbtn'); if(!b)return;
+  const c=CATS.find(x=>x.id===b.dataset.cat); const o=c.opts.find(x=>x.id===b.dataset.opt);
+  const svgStr=standaloneSVG(c,o);
+  openExport({title:'Pictogramă SVG',sub:c.title+': '+o.label,imgUrl:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgStr),code:true,codeContent:svgStr,filename:'pictograma-'+c.id+'-'+o.id+'.svg',mime:'image/svg+xml'});
+});
+
+/* ---- tabs ---- */
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected','false'));
+    btn.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+updateModeUI(); renderCats(); renderPreview();
+</script>
+</body>
+</html>

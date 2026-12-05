@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide Refresh Lab · Materiale suplimentare</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--v:#5B3FA0;--te:#1F7A7A;--tc:#B5532F;--y:#E8FF3A;--ink:#2B2B2B;--soft:#F5F3FA;--line:#DDD7EC}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Lato,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.25;text-wrap:balance}
+a{color:var(--te);overflow-wrap:anywhere}
+.top{background:var(--v);color:#fff;padding:28px 20px 22px}.wrap{max-width:1140px;margin:0 auto}
+.top h1{margin:4px 0 0;font-size:clamp(28px,5vw,44px)}.top p{margin:0}.top .k{text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+button{font:inherit;cursor:pointer}
+nav button{border:0;background:none;padding:14px 12px 11px;border-bottom:3px solid transparent;white-space:nowrap;font-size:15px;color:var(--ink)}
+nav button[aria-selected=true]{border-color:var(--tc);color:var(--v);font-weight:700}
+button:focus-visible,pre:focus-visible,summary:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+main{max-width:1140px;margin:0 auto;padding:24px 20px 80px}.panel,.sub{display:none}.panel.on,.sub.on{display:block}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--tc);font-weight:700;margin:0}
+.ph h1{color:var(--v);margin:2px 0 20px;font-size:clamp(24px,4vw,34px)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:start}
+.toc{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;font-size:14px;background:var(--soft);border-radius:10px;padding:12px}
+.toc summary{font-weight:700;cursor:pointer}.toc ul{list-style:none;padding:0;margin:8px 0 0}
+.toc button{border:0;background:none;text-align:left;padding:5px 0;line-height:1.35;color:var(--ink)}.toc button:hover{color:var(--v);text-decoration:underline}
+.toc .l2 button{padding-left:12px;font-size:13px}
+article{min-width:0;max-width:820px}article h2,article h3,article h4{scroll-margin-top:64px}
+article h2{color:var(--v);font-size:26px;margin:38px 0 10px}article h3{color:var(--te);font-size:21px;margin:28px 0 8px}article h4{font-size:18px}
+.tw{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}th{background:var(--soft)}th p,td p{margin:0}
+.callout{background:var(--soft);border-radius:10px;padding:4px 18px;margin:18px 0}
+blockquote{margin:0;padding:0}
+.intro{max-width:820px}
+.prompt{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0}
+.bar{display:flex;gap:14px;justify-content:space-between;align-items:center;background:var(--soft);padding:12px 16px}
+.bar h3{margin:0!important;font-size:18px;color:var(--v)!important}.bar p{margin:2px 0 0;font-size:14px}
+.copy{background:var(--v);color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:700;white-space:nowrap}
+.copy.ok{background:var(--y);color:var(--ink)}
+pre{margin:0;padding:16px 18px;max-height:460px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px}.subtabs button{border:2px solid var(--v);background:#fff;color:var(--v);border-radius:99px;padding:7px 16px;font-weight:700;font-size:15px}
+.subtabs button[aria-selected=true]{background:var(--v);color:#fff}
+@media(max-width:820px){.layout{display:block}.toc{position:static;max-height:50vh;margin-bottom:12px}.bar{flex-wrap:wrap}}
+</style></head><body>
+<div class="top"><div class="wrap"><p class="k">Workshop · materiale suplimentare</p><h1>Slide Refresh Lab</h1><p>Ghiduri și prompturi pentru prezentări cu IA generativă. Copiați, completați câmpurile dintre [paranteze] și verificați rezultatul.</p></div></div>
+<nav aria-label="Secțiuni"><div class="wrap" role="tablist"><button role="tab" id="t-ghid" data-tab="ghid">Ghid de bază</button><button role="tab" id="t-refresh-ghid" data-tab="refresh-ghid">Ghid REFRESH</button><button role="tab" id="t-refresh" data-tab="refresh">Prompt REFRESH</button><button role="tab" id="t-create" data-tab="create">Prompturi CREATE</button><button role="tab" id="t-schita" data-tab="schita">Din schiță de mână</button><button role="tab" id="t-accesibilitate" data-tab="accesibilitate">Audit de accesibilitate</button></div></nav>
+<main><div class="panel" id="v-ghid" role="tabpanel"><header class="ph"><p class="eyebrow">Ghid de bază</p><h1>Când construim o prezentare…</h1></header><div class="layout"><details class="toc" open><summary>Cuprins</summary><ul><li class="l1"><button data-go="g-0">1. Ce se schimbă atunci când folosim IA generativă</button></li><li class="l2"><button data-go="g-1">1.1. De unde pornești: trei situații</button></li><li class="l2"><button data-go="g-2">1.2. De ce este nevoie de un audit, indiferent de punctul de plecare</button></li><li class="l1"><button data-go="g-3">2. Repere teoretice și practice</button></li><li class="l2"><button data-go="g-4">2.1. Alinierea constructivă: rezultate, activități, evaluare</button></li><li class="l2"><button data-go="g-5">2.2. Învățarea multimedia și sarcina cognitivă</button></li><li class="l2"><button data-go="g-6">2.3. Învățarea activă și riscul externalizării efortului cognitiv</button></li><li class="l2"><button data-go="g-7">2.4. Ce spune literatura despre prezentări: cercetare și practică profesională</button></li><li class="l1"><button data-go="g-8">3. Șase repere pentru construirea unei prezentări</button></li><li class="l2"><button data-go="g-9">Reperul 1. Rezultatul urmărit</button></li><li class="l2"><button data-go="g-10">Reperul 2. Publicul și punctul său de plecare</button></li><li class="l2"><button data-go="g-11">Reperul 3. Situația în care va fi folosită prezentarea</button></li><li class="l2"><button data-go="g-12">Reperul 4. Firul logic al ideilor</button></li><li class="l2"><button data-go="g-13">Reperul 5. Rolul fiecărui slide</button></li><li class="l2"><button data-go="g-15">Reperul 6. Dovada că prezentarea și-a atins scopul</button></li><li class="l1"><button data-go="g-16">4. Decizii practice înainte de a alege instrumentul</button></li><li class="l2"><button data-go="g-17">4.1. Tipul de prezentare</button></li><li class="l2"><button data-go="g-18">4.2. Modul de livrare: față în față sau online</button></li><li class="l2"><button data-go="g-19">4.3. Modul de partajare: unde ajunge materialul</button></li><li class="l2"><button data-go="g-20">4.4. Formatul în care construiești</button></li><li class="l2"><button data-go="g-21">4.5. Publicul: întrebări practice de adăugat</button></li><li class="l1"><button data-go="g-22">5. Instrumente IA și biblioteci de resurse</button></li><li class="l2"><button data-go="g-23">5.1. Instrumente specifice prezentărilor</button></li><li class="l2"><button data-go="g-24">5.2. Asistenți de care te poți ajuta în etapele pregătirii</button></li><li class="l2"><button data-go="g-25">5.3. Biblioteci de resurse: șabloane și prompturi</button></li><li class="l1"><button data-go="g-26">6. Un flux de lucru cu IA generativă și puncte de decizie umană</button></li><li class="l1"><button data-go="g-27">7. Riscuri specifice și verificări minime</button></li><li class="l1"><button data-go="g-33">8. După audit: reproiectarea în cinci pași</button></li><li class="l2"><button data-go="g-34">Pasul 1. Transformi constatările în decizii</button></li><li class="l2"><button data-go="g-35">Pasul 2. Construiești noul traseu al prezentării</button></li><li class="l2"><button data-go="g-36">Pasul 3. Scrii scenariul slide cu slide</button></li><li class="l2"><button data-go="g-37">Pasul 4. Realizezi un eșantion și apoi prezentarea completă</button></li><li class="l2"><button data-go="g-38">Pasul 5. Testezi prezentarea în utilizare</button></li><li class="l1"><button data-go="g-39">9. Fișă de planificare, de completat înainte de deschiderea PowerPointului</button></li><li class="l1"><button data-go="g-40">10. Listă de autoaudit pentru propria prezentare</button></li><li class="l1"><button data-go="g-41">Referințe (APA 7)</button></li><li class="l2"><button data-go="g-42">Resurse web consultate (11–14 noiembrie 2026)</button></li></ul></details><article><p><strong>Când construim o prezentare ...</strong></p><p>Suport teoretic pentru crearea și reproiectarea prezentărilor în contextul IA generativă</p><div class="callout"><p><strong>TLDR</strong></p>
+<p><strong>Întrebarea de pornire:</strong> ce ar trebui să înțeleagă sau să poată face publicul după întâlnire? Răspunsul determină selecția conținutului, ordinea ideilor, rolul fiecărui slide și dovada că prezentarea și-a atins scopul.</p>
+<p><strong>Ce aduce IA generativă:</strong> producerea de slideuri, texte și imagini a devenit rapidă. Deciziile despre scop, public, selecție, corectitudine și învățare rămân însă ale autorului.</p>
+<p><strong>Ce arată literatura recentă:</strong> performanța unui produs poate crește fără ca învățarea să crească (Fan et al., 2025; Bastani et al., 2025); un material elegant nu garantează un material eficient (Wu et al., 2026, preprint); iar conținutul generat trebuie verificat, în special referințele (Bhattacharyya et al., 2023).</p>
+<p><strong>De unde pornești:</strong> de la o prezentare existentă, de la un text (articol, capitol, raport) sau de la ideile pe care vrei să le comunici la un curs ori la un workshop. În toate cele trei situații, primul pas este un audit: al prezentării, al textului-sursă sau al planului (secțiunea 1).</p>
+<p><strong>Ce spune literatura despre prezentări:</strong> cercetarea (Kosslyn et al., 2012; Garner &amp; Alley, 2013) și literatura profesională (Tufte, Reynolds, Duarte, Kawasaki) converg asupra câtorva reguli: un mesaj explicit pe slide, puțin text proiectat, elemente vizuale cu rol și detaliile într-un material separat (secțiunea 2.4).</p>
+<p><strong>Cum folosești documentul:</strong> identifică punctul de plecare și tipul de audit (secțiunea 1), parcurge cele șase repere (secțiunea 3) și deciziile practice despre tip, livrare, partajare și format (secțiunea 4), alege instrumentele cu prudență (secțiunea 5), completează fișa înainte de a deschide PowerPointul (secțiunea 9) și folosește lista de autoaudit (secțiunea 10) pe prezentarea ta, înainte și după reproiectare.</p></div><h2 id="g-0">1. Ce se schimbă atunci când folosim IA generativă</h2><p>Pentru o parte dintre colegi, partea laborioasă a unei prezentări este realizarea tehnică a slideurilor. Cu IA generativă, această etapă se scurtează semnificativ: într-un studiu de tip design science, Schilhabel (2025) descrie un flux în care un set de prompturi ChatGPT și un script Python transformă un deck de manual încărcat cu text într-o prezentare concisă, în mai puțin de o oră, față de trei–cinci ore de revizuire manuală pe capitol; evaluarea a fost însă în mare parte informală și autoraportată.</p><p>Accelerarea producției nu rezolvă problema pedagogică. Sistemele proiectate special pentru slideuri didactice încorporează, ele însele, controlul uman: SlideBot (Xie et al., 2026) combină modele de limbaj cu regăsirea de surse externe, planificare structurată și feedback din partea instructorului, tocmai pentru a obține conținut fiabil și adaptabil. În direcția opusă, un studiu preprint pe zece sisteme de generare a slideurilor (Wu et al., 2026) raportează că <em>slideurile pot arăta bine fără să ducă la învățare</em>: calitatea vizuală și cea a conținutului au fost doar slab asociate cu câștigul de învățare, iar organizarea pedagogică a avut o asociere mai puternică. Autorii tratează aceste corelații ca sugestive, iar studiul folosește modele vizual-lingvistice drept „învățăcei” simulați, completate de un pilot uman restrâns (n = 30).</p><p>Din aceste evidențe rezultă două principii care structurează restul documentului:</p><ul>
+<li><p><strong>IA accelerează producția; ea nu decide ce merită spus.</strong> Scopul, selecția, ordinea ideilor, corectitudinea și dovada învățării rămân decizii ale autorului (Kasneci et al., 2023; Miao &amp; Holmes, 2023).</p></li>
+<li><p><strong>IA nu este neutră față de învățare.</strong> Dacă o sarcină poate fi externalizată integral către un instrument, riscul este ca participanții (și, uneori, autorul) să obțină un rezultat fără a învăța (secțiunea 2.3).</p></li>
+</ul><h3 id="g-1">1.1. De unde pornești: trei situații</h3><p>Documentul nu presupune că ai deja o prezentare. În practică, colegii pornesc din una dintre trei situații, iar fiecare cere un alt obiect de audit înainte de a construi sau de a reproiecta slideurile.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Situația</strong></th>
+<th><strong>Ce auditezi</strong></th>
+<th><strong>Riscul specific</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reproiectezi o prezentare existentă</strong> (un curs mai vechi, o comunicare pe care o reiei)</td>
+<td>Prezentarea, slide cu slide: scop, structură, densitate, elemente vizuale, surse și accesibilitate (lista din secțiunea 10).</td>
+<td>Păstrezi structura veche și schimbi doar aspectul. Un instrument IA care „înfrumusețează” prezentarea conservă problemele de fond.</td>
+</tr>
+<tr>
+<td><strong>Construiești o prezentare pornind de la un text</strong>: un articol propriu sau al altui autor, un capitol, un raport, o propunere de proiect</td>
+<td>Textul-sursă: afirmația centrală, dovezile care o susțin, limitele, ce trebuie păstrat literal (definiții, citate) și ce rămâne pentru materialul însoțitor.</td>
+<td>Muți textul pe slideuri, paragraf cu paragraf. Un articol urmează structura cerută de revistă (introducere, metodă, rezultate, discuție), nu traseul de care are nevoie publicul. Instrumentele care generează prezentări direct dintr-un document (secțiunea 5) amplifică acest risc.</td>
+</tr>
+<tr>
+<td><strong>Comunici idei la un workshop</strong>, un seminar, o ședință sau o sesiune de formare, fără un text pregătit</td>
+<td>Planul: rezultatul urmărit, publicul, timpul și activitățile. Fișa din secțiunea 9 funcționează ca audit preliminar.</td>
+<td>Ideile rămân generale, iar slideurile devin o listă de subiecte. Un asistent IA completează golurile cu conținut plauzibil, dar generic, nelegat de publicul tău.</td>
+</tr>
+</tbody>
+</table></div><h3 id="g-2">1.2. De ce este nevoie de un audit, indiferent de punctul de plecare</h3><p>Auditul este diagnosticul sistematic al materialului, făcut pe baza unor criterii explicite, înainte de orice decizie de producție. Este momentul în care decizi ce păstrezi, ce schimbi și ce elimini, și în care aceste decizii devin vizibile și pot fi discutate.</p><p>Primul argument vine din psihologia percepției și a cogniției. Kosslyn et al. (2012) au analizat prezentări din domenii diferite și au constatat că opt principii psihologice sunt încălcate frecvent, în proporții similare în prezentările academice și în cele din mediul de afaceri. Respondenții au declarat că au observat aceste probleme și că i-au deranjat. Totuși, într-un al treilea studiu, observatorii nu au recunoscut cu acuratețe ridicată slideurile care încălcau o regulă anume. Concluzia autorilor este că fundamentele psihologice ale unei prezentări eficiente nu sunt nici evidente, nici intuitive. Nu este suficient, așadar, să „ne uităm” la propria prezentare: avem nevoie de criterii formulate explicit.</p><p>Al doilea argument ține de IA generativă. Când producția devine rapidă, o eroare de fond (un scop vag, o structură preluată mecanic dintr-un text, o referință neverificată) se multiplică pe toate slideurile generate. Auditul plasează deciziile autorului înaintea producției, nu după ea (secțiunea 6).</p><p>Instrumentele de audit din acest document sunt:</p><ul>
+<li><p><strong>Fișa de planificare</strong> (secțiunea 9), pentru situațiile în care pornești de la un text sau de la idei;</p></li>
+<li><p><strong>Lista de autoaudit</strong> (secțiunea 10), pentru o prezentare existentă și pentru verificarea variantei finale;</p></li>
+<li><p><strong>Tabelul constatare–decizie</strong> (secțiunea 8), pentru trecerea de la diagnostic la reproiectare.</p></li>
+</ul><h2 id="g-3">2. Repere teoretice și practice</h2><h3 id="g-4">2.1. Alinierea constructivă: rezultate, activități, evaluare</h3><p>Alinierea constructivă (Biggs, 1996) cere ca rezultatele învățării, activitățile și modalitatea de verificare să fie coerente între ele. Pentru o prezentare, aceasta înseamnă că fiecare secțiune trebuie să poată fi justificată prin rezultatul urmărit și prin modul în care îl verificăm. Pereira et al. (2024) au testat un cadru iterativ în care ChatGPT a propus rezultate ale învățării, evaluări, activități și planificarea unui curs. Concluzia lor este nuanțată: instrumentul a putut structura rapid planul, dar a lipsit adesea specificitatea și sensibilitatea la context, astfel că rolul instructorului rămâne esențial pentru adaptarea și finalizarea lui.</p><h3 id="g-5">2.2. Învățarea multimedia și sarcina cognitivă</h3><p>Teoria cognitivă a învățării multimedia (Mayer, 2024) pornește de la trei asumpții: canale separate, dar interactive, pentru informația verbală și vizuală; capacitate limitată a fiecărui canal; procesare activă, adică selectarea, organizarea și integrarea informației cu cunoștințele anterioare. Pe această bază, literatura sintetizată de Mayer (2024) enumeră 15 principii de proiectare: coerență, semnalizare, redundanță, contiguitate spațială, contiguitate temporală, segmentare, pre-instruire, modalitate, multimedia, personalizare, voce, imagine, încorporare, imersiune și activitate generativă. Același articol propune extinderea teoriei cu componente metacognitive, afective și sociale și subliniază rolul autoreglării. Pentru publicul de specialitate, mai trebuie reținut efectul de inversare a expertizei: sprijinul util începătorilor poate deveni redundant pentru experți (Kalyuga et al., 2003).</p><p>Tabelul următor traduce șase dintre principii în decizii despre slide și indică ce merită verificat atunci când materialul a fost generat sau revizuit cu IA. Coloana a treia conține recomandări practice derivate din principii, nu rezultate ale unor studii despre IA.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Principiu (Mayer, 2024)</strong></th>
+<th><strong>Ce înseamnă pentru un slide</strong></th>
+<th><strong>De verificat în materialul generat cu IA</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coerență</td>
+<td>Elimini ce nu servește scopul: imagini decorative, detalii marginale, animații fără rol.</td>
+<td>Generatorul poate adăuga imagini, pictograme și formulări „de umplutură”. Păstrezi doar ce are un rol pe care îl poți numi.</td>
+</tr>
+<tr>
+<td>Semnalizare</td>
+<td>Orientezi atenția către ideea principală: titlu-mesaj, evidențiere, structură vizuală clară.</td>
+<td>Machetele generice nu știu care este ideea principală. Titlul și evidențierea trebuie stabilite de autor.</td>
+</tr>
+<tr>
+<td>Segmentare</td>
+<td>Împarți conținutul complex în unități ușor de urmărit, în ritmul publicului.</td>
+<td>Un prompt „fă 30 de slideuri” produce volum, nu ritm. Verifică dacă un slide poartă o singură idee.</td>
+</tr>
+<tr>
+<td>Contiguitate spațială</td>
+<td>Aproprii etichetele de elementul vizual la care se referă.</td>
+<td>Etichetele din imagini generate pot fi eronate sau ilizibile; mută etichetele în text editabil și verifică-le una câte una.</td>
+</tr>
+<tr>
+<td>Redundanță</td>
+<td>Eviți să afișezi integral textul pe care îl spui.</td>
+<td>Rezumatele generate tind să devină liste de propoziții complete. Reduci la cuvinte-cheie și muți detaliile în note.</td>
+</tr>
+<tr>
+<td>Activitate generativă</td>
+<td>Participanții explică, rezumă, desenează, aplică.</td>
+<td>Dacă sarcina poate fi rezolvată integral de un asistent IA, nu mai este activitate generativă (vezi 2.3).</td>
+</tr>
+</tbody>
+</table></div><h3 id="g-6">2.3. Învățarea activă și riscul externalizării efortului cognitiv</h3><p>Învățarea are loc atunci când participanții fac ceva cu informația: o explică, o aplică, o compară, o justifică. O meta-analiză a 225 de studii din științe, inginerie și matematică (Freeman et al., 2014) arată că, în secțiunile cu învățare activă, scorurile la examen au crescut în medie cu aproximativ 6%, iar studenții din cursurile bazate exclusiv pe prelegere au avut o probabilitate de 1,5 ori mai mare de a nu promova. Pentru o prezentare, consecința este directă: slideurile trebuie să lase loc momentelor în care publicul lucrează.</p><p>IA generativă introduce un risc specific: poate rezolva sarcina în locul celui care ar trebui să învețe. Într-un experiment de teren cu aproape o mie de elevi de liceu (Bastani et al., 2025), accesul la GPT-4 în timpul exercițiilor a crescut performanța la exerciții cu 48%; după retragerea accesului, aceiași elevi au obținut la examen rezultate cu 17% mai slabe decât grupul de control. Varianta cu restricții pedagogice, un tutore care ghida rezolvarea fără să ofere direct răspunsul, a atenuat în mare parte acest efect. Într-un studiu cu 117 studenți, Fan et al. (2025) au constatat că grupul care a lucrat cu ChatGPT și-a îmbunătățit cel mai mult scorul la eseu, fără diferențe semnificative la câștigul de cunoștințe și la transfer; autorii descriu fenomenul drept „lene metacognitivă”.</p><p>Rezultate convergente apar și la adulți. Un sondaj cu 319 lucrători din domeniul cunoașterii (Lee et al., 2025) arată că încrederea mai mare în IA este asociată cu mai puțină gândire critică, iar încrederea în propriile competențe, cu mai multă. Un preprint cu 54 de participanți și înregistrări EEG (Kosmyna et al., 2025) raportează conectivitate cerebrală mai slabă și dificultăți în a cita din propriul eseu la grupul care a scris cu ChatGPT; eșantionul redus și statutul de preprint impun prudență în interpretare.</p><p>Pentru activitățile din prezentare, scala AIAS (Perkins, Furze et al., 2024; Perkins, Roe et al., 2024) descrie cinci niveluri de utilizare a IA, de la „fără IA” la „explorare cu IA”, și permite declararea explicită a nivelului permis pentru fiecare sarcină. Hodges și Kirschner (2024) discută, la rândul lor, consecințele IA generative pentru proiectarea instruirii și a evaluării. Regula practică ce rezultă: o activitate cere mai întâi un demers propriu al participanților, apoi, dacă este cazul, utilizarea IA; dovada învățării se obține printr-o sarcină de transfer fără IA.</p><h3 id="g-7">2.4. Ce spune literatura despre prezentări: cercetare și practică profesională</h3><p>Pe lângă teoriile învățării, există o literatură dedicată prezentărilor. Ea are statut diferit: studii empirice, analize critice și literatură profesională, scrisă de designeri și consultanți pe baza experienței. Toate sunt utile, dar nu au aceeași greutate ca dovezi. Tabelul le prezintă în ordine cronologică, cu ce preluăm din fiecare și cu limitele lor.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Sursa</strong></th>
+<th><strong>Ideea centrală</strong></th>
+<th><strong>Ce preluăm în acest document</strong></th>
+<th><strong>Statut și limite</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gotsick &amp; Gotsick (1996)</strong>, „Multimedia in the classroom”</td>
+<td>Ghid practic pentru un sistem accesibil de creare și prezentare a materialelor multimedia la cursurile de psihologie: echipament, software de autor, găsirea resurselor, probleme previzibile.</td>
+<td>Întrebările practice rămân actuale: ce resurse folosim, cum le obținem, ce poate să nu funcționeze în sală (secțiunile 4.2 și 4.4).</td>
+<td>Articol practic, nu studiu empiric; tehnologia descrisă este depășită. Valoare istorică: problemele de bază ale prezentărilor multimedia preced IA cu trei decenii.</td>
+</tr>
+<tr>
+<td><strong>Kawasaki (2005)</strong>, regula 10/20/30</td>
+<td>Cel mult 10 slideuri, cel mult 20 de minute, font de cel puțin 30 pt.</td>
+<td>Ideea unui prag minim de font și constrângerea ca instrument de sinteză.</td>
+<td>Postare de blog, gândită pentru prezentările către investitori. Numărul de slideuri și durata nu se transferă la un curs de 90 de minute.</td>
+</tr>
+<tr>
+<td><strong>Tufte (2006)</strong>, <em>The cognitive style of PowerPoint</em></td>
+<td>Listele cu bulleturi fragmentează raționamentul și ascund relațiile cauzale; propozițiile complete și materialele scrise distribuite comunică mai bine analizele complexe.</td>
+<td>Titlul formulat ca propoziție-mesaj; relațiile cauzale scrise explicit; detaliile mutate într-un material însoțitor (secțiunea 4.1).</td>
+<td>Eseu critic, nu studiu empiric. Contestat: Norman (z.d.) consideră că problema ține de prezentator, nu de instrument, și că slideul NASA analizat de Tufte conținea prea multă, nu prea puțină informație.</td>
+</tr>
+<tr>
+<td><strong>Kosslyn (2007); Kosslyn et al. (2012)</strong></td>
+<td>Opt principii psihologice ale comunicării prin slideuri, între care relevanța, cunoștințele adecvate, saliența, discriminabilitatea și limitele de capacitate; studiu empiric al încălcării lor în prezentări reale.</td>
+<td>Justificarea unui audit cu criterii explicite (secțiunea 1.2); criteriile de lizibilitate și densitate din lista de autoaudit.</td>
+<td>Carte de specialitate și studiu empiric publicat în acces deschis; cea mai apropiată sursă de un audit fundamentat psihologic.</td>
+</tr>
+<tr>
+<td><strong>Reynolds (2020)</strong>, <em>Presentation Zen</em> (prima ediție, 2008)</td>
+<td>Trei principii: reținere în pregătire, simplitate în design, naturalețe în livrare; planificarea începe pe hârtie, nu în programul de prezentare.</td>
+<td>Fișa de planificare completată înainte de deschiderea PowerPointului (secțiunea 9); eliminarea elementelor decorative.</td>
+<td>Literatură profesională. Estetica minimalistă (imagini pe tot ecranul, foarte puțin text) poate intra în conflict cu cerința academică de a păstra vizibile sursele și cifrele.</td>
+</tr>
+<tr>
+<td><strong>Duarte (2008, 2014)</strong>, <em>slide:ology</em>; <em>Slidedocs</em></td>
+<td>Slideurile proiectate trebuie înțelese dintr-o privire (aproximativ trei secunde). Documentele de citit, construite în programul de prezentare (slidedocs), sunt un mediu diferit, mai dens, gândit pentru lectură fără prezentator.</td>
+<td>Distincția dintre prezentarea pentru prelegere și suportul de studiu (secțiunea 4.1); testul privirii pentru slideurile proiectate.</td>
+<td>Literatură profesională, din consultanță. Testul celor trei secunde se aplică slideurilor proiectate, nu materialelor de studiu.</td>
+</tr>
+<tr>
+<td><strong>Garner &amp; Alley (2013)</strong></td>
+<td>Structura aserțiune–dovadă: un titlu-propoziție care formulează mesajul, susținut de dovezi vizuale, în locul listelor.</td>
+<td>Titlul-mesaj din Reperul 5 și din scenariul slide cu slide (secțiunea 8).</td>
+<td>Studiu experimental cu 110 studenți la inginerie: înțelegere superioară, mai puține concepții greșite și încărcare cognitivă percepută mai mică.</td>
+</tr>
+</tbody>
+</table></div><p><strong>Ce au în comun.</strong> Sursele converg asupra câtorva reguli: un singur mesaj principal pe slide, formulat explicit; puțin text proiectat; elemente vizuale cu rol; prezentatorul, nu slideul, ca purtător al explicației; detaliile într-un material separat. Mai multe dintre aceste recomandări practice au corespondent în principiile lui Mayer (2024): eliminarea decorului corespunde coerenței, titlul-mesaj și testul privirii corespund semnalizării, iar textul redus pe ecran corespunde redundanței.</p><p><strong>Unde diferă.</strong> Diferența principală privește cantitatea de informație. Tufte cere mai multă informație, în materiale dense; Reynolds și Duarte cer mai puțină pe ecran. Contradicția se rezolvă prin distincția din secțiunea 4.1: slideurile proiectate urmează regulile lui Duarte și Reynolds, iar materialul de studiu urmează logica lui Tufte și a documentelor de tip slidedoc.</p><h2 id="g-8">3. Șase repere pentru construirea unei prezentări</h2><p>Prima întrebare, înainte de orice alegere de conținut sau de instrument, este: <strong>ce ar trebui să înțeleagă sau să poată face publicul după întâlnire?</strong> Răspunsul determină ce selectăm, cum ordonăm informația, ce arătăm pe ecran și unde introducem explicații sau activități.</p><p>Diferența dintre curs, workshop și webinar contează, dar denumirea evenimentului nu este suficientă. Un webinar poate urmări familiarizarea cu un subiect, exersarea unei proceduri sau discutarea critică a unei probleme. Fiecare scop cere altă construcție.</p><p>Propunem șase repere, în această ordine. Fiecare este însoțit de un cadru „Cu IA generativă”, care spune ce poate face instrumentul, ce rămâne la autor și ce trebuie verificat.</p><h3 id="g-9">Reperul 1. Rezultatul urmărit</h3><p>„Să prezint storytellingul” descrie ce face profesorul. „Studenții să transforme un rezultat științific într-o explicație accesibilă publicului general” descrie rezultatul învățării și permite alegerea conținutului. Formulările cele mai utile folosesc verbe observabile (a distinge, a justifica, a compara, a aplica, a evalua), de exemplu din taxonomia revizuită a lui Bloom (Anderson &amp; Krathwohl, 2001), nu verbe precum „a înțelege” sau „a cunoaște”, care nu spun cum vom ști că s-a întâmplat.</p><p>Ajută să completăm propoziția:</p><blockquote>
+<p><strong>La final, participanții vor putea să ________, iar eu voi observa acest lucru prin ________.</strong></p>
+</blockquote><p>De exemplu: „vor putea să distingă o afirmație susținută de date de o interpretare exagerată, justificând alegerea pe un exemplu”.</p><div class="callout"><p><strong>Cu IA generativă</strong></p>
+<p><strong>Ce poate face IA:</strong> propune formulări alternative ale rezultatului, le transformă în verbe observabile, sugerează sarcini de verificare.</p>
+<p><strong>Ce rămâne la autor:</strong> rezultatul în sine. Un prompt fără rezultat precis produce conținut generic; tocmai specificitatea și sensibilitatea la context sunt punctele slabe raportate de Pereira et al. (2024).</p></div><h3 id="g-10">Reperul 2. Publicul și punctul său de plecare</h3><p>Contează ce știe deja, ce vocabular înțelege, ce dificultăți întâmpină și de ce ar investi atenție în subiect. Aceeași idee poate necesita o analogie pentru studenții începători, un caz profesional pentru practicieni și o discuție metodologică pentru cercetători. Experiența anterioară schimbă chiar tipul de sprijin util: ce ajută începătorii poate încărca inutil experții (Kalyuga et al., 2003).</p><p>Publicul trebuie descris mai precis decât „studenți” sau „profesori”: anul de studiu, experiența relevantă, familiaritatea cu tema și contextul în care va utiliza informația. În prezent, merită adăugate și experiența cu IA generativă (frecvență, tipuri de utilizare, rezerve), precum și eventualele nevoi de accesibilitate. Întrebările practice despre dimensiunea grupului, limba de lucru și obiceiurile de lucru ale publicului sunt reluate în secțiunea 4.5.</p><div class="callout"><p><strong>Cu IA generativă</strong></p>
+<p><strong>De stabilit:</strong> cât de familiar este publicul cu limitele instrumentelor (erori, referințe inventate, prejudecăți). Kasneci et al. (2023) arată că integrarea modelelor de limbaj în educație cere competențe și alfabetizări prin care utilizatorii înțeleg atât tehnologia, cât și limitele ei, precum și strategii de verificare a faptelor.</p>
+<p><strong>Grilă de referință:</strong> DigComp 3.0 (Cosgrove &amp; Cachia, 2025) integrează transversal competența legată de IA în cadrul european al competențelor digitale. Poate fi folosit pentru a formula ce competențe digitale și legate de IA exersează participanții în activitate.</p>
+<p><strong>Atenție la confidențialitate:</strong> nu introduce în instrumente externe date personale ale participanților sau materiale nepublicate, decât dacă politica instituției și termenii instrumentului o permit (Miao &amp; Holmes, 2023, insistă pe protecția datelor).</p></div><h3 id="g-11">Reperul 3. Situația în care va fi folosită prezentarea</h3><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Context</strong></th>
+<th><strong>Ce urmărim cu prioritate</strong></th>
+<th><strong>Ce presupune pentru prezentare</strong></th>
+<th><strong>Ce putem verifica</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curs pentru studenți</td>
+<td>Construirea și aplicarea înțelegerii</td>
+<td>Explicații gradate, exemple, legături cu noțiunile anterioare, întrebări și exerciții</td>
+<td>Pot explica ideea și o pot aplica într-o situație nouă?</td>
+</tr>
+<tr>
+<td>Workshop</td>
+<td>Exersarea unei competențe și realizarea unui produs</td>
+<td>Instrucțiuni clare, demonstrații, timp de lucru, criterii și feedback</td>
+<td>Ce au realizat și cum pot îmbunătăți rezultatul?</td>
+</tr>
+<tr>
+<td>Webinar</td>
+<td>Un rezultat realizabil online, în timpul disponibil</td>
+<td>Segmente delimitate, demonstrații lizibile pe ecran, interacțiuni accesibile și resurse pentru continuare</td>
+<td>Pot răspunde, decide sau executa pasul urmărit?</td>
+</tr>
+<tr>
+<td>Comunicare la conferință</td>
+<td>Înțelegerea contribuției și evaluarea argumentului</td>
+<td>Problemă clară, metodă suficient explicată, rezultate selectate, limite și implicații</td>
+<td>Publicul poate identifica ce aduce cercetarea și pe ce dovezi se sprijină?</td>
+</tr>
+<tr>
+<td>Prezentare pentru decizie</td>
+<td>Alegerea informată a unei opțiuni</td>
+<td>Criterii, alternative, dovezi, costuri și consecințe</td>
+<td>Este clar ce decizie se solicită și de ce?</td>
+</tr>
+<tr>
+<td>Material pentru studiu individual</td>
+<td>Înțelegerea fără prezentator</td>
+<td>Explicații complete în note sau în materialul însoțitor; ghidaj clar prin întrebări și exemple</td>
+<td>Poate cineva fără prezentator să urmărească și să aplice ideea?</td>
+</tr>
+</tbody>
+</table></div><p>Durata, mărimea grupului, participarea fizică sau online și posibilitatea de a oferi feedback schimbă ceea ce este realist să obținem.</p><p>Rolul rezonabil al IA diferă și el de la un context la altul. Tabelul următor oferă recomandări practice, nu rezultate de cercetare:</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Context</strong></th>
+<th><strong>Utilizări utile ale IA în pregătire</strong></th>
+<th><strong>Limite care rămân la autor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curs</td>
+<td>Exemple alternative, analogii, întrebări de verificare, variante de explicație pentru niveluri diferite</td>
+<td>Validarea științifică a exemplelor; calibrarea la nivelul grupului; sarcini în care studenții gândesc înainte de a apela la IA</td>
+</tr>
+<tr>
+<td>Workshop</td>
+<td>Materiale de lucru, exemple „bune” și „slabe” pentru analiză, criterii de evaluare</td>
+<td>Nivelul de IA permis în activitate, declarat explicit; produsul participanților însoțit de justificarea alegerilor lor</td>
+</tr>
+<tr>
+<td>Webinar</td>
+<td>Transcrieri, subtitrări, rezumate ale resurselor, variante de recapitulare</td>
+<td>Verificarea transcrierilor și a rezumatelor; alegerea interacțiunilor realizabile de pe telefon sau doar prin chat</td>
+</tr>
+<tr>
+<td>Comunicare științifică</td>
+<td>Clarificarea formulărilor, simplificarea unui text dens, întrebări posibile din sală</td>
+<td>Rezultatele, interpretările și citările; responsabilitatea științifică nu poate fi delegată</td>
+</tr>
+<tr>
+<td>Prezentare pentru decizie</td>
+<td>Structurarea comparațiilor, ordonarea criteriilor</td>
+<td>Toate cifrele și sursele, verificate în documentele primare</td>
+</tr>
+<tr>
+<td>Studiu individual</td>
+<td>Note explicative, glosar, întrebări de autoevaluare</td>
+<td>Corectitudinea notelor; accesibilitatea materialului (secțiunea 7.5)</td>
+</tr>
+</tbody>
+</table></div><h3 id="g-12">Reperul 4. Firul logic al ideilor</h3><p>Publicul are nevoie să înțeleagă de ce urmează o idee după alta. Structura trebuie să susțină scopul. Împărțirea conținutului în segmente clare, în ritmul publicului, corespunde principiului segmentării (Mayer, 2024).</p><p>La un curs poate funcționa: <strong>întrebare → explicație → exemplu → aplicare → verificare</strong>.</p><p>La un workshop: <strong>provocare → demonstrație → lucru ghidat → lucru propriu → feedback</strong>.</p><p>La o comunicare științifică: <strong>problemă → lacună → investigație → rezultat → contribuție și limite</strong>.</p><p>Storytellingul poate susține aceste structuri atunci când face vizibile problema, demersul și consecințele. Rigoarea cere ca incertitudinile și limitele să rămână vizibile.</p><div class="callout"><p><strong>Cu IA generativă</strong></p>
+<p><strong>Ce poate face IA:</strong> propune două sau trei trasee alternative pornind de la rezultatul formulat, evidențiază goluri sau salturi în argumentație.</p>
+<p><strong>Ce rămâne la autor:</strong> alegerea traseului și justificarea lui. Verifică dacă poți explica de ce fiecare secțiune urmează după cea anterioară; un traseu „plauzibil” nu este automat și unul potrivit scopului tău.</p>
+<p><strong>Repere de calitate:</strong> structura trebuie să fie aliniată cu rezultatul și cu modul de verificare (Biggs, 1996).</p></div><h3 id="g-13">Reperul 5. Rolul fiecărui slide</h3><p>Pentru fiecare slide merită să întrebăm: <strong>„La ce ajută acest slide, în acest moment?”</strong></p><p>Poate introduce o întrebare, explica o relație, arăta o dovadă, compara variante sau ghida o activitate. Dacă rolul este neclar, trebuie revizuit conținutul sau locul său în prezentare.</p><p>Designul se judecă în raport cu acest rol:</p><ul>
+<li><p>Textul poate fi citit în condițiile reale de prezentare?</p></li>
+<li><p>Graficul permite observarea rezultatului relevant?</p></li>
+<li><p>Imaginea ajută la înțelegerea ideii?</p></li>
+<li><p>Titlul orientează publicul?</p></li>
+<li><p>Sursele, cifrele și limitele sunt corect reprezentate?</p></li>
+</ul><p>O prezentare destinată și lecturii individuale are nevoie de explicații suplimentare în note sau într-un material însoțitor. Această utilizare trebuie stabilită de la început.</p><h4 id="g-14">Design: un minim fundamentat în teoria învățării</h4><p>Teoria învățării multimedia (Mayer, 2024) oferă deja principiile cu cea mai bună susținere pentru slideuri: coerența (elimini ce nu ajută), semnalizarea (arăți ce este important), contiguitatea spațială (pui explicația lângă element) și segmentarea.</p><p>Legile Gestalt (proximitate, similaritate, figură–fundal, continuitate, închidere) descriu cum grupează ochiul elementele de pe un ecran. Ele pot fi folosite ca <strong>euristici de design</strong> care fac aceste principii mai ușor de aplicat.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Lege Gestalt</strong></th>
+<th><strong>Ce înseamnă pe un slide</strong></th>
+<th><strong>Principiu apropiat din învățarea multimedia</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proximitate</td>
+<td>Eticheta stă lângă elementul pe care îl explică; elementele care aparțin aceleiași idei sunt grupate, iar între grupuri rămâne spațiu liber</td>
+<td>Contiguitatea spațială</td>
+</tr>
+<tr>
+<td>Similaritate</td>
+<td>Elementele cu același rol arată la fel (culoare, formă, mărime); un element care iese în evidență are un motiv</td>
+<td>Semnalizarea</td>
+</tr>
+<tr>
+<td>Figură–fundal</td>
+<td>Ideea centrală se distinge clar de fundal (contrast, spațiu liber); fără imagini decorative care concurează cu mesajul</td>
+<td>Coerența</td>
+</tr>
+<tr>
+<td>Continuitate</td>
+<td>Ochiul poate urmări traseul de citire (de la titlu la dovadă, de la cauză la efect), fără salturi</td>
+<td>Segmentarea; ghidarea atenției</td>
+</tr>
+<tr>
+<td>Închidere</td>
+<td>Nu trasezi chenare sau linii în plus; grupul se percepe și fără ele</td>
+<td>Coerența</td>
+</tr>
+</tbody>
+</table></div><p><strong>Ce spun dovezile.</strong> Legile Gestalt sunt un cadru solid al psihologiei percepției, însă dovezile directe că aplicarea lor îmbunătățește <em>învățarea</em> sunt limitate și provin mai ales din studii mici, aplicate. Un exemplu este un studiu cvasi-experimental din 2021, realizat cu 30 de studenți, pe o singură temă (prim ajutor), în care paginile electronice construite pe legi Gestalt au dus la scoruri mai bune; designul, eșantionul și instrumentul de măsură nu permit generalizări (vezi „Resurse web consultate”). De aceea recomandăm tratarea lor ca ghid de design, verificat prin testare cu publicul, nu ca lege a învățării.</p><p><strong>Cât text pe un slide proiectat.</strong> Propunem o euristică de lucru, nu o regulă validată experimental: sub aproximativ 75 de cuvinte, cel mult patru elemente într-o listă și font de cel puțin 24 pt pentru conținutul proiectat. La 24 pt, un slide 16:9 cuprinde circa 11–12 rânduri de text, iar 75 de cuvinte lasă loc pentru spațiu liber și pentru un element vizual. Pragul de font este mai permisiv decât cel al lui Kawasaki (30 pt), iar limita de patru elemente este compatibilă cu estimarea capacității memoriei de lucru la aproximativ patru unități (Cowan, 2001). Când o listă are mai multe elemente, le grupezi în cel mult două blocuri distincte vizual sau le distribui pe slideuri succesive.</p><p><strong>Excepția: textul-ancoră.</strong> O definiție, un citat sau un enunț normativ care nu poate fi reformulat fără a-i schimba sensul poate rămâne integral, până la aproximativ 120 de cuvinte, dacă este singurul bloc de text al slideului, are sursa indicată, păstrează fontul de cel puțin 24 pt, are 2–3 termeni-cheie evidențiați și i se acordă timp de lectură. Excepția are sprijin empiric: meta-analiza lui Adesope și Nesbit (2012) arată că textul scris adăugat explicației orale îi ajută pe cursanții cu cunoștințe anterioare reduse, în materialele cu ritm impus și fără imagini, iar afișarea termenilor-cheie dă rezultate mai bune decât textul identic cu narațiunea. Mayer și Johnson (2008) au obținut efecte similare pentru expresii scurte care ghidează atenția. Citirea în gând a 120 de cuvinte durează aproximativ 30 de secunde (Brysbaert, 2019), de aceea lectura trebuie sincronizată cu discursul. Un astfel de slide nu trece testul privirii al lui Duarte; excepția este acceptabilă atât timp cât rămâne rară și asumată.</p><div class="callout"><p><strong>Cu IA generativă</strong></p>
+<p><strong>Imaginile generate cu IA: decizia ține de funcție, nu de proveniență.</strong> Evidențele sunt mixte și provin din contexte restrânse. Într-un studiu cvasi-experimental cu începători în limba japoneză, ilustrațiile mnemonice generate cu IA nu au îmbunătățit semnificativ memorarea kanji față de mnemonicele fără imagini, dar au fost asociate cu o percepție mai scăzută a presiunii de timp și cu atitudini mai favorabile (Bhurle, 2025). Într-un experiment cu 40 de cursanți de engleză, textul însoțit de imagini generate cu IA a depășit textul simplu la reținere și înțelegere semantică, însă designul nu a inclus o condiție cu imagini tradiționale, deci avantajul nu poate fi atribuit faptului că imaginile erau generate (Ye &amp; Yan, 2026).</p>
+<p><strong>Reprezentări stereotipe:</strong> modelele text-imagine pot produce stereotipuri demografice chiar și pentru prompturi obișnuite, iar încercările utilizatorilor de a le contracara nu le elimină (Bianchi et al., 2023). Verifică imaginile cu personaje, profesii sau culturi.</p>
+<p><strong>Precizie:</strong> pentru diagrame științifice, grafice și scheme, verifică fiecare etichetă, scară și relație. Construiește elementele care poartă informație (etichete, cifre, text) ca elemente editabile, nu ca parte a imaginii generate.</p>
+<p><strong>Calitatea estetică nu garantează eficiența didactică</strong> (Wu et al., 2026, preprint). Testează slideurile prin rolul lor, nu prin aspect.</p></div><h3 id="g-15">Reperul 6. Dovada că prezentarea și-a atins scopul</h3><p>Un ultim slide de sinteză poate reaminti ideile. Pentru a verifica rezultatul, avem nevoie de o acțiune a publicului: o explicație, o alegere argumentată, o aplicație sau un produs.</p><h2 id="g-16">4. Decizii practice înainte de a alege instrumentul</h2><p>Cele șase repere stabilesc <strong>ce</strong> urmărim. Înainte de a deschide un program, mai trebuie stabilite câteva decizii practice: ce tip de prezentare construim, cum o livrăm, unde o partajăm și în ce format o realizăm. Recomandările din această secțiune provin din practica didactică și din documentația instrumentelor.</p><h3 id="g-17">4.1. Tipul de prezentare</h3><p>Distincția cea mai utilă este între prezentarea care <strong>trebuie să se poată citi singură</strong> (suport de curs) și cea care <strong>însoțește o persoană care vorbește</strong> (prelegere, conferință). Aceeași informație cere construcții diferite.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Criteriu</strong></th>
+<th><strong>Informativă (suport de curs)</strong></th>
+<th><strong>Pentru prelegere sau conferință</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funcția</td>
+<td>Sprijină studiul înainte, în timpul și după întâlnire; poate fi consultată fără prezentator</td>
+<td>Susține discursul vorbitorului; are sens în principal împreună cu acesta</td>
+</tr>
+<tr>
+<td>Textul</td>
+<td>Mai multe explicații, definiții, scheme etichetate; detaliile pot trece în notele de vorbitor sau într-un material însoțitor</td>
+<td>Puțin text pe ecran; mesaj principal în titlu; detaliile sunt spuse, nu scrise</td>
+</tr>
+<tr>
+<td>Ritmul</td>
+<td>Stabilit de cititor</td>
+<td>Stabilit de vorbitor; publicul nu se poate întoarce</td>
+</tr>
+<tr>
+<td>Rolul IA</td>
+<td>Note explicative, glosar, întrebări de autoevaluare, variante pe niveluri</td>
+<td>Clarificarea mesajului, întrebări posibile din sală, scenariu cu timpi</td>
+</tr>
+<tr>
+<td>Riscul principal</td>
+<td>Materialul devine un text lung așezat pe slideuri</td>
+<td>Slideurile devin un script citit sau o decorare fără rol</td>
+</tr>
+</tbody>
+</table></div><p>Dacă aceeași prezentare servește ambelor scopuri, este mai sigur să păstrezi <strong>un fișier de prezentare</strong> (puțin text) și <strong>un material de studiu</strong> separat (note sau document), decât să încerci un compromis care nu funcționează bine în niciuna dintre situații. Duarte (2014) numește acest al doilea tip de material <em>slidedoc</em>: un document vizual, construit în programul de prezentare, dar gândit pentru lectură, nu pentru proiecție.</p><h3 id="g-18">4.2. Modul de livrare: față în față sau online</h3><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Criteriu</strong></th>
+<th><strong>Față în față</strong></th>
+<th><strong>Online (sincron)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lizibilitate</td>
+<td>Se judecă în raport cu sala: distanța până la ultimul rând, proiectorul, lumina</td>
+<td>Se judecă pe ecranele participanților, inclusiv pe laptop mic sau telefon; textul mic și diagramele dense se pierd</td>
+</tr>
+<tr>
+<td>Atenția</td>
+<td>Vorbitorul poate ghida atenția prin gest și prin deplasare</td>
+<td>Atenția trebuie ghidată prin elemente de pe ecran (evidențiere, apariție treptată, titluri-mesaj)</td>
+</tr>
+<tr>
+<td>Interacțiunea</td>
+<td>Întrebări directe, discuții, lucru în perechi</td>
+<td>Chat, sondaje, spații de lucru comune; interacțiunile trebuie să funcționeze și de pe telefon</td>
+</tr>
+<tr>
+<td>Accesibilitate</td>
+<td>Material tipărit sau trimis în avans pentru cine are nevoie</td>
+<td>Subtitrări, transcriere, înregistrare; documentul partajat trebuie să fie accesibil cititoarelor de ecran</td>
+</tr>
+<tr>
+<td>Pregătirea</td>
+<td>Testarea echipamentului din sală și a fișierului pe calculatorul de acolo</td>
+<td>Testarea partajării ecranului, a sunetului și a linkurilor; plan de rezervă dacă internetul cedează</td>
+</tr>
+</tbody>
+</table></div><div class="callout"><p><strong>Cu IA generativă</strong></p>
+<p><strong>Ce poate face IA:</strong> transcrieri, subtitrări și rezumate ale înregistrării, întrebări de recapitulare, variante de text alternativ.</p>
+<p><strong>Ce rămâne la autor:</strong> verificarea transcrierilor (termeni de specialitate, nume proprii) și decizia asupra interacțiunilor care chiar funcționează pentru grupul tău.</p></div><h3 id="g-19">4.3. Modul de partajare: unde ajunge materialul</h3><p>Locul în care pui materialul decide cine îl poate găsi, cât timp rămâne disponibil și ce poate face cu el altcineva. Merită hotărât <strong>înainte</strong> de a include imagini sau citate, pentru că drepturile asupra lor condiționează opțiunile.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Locul</strong></th>
+<th><strong>Ce oferă</strong></th>
+<th><strong>Ce verifici</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platforma de curs (Classroom sau alt LMS)</td>
+<td>Acces limitat la studenții cursului; ușor de actualizat; potrivit pentru materiale care conțin elemente cu drepturi de autor ale terților</td>
+<td>Cine are acces; dacă materialul rămâne disponibil și după curs; dacă fișierul este accesibil</td>
+</tr>
+<tr>
+<td>Repozitoriu deschis (de exemplu Zenodo)</td>
+<td>Document citabil, cu identificator persistent (DOI); licență deschisă (implicit, Creative Commons Atribuire 4.0); versiuni succesive legate între ele. Pentru previzualizare în browser, se recomandă încărcarea unui PDF</td>
+<td>Dreptul de a publica toate elementele din slideuri (imagini, grafice, citate); lipsa datelor personale; după publicare fișierele nu se mai modifică, ci se încarcă o versiune nouă</td>
+</tr>
+<tr>
+<td>Site-ul conferinței sau al evenimentului</td>
+<td>Vizibilitate pentru participanți; uneori cerută de organizatori</td>
+<td>Regulile organizatorilor (format, licență, termen); dacă există și o copie într-un repozitoriu cu DOI</td>
+</tr>
+</tbody>
+</table></div><p>Pentru orice loc de partajare public, o verificare minimă înainte de încărcare: (1) licența fiecărei imagini sau a fiecărui grafic reutilizat; (2) mențiunea utilizării IA, unde este cazul; (3) data și versiunea, în subsolul primului sau ultimului slide; (4) formatul (PDF pentru lectură, fișierul editabil doar dacă permiți reutilizarea). Platformele și politicile se schimbă; consultă ghidul repozitoriului și regulile instituției tale.</p><h3 id="g-20">4.4. Formatul în care construiești</h3><p>Alegerea formatului depinde de scop, de lucrul în echipă și de modul de livrare. Tabelul oferă o orientare practică; funcțiile instrumentelor se modifică des, deci verifică-le înainte de a te angaja într-un format.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Format</strong></th>
+<th><strong>Când este potrivit</strong></th>
+<th><strong>Atenție</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PowerPoint</td>
+<td>Control fin asupra layoutului, note de vorbitor, lucru offline, export PDF; standard în multe săli de conferință</td>
+<td>Fișierul poate arăta diferit pe alt calculator (fonturi, versiuni); verifică în sala unde prezinți (sau transfromă în PDF – dar pierzi animația, dacă există)</td>
+</tr>
+<tr>
+<td>Google Slides</td>
+<td>Lucru în echipă simultan, partajare prin link, comentarii; acces de pe orice dispozitiv</td>
+<td>Dependență de conexiune și de contul Google; verifică politica instituției privind datele stocate</td>
+</tr>
+<tr>
+<td>Canva</td>
+<td>Prezentări cu accent vizual, șabloane, materiale grafice însoțitoare</td>
+<td>Șabloanele atractive pot încuraja decorul în locul funcției; verifică licența elementelor folosite și exportul în formate accesibile</td>
+</tr>
+<tr>
+<td>Prezi</td>
+<td>Traseu non-liniar sau „hartă” a ideilor, când relațiile dintre părți sunt chiar mesajul</td>
+<td>Zoomul și mișcarea pot dezorienta sau obosi publicul; potrivit rar și cu moderație</td>
+</tr>
+<tr>
+<td>Padlet</td>
+<td>Nu este un instrument de prezentare propriu-zis, ci un panou colaborativ: utilă pentru colectarea contribuțiilor, a întrebărilor sau a produselor participanților în timpul activității</td>
+<td>Pentru conținutul explicativ rămâne nevoie de un format de prezentare; clarifică cine poate vedea și modifica panoul</td>
+</tr>
+</tbody>
+</table></div><h3 id="g-21">4.5. Publicul: întrebări practice de adăugat</h3><p>Pe lângă ce am spus la Reperul 2, pentru alegerile din această secțiune merită să afli: <strong>câți</strong> participanți sunt și cât de eterogen este grupul; <strong>în ce limbă</strong> lucrează (română, engleză sau ambele) și dacă materialul trebuie să existe în două variante; <strong>ce așteaptă</strong> de la întâlnire (să învețe ceva anume, să decidă, să se informeze); <strong>ce dispozitive</strong> vor folosi; <strong>cât de mult</strong> au lucrat cu IA generativă. Răspunsurile influențează tipul de material, formatul, densitatea textului și nivelul de IA permis în activități.</p><h2 id="g-22">5. Instrumente IA și biblioteci de resurse</h2><p>Lista de mai jos are un scop de orientare. Instrumentele de acest tip se schimbă rapid (funcții, planuri, prețuri, condiții de utilizare), iar descrierile provin în mare parte din documentația producătorilor și din recenzii secundare. <strong>Înainte de a folosi un instrument cu studenții sau cu materiale ale instituției, verifică-i termenii de utilizare, politica de date, costurile și modul în care tratează conținutul încărcat.</strong></p><h3 id="g-23">5.1. Instrumente specifice prezentărilor</h3><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Instrument</strong></th>
+<th><strong>Ce face (conform descrierii producătorului sau a surselor consultate)</strong></th>
+<th><strong>De verificat</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gamma</td>
+<td>Generează prezentări, documente și pagini web dintr-un prompt, dintr-un text, dintr-un document încărcat sau dintr-un link. Exportă în PDF, PowerPoint (PPTX) și PNG; nu are export direct în Google Slides (se poate deschide fișierul PPTX în Google Slides)</td>
+<td>Formatul este de tip „card”, nu slide 16:9 clasic, deci exportul PPTX poate cere ajustări; pe planul gratuit exporturile poartă filigran; verifică fiecare afirmație și cifră din conținutul generat</td>
+</tr>
+<tr>
+<td>Napkin</td>
+<td>Transformă un text structurat în diagrame, scheme și infografice editabile; exportă în PNG, PDF, SVG și PPT (disponibilitatea formatelor depinde de plan)</td>
+<td>Rezultate mai bune cu text structurat; verifică fiecare etichetă și relație din diagramă; el produce elemente vizuale, nu o prezentare completă</td>
+</tr>
+<tr>
+<td>SlideSpeak</td>
+<td>Generator de prezentări și, separat, bibliotecă gratuită de prompturi de design pentru slideuri (vezi secțiunea 5.3)</td>
+<td>La fel ca la celelalte generatoare: produsul rapid nu garantează rolul didactic al slideurilor</td>
+</tr>
+</tbody>
+</table></div><h3 id="g-24">5.2. Asistenți de care te poți ajuta în etapele pregătirii</h3><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Instrument</strong></th>
+<th><strong>Utilizări posibile în pregătirea unei prezentări</strong></th>
+<th><strong>De verificat</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>Auditul unui text de prezentare, trasee alternative, scenariu slide cu slide, note de vorbitor, întrebări de verificare, propuneri de text alternativ</td>
+<td>Conținutul factual și referințele (secțiunea 7.1); nu încărca date personale sau materiale confidențiale fără acord instituțional</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>Aceleași tipuri de utilizare; util pentru lucrul cu documente lungi și pentru rescrierea unui text în registre diferite</td>
+<td>La fel; mențiunea utilizării IA și verificarea tuturor surselor</td>
+</tr>
+<tr>
+<td>NotebookLM</td>
+<td>Lucrează pe sursele pe care le încarci (PDF, Docs, Slides, linkuri, audio) și răspunde cu trimiteri la acestea; poate genera rezumate, ghiduri de studiu, hărți mentale și „prezentări” audio sau video pe baza sursei</td>
+<td>Ancorarea în surse nu elimină erorile de interpretare; verifică citările în textul original; verifică politica de date a contului instituțional; materialele generate sunt rezumate, nu argumentul tău</td>
+</tr>
+</tbody>
+</table></div><p><strong>O regulă comună.</strong> Folosește asistentul pe etape și cere-i variante pe care apoi le judeci tu (secțiunea 6), în loc să-i ceri o prezentare completă dintr-un singur prompt. Un asistent nu cunoaște publicul tău, scopul tău și ceea ce știi deja; acestea trebuie să-i spui explicit.</p><h3 id="g-25">5.3. Biblioteci de resurse: șabloane și prompturi</h3><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Resursă</strong></th>
+<th><strong>Ce găsești</strong></th>
+<th><strong>Observații</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SlideSpeak – bibliotecă de prompturi de design</td>
+<td>Prompturi pentru idei de design al prezentărilor, copiabile fără cont; descrise ca resursă deschisă și gratuită, pentru ChatGPT, Claude și alți asistenți</td>
+<td>Orientate spre aspect vizual; alege-le după funcția slideului (Reperul 5), nu după atractivitate</td>
+</tr>
+<tr>
+<td>OpenAI Academy</td>
+<td>Hub public gratuit cu cursuri, înregistrări și exemple de prompturi; include materiale pentru educatori și o sesiune dedicată cadrelor didactice din învățământul superior</td>
+<td>O parte a resurselor se adresează învățământului preuniversitar; adaptează-le contextului universitar. Resursă a unui producător, deci descrie utilizarea produselor sale</td>
+</tr>
+<tr>
+<td>Ghid OpenAI pentru educatori (Centrul de ajutor)</td>
+<td>Prompturi de pornire dezvoltate cu Ethan și Lilach Mollick, cu avertismente privind erorile și prejudecățile modelelor</td>
+<td>Sunt sugestii de pornire, nu rețete; ghidul însuși recomandă adaptarea</td>
+</tr>
+<tr>
+<td>Anthropic – ghiduri de prompting</td>
+<td>Bune practici de formulare a prompturilor în documentația Anthropic; „Prompt library” oficială din documentația Claude Code este orientată spre utilizarea Claude Code, nu spre conversații obișnuite</td>
+<td>Biblioteca de prompturi din vechea documentație a fost, conform unui ghid terț, redirecționată către ghidul de bune practici; verifică direct paginile curente</td>
+</tr>
+<tr>
+<td>Șabloane</td>
+<td>Galeriile de șabloane din PowerPoint, Google Slides și Canva; eventual șabloanele instituției tale</td>
+<td>Un șablon impune structura vizuală, nu și logica didactică; elimină elementele decorative care nu au rol</td>
+</tr>
+</tbody>
+</table></div><p>Prompturile din biblioteci sunt <strong>puncte de pornire</strong>. Un prompt util pentru prezentări spune: scopul formulat ca rezultat, publicul, durata, formatul, ce să <strong>nu</strong> facă asistentul (de exemplu, să nu inventeze referințe) și ce etapă a fluxului vrei să acoperi acum. Testează-l pe un fragment mic înainte să-l folosești pentru întreaga prezentare.</p><h2 id="g-26">6. Un flux de lucru cu IA generativă și puncte de decizie umană</h2><p>Fluxul de mai jos păstrează ordinea audit → schiță → scenariu → imagini → finalizare. Recomandarea practică este ca fiecare etapă să fie aprobată explicit înainte de următoarea, pentru ca erorile să nu se propage și să nu fie multiplicate într-o prezentare întreagă. Un prompt unic care generează tot deckul dintr-o dată ascunde deciziile pe care tocmai le descriem aici.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Etapă</strong></th>
+<th><strong>Ce poate face IA</strong></th>
+<th><strong>Ce decizi și verifici tu</strong></th>
+<th><strong>Reper</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Audit</td>
+<td>Citește prezentarea existentă sau textul-sursă (articol, capitol, notițe); rezumă fiecare slide sau secțiune, semnalează text dens, redundanțe, posibile informații depășite</td>
+<td>Dacă diagnosticul corespunde scopului și publicului; ce este depășit, verificat în surse; ce păstrezi, reformulezi sau elimini</td>
+<td>Biggs (1996); Mayer (2024); Kosslyn et al. (2012)</td>
+</tr>
+<tr>
+<td>2. Schiță</td>
+<td>Propune structuri alternative, titluri-mesaj, număr de slideuri</td>
+<td>Alegerea traseului; rolul fiecărui slide; ce se mută în note</td>
+<td>Pereira et al. (2024)</td>
+</tr>
+<tr>
+<td>3. Scenariu slide cu slide</td>
+<td>Redactează un prim scenariu din traseul aprobat: mesaj, conținut pe ecran, activitate, timp</td>
+<td>Corectitudinea conținutului și a cifrelor; încadrarea în timp; activitățile care păstrează efortul participantului</td>
+<td>Fan et al. (2025); Bastani et al. (2025)</td>
+</tr>
+<tr>
+<td>4. Imagini și diagrame</td>
+<td>Generează variante vizuale pe baza unor prompturi aprobate</td>
+<td>Funcția imaginii; precizia etichetelor; reprezentări stereotipe; licență și transparență</td>
+<td>Bianchi et al. (2023); Bhurle (2025); Ye &amp; Yan (2026)</td>
+</tr>
+<tr>
+<td>5. Finalizare</td>
+<td>Sugerează alt text, note pentru prezentator, rezumat pentru material însoțitor</td>
+<td>Verificarea integrală a surselor și a referințelor; accesibilitate; mențiunea utilizării IA</td>
+<td>Bhattacharyya et al. (2023); W3C (2023)</td>
+</tr>
+</tbody>
+</table></div><h2 id="g-27">7. Riscuri specifice și verificări minime</h2><h4 id="g-28">7.1. Referințe inexistente sau inexacte</h4><p>Modelele de limbaj pot genera referințe plauzibile care nu există sau care sunt inexacte. Într-un studiu pe 115 referințe generate de ChatGPT (GPT-3.5) pentru conținut medical, 47% erau inventate, 46% reale, dar folosite inexact, și doar 7% reale și corecte (Bhattacharyya et al., 2023). Modelele s-au schimbat de atunci, iar cifrele nu se transferă direct la instrumentele actuale; problema a rămas însă obiect de cercetare (Byun et al., 2024). Regula minimă: <strong>nu pui în prezentare nicio referință pe care nu ai deschis-o</strong>. Verifică existența (DOI sau pagina editorului), datele bibliografice (autori, an, revistă) și faptul că afirmația apare efectiv în sursă.</p><h4 id="g-29">7.2. Externalizarea efortului cognitiv</h4><p>Vezi secțiunea 2.3. Regula practică: IA poate propune, dar autorul trebuie să poată explica și apăra fiecare alegere, fără instrument. La fel, o activitate pentru public trebuie construită astfel încât participanții să facă mai întâi un demers propriu.</p><h4 id="g-30">7.3. Prejudecăți și reprezentări</h4><p>Imaginile și exemplele generate pot reproduce stereotipuri (Bianchi et al., 2023). Revizuiește, înlocuiește sau reformulează, în loc să accepți prima variantă.</p><h4 id="g-31">7.4. Confidențialitate, transparență și responsabilitate</h4><p>Orientările UNESCO (Miao &amp; Holmes, 2023) propun o abordare centrată pe om și accentuează protecția datelor și validarea pedagogică și etică a instrumentelor. Recomandări practice: nu încărca date personale sau materiale nepublicate în instrumente externe fără acordul instituțional; respectă termenii de licență ai instrumentului; menționează, într-o notă scurtă, unde ai folosit IA (de exemplu, imagini sau ciorne de text) și că ai verificat rezultatul.</p><h4 id="g-32">7.5. Accesibilitate</h4><p>Standardul WCAG 2.2 (W3C, 2023) cere text alternativ pentru conținutul non-text (criteriul de succes 1.1.1). Un asistent IA poate propune un text alternativ, dar tu trebuie să verifici dacă transmite informația relevantă. Verifică și contrastul, mărimea textului și lizibilitatea de pe ecranul participanților.</p><h2 id="g-33">8. După audit: reproiectarea în cinci pași</h2><p>După audit, urmează reproiectarea: transformi constatările în decizii concrete despre prezentare. Auditul îți spune unde sunt problemele; pasul următor stabilește ce schimbi și cum va funcționa noua versiune.</p><h3 id="g-34">Pasul 1. Transformi constatările în decizii</h3><p>Fiecare observație din audit trebuie să ducă la o intervenție verificabilă.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Constatare din audit</strong></th>
+<th><strong>Decizie de reproiectare</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scopul este prea general</td>
+<td>Formulezi ce vor putea face participanții la final.</td>
+</tr>
+<tr>
+<td>Sunt prea multe informații pentru timpul disponibil</td>
+<td>Selectezi conținutul pentru prezentare și muți detaliile în note sau într-un material însoțitor.</td>
+</tr>
+<tr>
+<td>Ordinea ideilor este greu de urmărit</td>
+<td>Reconstruiești succesiunea explicațiilor.</td>
+</tr>
+<tr>
+<td>Conceptele rămân abstracte</td>
+<td>Introduci exemple, comparații sau demonstrații.</td>
+</tr>
+<tr>
+<td>Publicul doar ascultă</td>
+<td>Adaugi sarcini legate de rezultatul urmărit, în care participanții gândesc înainte de a apela la IA.</td>
+</tr>
+<tr>
+<td>Slideurile sunt aglomerate</td>
+<td>Redistribui conținutul și alegi o reprezentare potrivită fiecărei idei.</td>
+</tr>
+<tr>
+<td>Încheierea este generică</td>
+<td>Formulezi sinteza și o sarcină de transfer sau un pas următor.</td>
+</tr>
+<tr>
+<td>Nou: imaginile sunt decorative sau pot induce în eroare</td>
+<td>Păstrezi doar imaginile cu rol; refaci etichetele ca text editabil; verifici reprezentările și alt textul.</td>
+</tr>
+<tr>
+<td>Nou: conținutul sau referințele provin din ciorne generate de IA, neverificate</td>
+<td>Verifici fiecare afirmație, cifră și referință în sursa primară; elimini ce nu poate fi verificat.</td>
+</tr>
+<tr>
+<td>Nou: activitățile pot fi rezolvate integral de un asistent IA</td>
+<td>Redefinești sarcina (demers propriu întâi, apoi IA), declari nivelul de IA permis și adaugi o sarcină de transfer fără IA.</td>
+</tr>
+</tbody>
+</table></div><p><strong>Nu orice problemă se rezolvă prin design.</strong> Dacă explicația este incompletă, schimbarea culorilor sau a imaginilor va lăsa problema în prezentare.</p><h3 id="g-35">Pasul 2. Construiești noul traseu al prezentării</h3><p>Înainte să modifici slideurile, scrii succesiunea ideilor, în câteva rânduri:</p><ul>
+<li><p>De unde pornește publicul?</p></li>
+<li><p>Ce întrebare sau problemă îi propui?</p></li>
+<li><p>Ce trebuie explicat pentru a o înțelege?</p></li>
+<li><p>Ce exemple și dovezi folosești?</p></li>
+<li><p>Unde aplică participanții ceea ce au înțeles?</p></li>
+<li><p>Cu ce idee și cu ce posibilitate de acțiune închei?</p></li>
+</ul><p>Aici decizi ce păstrezi, ce reformulezi, ce reordonezi, ce completezi și ce elimini. Dacă există obligația de a păstra integral conținutul, stabilești ce rămâne pe ecran și ce apare în note, cu respectarea cerințelor autorului.</p><h3 id="g-36">Pasul 3. Scrii scenariul slide cu slide</h3><p>Acesta este <strong>documentul de lucru pe care îl aprobi înainte de producție</strong>. El trebuie să descrie atât ceea ce apare pe ecran, cât și felul în care prezentarea va fi folosită.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Slide</strong></th>
+<th><strong>Mesaj principal</strong></th>
+<th><strong>Conținut pe ecran</strong></th>
+<th><strong>Ce explică prezentatorul / ce face publicul</strong></th>
+<th><strong>Reprezentare vizuală</strong></th>
+<th><strong>Timp</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ideea pe care trebuie să o înțeleagă publicul</td>
+<td>Textul, datele sau întrebarea</td>
+<td>Explicație, demonstrație, răspuns ori activitate</td>
+<td>Diagramă, grafic, fotografie, text etc.</td>
+<td>Durată estimată</td>
+</tr>
+</tbody>
+</table></div><p>Coloana cu mesajul principal te ajută să verifici dacă slideul are o contribuție clară. Coloana cu timpul arată dacă întreaga prezentare încape realist în întâlnire, inclusiv activitățile și discuțiile. Dacă folosești IA pentru o primă ciornă a scenariului, tratează-o ca atare: o propunere pe care o corectezi, nu un document aprobat.</p><h3 id="g-37">Pasul 4. Realizezi un eșantion și apoi prezentarea completă</h3><p>Alegi două-trei slideuri reprezentative: unul cu explicații, unul cu date sau relații și unul cu o activitate. Le construiești pentru a verifica lizibilitatea, densitatea și direcția vizuală. Cu IA, eșantionul are și un rol de control al calității: verifici corectitudinea și tonul înainte de a multiplica soluția pe tot deckul.</p><p>După validarea lor, aplici soluțiile în întreaga prezentare. Acum lucrezi efectiv la fonturi, culori, spațiere, grafice, imagini și animații, în funcție de rolul fiecărui slide.</p><h3 id="g-38">Pasul 5. Testezi prezentarea în utilizare</h3><p>Parcurgi prezentarea cu voce tare și cronometrezi. Verifici dacă explicațiile se leagă, dacă instrucțiunile pot fi urmate și dacă publicul are suficient timp să lucreze.</p><p>Controlezi separat corectitudinea textului, cifrelor și surselor, precum și funcționarea linkurilor și a codului QR. Revii apoi la rezultatul formulat la început: <strong>unde, în această prezentare, se vede că participanții îl pot atinge?</strong></p><p>Așadar, <strong>următorul produs după audit este un plan de reproiectare și un scenariu slide cu slide</strong>. Acestea fac schimbările explicite și permit aprobarea lor înainte de realizarea prezentării.</p><h2 id="g-39">9. Fișă de planificare, de completat înainte de deschiderea PowerPointului</h2><p class="act"><button class="copy" data-t="p1">Copiază fișa de planificare</button></p><pre hidden="" id="p1">9. Fișă de planificare, de completat înainte de deschiderea PowerPointului
+
+Întrebare | Ce stabilim
+Pentru cine construiesc prezentarea? | Publicul și cunoștințele sale inițiale, inclusiv experiența cu IA și nevoile de accesibilitate
+Ce trebuie să poată face la final? | Rezultatul concret, formulat cu verbe observabile
+În ce condiții lucrăm? | Durata, tipul de prezentare (informativă sau pentru prelegere), livrarea (față în față sau online) și posibilitățile de participare
+În ce format construiesc și unde partajez? | Formatul de lucru (PowerPoint, Google Slides, Canva etc.); locul de partajare (platforma de curs, repozitoriu, site-ul evenimentului), licența și versiunea
+Ce idei și dovezi susțin rezultatul? | Conținutul selectat, cu surse deschise și verificate de mine
+Ce va face publicul pe parcurs? | Activitățile și momentele de reflecție; nivelul de IA permis
+Cum verific rezultatul? | Sarcina, răspunsul sau produsul observabil, inclusiv o sarcină de transfer fără IA
+Nou: unde folosesc IA și ce verific? | Etapele în care folosesc IA, ce decid eu, ce verific în surse și cum menționez utilizarea IA
+
+Calitatea unei prezentări se vede în relația dintre scop, conținut, explicație, participare și rezultat. Aspectul vizual trebuie să facă această relație mai ușor de urmărit.
+</pre><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Întrebare</strong></th>
+<th><strong>Ce stabilim</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pentru cine construiesc prezentarea?</td>
+<td>Publicul și cunoștințele sale inițiale, inclusiv experiența cu IA și nevoile de accesibilitate</td>
+</tr>
+<tr>
+<td>Ce trebuie să poată face la final?</td>
+<td>Rezultatul concret, formulat cu verbe observabile</td>
+</tr>
+<tr>
+<td>În ce condiții lucrăm?</td>
+<td>Durata, tipul de prezentare (informativă sau pentru prelegere), livrarea (față în față sau online) și posibilitățile de participare</td>
+</tr>
+<tr>
+<td>În ce format construiesc și unde partajez?</td>
+<td>Formatul de lucru (PowerPoint, Google Slides, Canva etc.); locul de partajare (platforma de curs, repozitoriu, site-ul evenimentului), licența și versiunea</td>
+</tr>
+<tr>
+<td>Ce idei și dovezi susțin rezultatul?</td>
+<td>Conținutul selectat, cu surse deschise și verificate de mine</td>
+</tr>
+<tr>
+<td>Ce va face publicul pe parcurs?</td>
+<td>Activitățile și momentele de reflecție; nivelul de IA permis</td>
+</tr>
+<tr>
+<td>Cum verific rezultatul?</td>
+<td>Sarcina, răspunsul sau produsul observabil, inclusiv o sarcină de transfer fără IA</td>
+</tr>
+<tr>
+<td>Nou: unde folosesc IA și ce verific?</td>
+<td>Etapele în care folosesc IA, ce decid eu, ce verific în surse și cum menționez utilizarea IA</td>
+</tr>
+</tbody>
+</table></div><p><strong>Calitatea unei prezentări se vede în relația dintre scop, conținut, explicație, participare și rezultat.</strong> Aspectul vizual trebuie să facă această relație mai ușor de urmărit.</p><h2 id="g-40">10. Listă de autoaudit pentru propria prezentare</h2><p class="act"><button class="copy" data-t="p2">Copiază lista de autoaudit</button></p><pre hidden="" id="p2">10. Listă de autoaudit pentru propria prezentare
+
+Parcurge prezentarea așa cum o vei folosi cu publicul. Pentru fiecare criteriu, bifează Da, Parțial, Nu sau N/A. La „Parțial” și „Nu”, notează numărul slideului și problema observată. Dacă problema privește întreaga prezentare, notează „ansamblu”.
+
+Titlul prezentării ____________________
+
+Publicul și contextul ____________________
+
+Durata disponibilă ____________________
+
+La final, publicul ar trebui să poată... ____________________
+
+Ce verific | Da | Parțial | Nu | N/A
+1. Scop și public
+Pot formula într-o propoziție ce vreau să înțeleagă, să facă sau să decidă publicul la final. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Explicațiile pornesc de la ceea ce publicul știe deja. Termenii noi sunt explicați când apar. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Volumul de conținut încape în timpul disponibil, cu tot cu întrebări, discuții sau exerciții. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+2. Structură și conținut
+Începutul introduce o întrebare, o problemă sau o situație care arată de ce merită urmărită prezentarea. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Ideile apar într-o ordine pe care publicul o poate urmări. Pot explica de ce o secțiune urmează după alta. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Pot spune ce rol are fiecare slide în locul în care apare. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Dacă am pornit de la un text (articol, capitol, raport), prezentarea urmează traseul de care are nevoie publicul, nu structura textului-sursă. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Exemplele îi ajută pe participanți să înțeleagă ideea și să o recunoască într-o situație nouă. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Afirmațiile importante au surse identificabile, iar cifrele și concluziile respectă datele și limitele studiilor citate. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+3. Slideuri și elemente vizuale
+Titlul și organizarea fiecărui slide arată unde trebuie să privească publicul și ce idee să urmărească. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Textul, graficele și etichetele se pot citi în condițiile reale de prezentare, din sală sau de pe ecranul participanților. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Fiecare imagine, grafic sau diagramă îndeplinește un rol pe care îl pot numi. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Textul de pe ecran poate fi parcurs în timpul în care slideul rămâne vizibil. Detaliile pentru consultare ulterioară au un loc clar. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Mesajul fiecărui slide proiectat se înțelege dintr-o privire. Definițiile și citatele păstrate integral (texte-ancoră) sunt puține, au sursa indicată și primesc timp de lectură. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Elementele care aparțin aceleiași idei sunt grupate, cele cu același rol arată la fel, iar traseul de citire este ușor de urmărit. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Imaginile informative au text alternativ, iar contrastul și mărimea textului sunt adecvate. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+4. Participare și încheiere
+Dacă solicit o activitate, participanții știu ce au de făcut, ce rezultat se așteaptă și cât timp au. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Încheierea formulează ideea pe care publicul ar trebui să o rețină sau pasul pe care îl poate face după întâlnire. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Am o modalitate potrivită contextului de a verifica înțelegerea sau aplicarea, de exemplu printr-o explicație, o alegere argumentată ori un produs. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Am testat materialele folosite efectiv, inclusiv linkurile, codurile QR, videoclipurile sau demonstrațiile. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Am stabilit tipul de material (suport de studiu sau însoțitor al discursului), modul de livrare și locul de partajare; am verificat licențele elementelor reutilizate. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+5. IA generativă (completează dacă ai folosit IA în pregătire sau în activități)
+Pot spune în ce etape am folosit IA și ce am decis eu. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Am verificat în sursa primară fiecare afirmație, cifră și referință; nu am nicio referință pe care să nu o fi deschis. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Imaginile generate au un rol informativ; etichetele, scările și detaliile științifice sunt corecte; am verificat reprezentările stereotipe. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Activitățile cer participanților un demers propriu înainte de a apela la IA; există o sarcină de transfer fără IA și este declarat nivelul de IA permis. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Nu am introdus date personale sau materiale confidențiale în instrumente externe și am respectat politicile instituției și termenii de licență. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+Am menționat utilizarea IA (unde este relevant) și am verificat accesibilitatea elementelor generate. | ☐ Da ☐ Parțial ☐ Nu ☐ N/A
+
+Adaugă o întrebare specifică întâlnirii tale. Bifează-o pe cea relevantă și notează slideul sau momentul care oferă răspunsul.
+
+Context | Întrebare de control
+Curs | Unde aplică studenții ideea pe un exemplu diferit de cel explicat de mine?
+Workshop | Ce realizează participanții în timpul întâlnirii și unde primesc feedback pentru a-și îmbunătăți produsul?
+Webinar | Cum pot participa și verifica ce au înțeles cei care urmăresc de pe telefon sau folosesc doar chatul?
+Comunicare științifică | Poate publicul identifica rezultatul principal, dovezile care îl susțin și limita care îi schimbă interpretarea?
+Cu IA generativă | Ce parte a efortului de gândire rămâne a participanților și cum aflu dacă au învățat, nu doar au produs un rezultat?
+
+Încheie auditul alegând cel mult trei probleme cu efect asupra publicului. Pentru fiecare, consemnează ce ai observat și ce efect are.
+
+Slide sau secțiune | Ce am observat | Ce efect are asupra publicului
+Exemplu: slide 8 | Graficul arată trei comparații, iar toate sunt evidențiate la fel. | Publicul trebuie să ghicească ce comparație susține concluzia pe care o explic.
+1. |  | 
+2. |  | 
+</pre><p><strong>Parcurge prezentarea așa cum o vei folosi cu publicul.</strong> Pentru fiecare criteriu, bifează <strong>Da</strong>, <strong>Parțial</strong>, <strong>Nu</strong> sau <strong>N/A</strong>. La „Parțial” și „Nu”, notează numărul slideului și problema observată. Dacă problema privește întreaga prezentare, notează „ansamblu”.</p><p><strong>Titlul prezentării</strong> ____________________</p><p><strong>Publicul și contextul</strong> ____________________</p><p><strong>Durata disponibilă</strong> ____________________</p><p><strong>La final, publicul ar trebui să poată...</strong> ____________________</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Ce verific</strong></th>
+<th><strong>Da</strong></th>
+<th><strong>Parțial</strong></th>
+<th><strong>Nu</strong></th>
+<th><strong>N/A</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="5"><strong>1. Scop și public</strong></td>
+</tr>
+<tr>
+<td>Pot formula într-o propoziție ce vreau să înțeleagă, să facă sau să decidă publicul la final.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Explicațiile pornesc de la ceea ce publicul știe deja. Termenii noi sunt explicați când apar.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Volumul de conținut încape în timpul disponibil, cu tot cu întrebări, discuții sau exerciții.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td colspan="5"><strong>2. Structură și conținut</strong></td>
+</tr>
+<tr>
+<td>Începutul introduce o întrebare, o problemă sau o situație care arată de ce merită urmărită prezentarea.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Ideile apar într-o ordine pe care publicul o poate urmări. Pot explica de ce o secțiune urmează după alta.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Pot spune ce rol are fiecare slide în locul în care apare.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Dacă am pornit de la un text (articol, capitol, raport), prezentarea urmează traseul de care are nevoie publicul, nu structura textului-sursă.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Exemplele îi ajută pe participanți să înțeleagă ideea și să o recunoască într-o situație nouă.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Afirmațiile importante au surse identificabile, iar cifrele și concluziile respectă datele și limitele studiilor citate.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td colspan="5"><strong>3. Slideuri și elemente vizuale</strong></td>
+</tr>
+<tr>
+<td>Titlul și organizarea fiecărui slide arată unde trebuie să privească publicul și ce idee să urmărească.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Textul, graficele și etichetele se pot citi în condițiile reale de prezentare, din sală sau de pe ecranul participanților.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Fiecare imagine, grafic sau diagramă îndeplinește un rol pe care îl pot numi.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Textul de pe ecran poate fi parcurs în timpul în care slideul rămâne vizibil. Detaliile pentru consultare ulterioară au un loc clar.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Mesajul fiecărui slide proiectat se înțelege dintr-o privire. Definițiile și citatele păstrate integral (texte-ancoră) sunt puține, au sursa indicată și primesc timp de lectură.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Elementele care aparțin aceleiași idei sunt grupate, cele cu același rol arată la fel, iar traseul de citire este ușor de urmărit.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Imaginile informative au text alternativ, iar contrastul și mărimea textului sunt adecvate.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td colspan="5"><strong>4. Participare și încheiere</strong></td>
+</tr>
+<tr>
+<td>Dacă solicit o activitate, participanții știu ce au de făcut, ce rezultat se așteaptă și cât timp au.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Încheierea formulează ideea pe care publicul ar trebui să o rețină sau pasul pe care îl poate face după întâlnire.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Am o modalitate potrivită contextului de a verifica înțelegerea sau aplicarea, de exemplu printr-o explicație, o alegere argumentată ori un produs.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Am testat materialele folosite efectiv, inclusiv linkurile, codurile QR, videoclipurile sau demonstrațiile.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Am stabilit tipul de material (suport de studiu sau însoțitor al discursului), modul de livrare și locul de partajare; am verificat licențele elementelor reutilizate.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td colspan="5"><strong>5. IA generativă (completează dacă ai folosit IA în pregătire sau în activități)</strong></td>
+</tr>
+<tr>
+<td>Pot spune în ce etape am folosit IA și ce am decis eu.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Am verificat în sursa primară fiecare afirmație, cifră și referință; nu am nicio referință pe care să nu o fi deschis.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Imaginile generate au un rol informativ; etichetele, scările și detaliile științifice sunt corecte; am verificat reprezentările stereotipe.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Activitățile cer participanților un demers propriu înainte de a apela la IA; există o sarcină de transfer fără IA și este declarat nivelul de IA permis.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Nu am introdus date personale sau materiale confidențiale în instrumente externe și am respectat politicile instituției și termenii de licență.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>Am menționat utilizarea IA (unde este relevant) și am verificat accesibilitatea elementelor generate.</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></div><p><strong>Adaugă o întrebare specifică întâlnirii tale.</strong> Bifează-o pe cea relevantă și notează slideul sau momentul care oferă răspunsul.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Context</strong></th>
+<th><strong>Întrebare de control</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curs</td>
+<td>Unde aplică studenții ideea pe un exemplu diferit de cel explicat de mine?</td>
+</tr>
+<tr>
+<td>Workshop</td>
+<td>Ce realizează participanții în timpul întâlnirii și unde primesc feedback pentru a-și îmbunătăți produsul?</td>
+</tr>
+<tr>
+<td>Webinar</td>
+<td>Cum pot participa și verifica ce au înțeles cei care urmăresc de pe telefon sau folosesc doar chatul?</td>
+</tr>
+<tr>
+<td>Comunicare științifică</td>
+<td>Poate publicul identifica rezultatul principal, dovezile care îl susțin și limita care îi schimbă interpretarea?</td>
+</tr>
+<tr>
+<td>Cu IA generativă</td>
+<td>Ce parte a efortului de gândire rămâne a participanților și cum aflu dacă au învățat, nu doar au produs un rezultat?</td>
+</tr>
+</tbody>
+</table></div><p><strong>Încheie auditul alegând cel mult trei probleme cu efect asupra publicului.</strong> Pentru fiecare, consemnează ce ai observat și ce efect are.</p><div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Slide sau secțiune</strong></th>
+<th><strong>Ce am observat</strong></th>
+<th><strong>Ce efect are asupra publicului</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Exemplu: slide 8</em></td>
+<td><em>Graficul arată trei comparații, iar toate sunt evidențiate la fel.</em></td>
+<td><em>Publicul trebuie să ghicească ce comparație susține concluzia pe care o explic.</em></td>
+</tr>
+<tr>
+<td>1.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><h2 id="g-41">Referințe (APA 7)</h2><p>Adesope, O. O., &amp; Nesbit, J. C. (2012). Verbal redundancy in multimedia learning environments: A meta-analysis. <em>Journal of Educational Psychology, 104</em>(1), 250–263. <a href="https://doi.org/10.1037/a0026147" rel="noopener" target="_blank">https://doi.org/10.1037/a0026147</a></p><p>Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</em>. Longman.</p><p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences, 122</em>(26), Article e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" rel="noopener" target="_blank">https://doi.org/10.1073/pnas.2422633122</a></p><p>Bhattacharyya, M., Miller, V. M., Bhattacharyya, D., &amp; Miller, L. E. (2023). High rates of fabricated and inaccurate references in ChatGPT-generated medical content. <em>Cureus, 15</em>(5), Article e39238. <a href="https://doi.org/10.7759/cureus.39238" rel="noopener" target="_blank">https://doi.org/10.7759/cureus.39238</a></p><p>Bhurle, M. (2025). Investigating the impact of AI generated mnemonic illustrations on learning Japanese Kanji. <em>International Conference on Computers in Education (ICCE)</em>. Asia-Pacific Society for Computers in Education. <a href="https://library.apsce.net/index.php/ICCE/article/view/5624" rel="noopener" target="_blank">https://library.apsce.net/index.php/ICCE/article/view/5624</a></p><p>Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., &amp; Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In <em>2023 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’23)</em>. ACM. <a href="https://doi.org/10.1145/3593013.3594095" rel="noopener" target="_blank">https://doi.org/10.1145/3593013.3594095</a></p><p>Biggs, J. (1996). Enhancing teaching through constructive alignment. <em>Higher Education, 32</em>(3), 347–364. <a href="https://doi.org/10.1007/BF00138871" rel="noopener" target="_blank">https://doi.org/10.1007/BF00138871</a></p><p>Brysbaert, M. (2019). How many words do we read per minute? A review and meta-analysis of reading rate. <em>Journal of Memory and Language, 109</em>, Article 104047. <a href="https://doi.org/10.1016/j.jml.2019.104047" rel="noopener" target="_blank">https://doi.org/10.1016/j.jml.2019.104047</a></p><p>Byun, C., Vasicek, P., &amp; Seppi, K. (2024). This reference does not exist: An exploration of LLM citation accuracy and relevance. In <em>Proceedings of the Third Workshop on Bridging Human–Computer Interaction and Natural Language Processing</em>. Association for Computational Linguistics. <a href="https://aclanthology.org/2024.hcinlp-1.3" rel="noopener" target="_blank">https://aclanthology.org/2024.hcinlp-1.3</a></p><p>Cosgrove, J., &amp; Cachia, R. (2025). <em>DigComp 3.0: European Digital Competence Framework</em> (5th ed.). Publications Office of the European Union. <a href="https://data.europa.eu/doi/10.2760/0001149" rel="noopener" target="_blank">https://data.europa.eu/doi/10.2760/0001149</a></p><p>Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <em>Behavioral and Brain Sciences, 24</em>(1), 87–114. <a href="https://doi.org/10.1017/S0140525X01003922" rel="noopener" target="_blank">https://doi.org/10.1017/S0140525X01003922</a></p><p>Duarte, N. (2008). <em>slide:ology: The art and science of creating great presentations</em>. O’Reilly Media.</p><p>Duarte, N. (2014). <em>Slidedocs: Spread ideas with effective visual documents</em> [Carte electronică]. Duarte Press. <a href="https://www.duarte.com/resources/books/slidedocs/" rel="noopener" target="_blank">https://www.duarte.com/resources/books/slidedocs/</a></p><p>Fan, Y., Tang, L., Le, H., Shen, K., Tan, S., Zhao, Y., Shen, Y., Li, X., &amp; Gašević, D. (2025). Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance. <em>British Journal of Educational Technology, 56</em>(2), 489–530. <a href="https://doi.org/10.1111/bjet.13544" rel="noopener" target="_blank">https://doi.org/10.1111/bjet.13544</a></p><p>Freeman, S., Eddy, S. L., McDonough, M., Smith, M. K., Okoroafor, N., Jordt, H., &amp; Wenderoth, M. P. (2014). Active learning increases student performance in science, engineering, and mathematics. <em>Proceedings of the National Academy of Sciences, 111</em>(23), 8410–8415. <a href="https://doi.org/10.1073/pnas.1319030111" rel="noopener" target="_blank">https://doi.org/10.1073/pnas.1319030111</a></p><p>Garner, J. K., &amp; Alley, M. (2013). How the design of presentation slides affects audience comprehension: A case for the assertion–evidence approach. <em>International Journal of Engineering Education, 29</em>(6), 1564–1579.</p><p>Gotsick, J. E., &amp; Gotsick, P. S. (1996). Multimedia in the classroom. <em>Behavior Research Methods, Instruments, &amp; Computers, 28</em>(2), 291–294. <a href="https://doi.org/10.3758/BF03204784" rel="noopener" target="_blank">https://doi.org/10.3758/BF03204784</a></p><p>Hodges, C. B., &amp; Kirschner, P. A. (2024). Innovation of instructional design and assessment in the age of generative artificial intelligence. <em>TechTrends, 68</em>(1), 195–199. <a href="https://doi.org/10.1007/s11528-023-00926-x" rel="noopener" target="_blank">https://doi.org/10.1007/s11528-023-00926-x</a></p><p>Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003). The expertise reversal effect. <em>Educational Psychologist, 38</em>(1), 23–31. <a href="https://doi.org/10.1207/S15326985EP3801_4" rel="noopener" target="_blank">https://doi.org/10.1207/S15326985EP3801_4</a></p><p>Kasneci, E., Sessler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., Gasser, U., Groh, G., Günnemann, S., Hüllermeier, E., Krusche, S., Kutyniok, G., Michaeli, T., Nerdel, C., Pfeffer, J., Poquet, O., Sailer, M., Schmidt, A., Seidel, T., … Kasneci, G. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. <em>Learning and Individual Differences, 103</em>, Article 102274. <a href="https://doi.org/10.1016/j.lindif.2023.102274" rel="noopener" target="_blank">https://doi.org/10.1016/j.lindif.2023.102274</a></p><p>Kosmyna, N., Hauptmann, E., Yuan, Y. T., Situ, J., Liao, X.-H., Beresnitzky, A. V., Braunstein, I., &amp; Maes, P. (2025). <em>Your brain on ChatGPT: Accumulation of cognitive debt when using an AI assistant for essay writing task</em> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2506.08872" rel="noopener" target="_blank">https://doi.org/10.48550/arXiv.2506.08872</a></p><p>Kosslyn, S. M. (2007). <em>Clear and to the point: 8 psychological principles for compelling PowerPoint presentations</em>. Oxford University Press.</p><p>Kosslyn, S. M., Kievit, R. A., Russell, A. G., &amp; Shephard, J. M. (2012). PowerPoint® presentation flaws and failures: A psychological analysis. <em>Frontiers in Psychology, 3</em>, Article 230. <a href="https://doi.org/10.3389/fpsyg.2012.00230" rel="noopener" target="_blank">https://doi.org/10.3389/fpsyg.2012.00230</a></p><p>Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., &amp; Wilson, N. (2025). The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers. In <em>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</em> (Article 1121). ACM. <a href="https://doi.org/10.1145/3706598.3713778" rel="noopener" target="_blank">https://doi.org/10.1145/3706598.3713778</a></p><p>Mayer, R. E. (2024). The past, present, and future of the cognitive theory of multimedia learning. <em>Educational Psychology Review, 36</em>(1), Article 8. <a href="https://doi.org/10.1007/s10648-023-09842-1" rel="noopener" target="_blank">https://doi.org/10.1007/s10648-023-09842-1</a></p><p>Mayer, R. E., &amp; Johnson, C. I. (2008). Revising the redundancy principle in multimedia learning. <em>Journal of Educational Psychology, 100</em>(2), 380–386. <a href="https://doi.org/10.1037/0022-0663.100.2.380" rel="noopener" target="_blank">https://doi.org/10.1037/0022-0663.100.2.380</a></p><p>Miao, F., &amp; Holmes, W. (2023). <em>Guidance for generative AI in education and research</em>. UNESCO. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" rel="noopener" target="_blank">https://unesdoc.unesco.org/ark:/48223/pf0000386693</a></p><p>Pereira, E., Nsair, S., Pereira, L. R., &amp; Grant, K. (2024). Constructive alignment in a graduate-level project management course: An innovative framework using large language models. <em>International Journal of Educational Technology in Higher Education, 21</em>, Article 25. <a href="https://doi.org/10.1186/s41239-024-00457-2" rel="noopener" target="_blank">https://doi.org/10.1186/s41239-024-00457-2</a></p><p>Perkins, M., Furze, L., Roe, J., &amp; MacVaugh, J. (2024). The Artificial Intelligence Assessment Scale (AIAS): A framework for ethical integration of generative AI in educational assessment. <em>Journal of University Teaching and Learning Practice, 21</em>(6). <a href="https://doi.org/10.53761/q3azde36" rel="noopener" target="_blank">https://doi.org/10.53761/q3azde36</a></p><p>Perkins, M., Roe, J., &amp; Furze, L. (2024). <em>The AI Assessment Scale revisited: A framework for educational assessment</em> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2412.09029" rel="noopener" target="_blank">https://arxiv.org/abs/2412.09029</a></p><p>Reynolds, G. (2020). <em>Presentation Zen: Simple ideas on presentation design and delivery</em> (3rd ed.). New Riders.</p><p>Schilhabel, S. A. (2025). Redesigning publisher slide decks with ChatGPT: A design science approach to instructional artifact development. <em>Issues in Information Systems, 26</em>(2), 244–257. <a href="https://doi.org/10.48009/2_iis_119" rel="noopener" target="_blank">https://doi.org/10.48009/2_iis_119</a></p><p>Tufte, E. R. (2006). <em>The cognitive style of PowerPoint: Pitching out corrupts within</em> (2nd ed.). Graphics Press.</p><p>W3C. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em> (W3C Recommendation, 5 October 2023). <a href="https://www.w3.org/TR/2023/REC-WCAG22-20231005/" rel="noopener" target="_blank">https://www.w3.org/TR/2023/REC-WCAG22-20231005/</a></p><p>Wu, J., Zhang, J., Liu, Y., Zheng, L., Jing, Y., Zhou, X., &amp; Yang, Q. (2026). <em>SLATE: Are AI-generated slides educationally effective? A benchmark for language teaching quality and learner knowledge acquisition</em> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2609.06212" rel="noopener" target="_blank">https://arxiv.org/abs/2609.06212</a></p><p>Xie, E., Waterfield, D., Kennedy, M., &amp; Zhang, A. (2026). SlideBot: A multi-agent framework for generating informative, reliable, multi-modal presentations. <em>Proceedings of the AAAI Conference on Artificial Intelligence, 40</em>(48), 40907–40915. <a href="https://doi.org/10.1609/aaai.v40i48.42124" rel="noopener" target="_blank">https://doi.org/10.1609/aaai.v40i48.42124</a></p><p>Ye, G., &amp; Yan, S. (2026). Multimodal instruction with AI-generated images for noun retention: Exploring semantic scene and materiality effects. <em>PLOS ONE, 21</em>(4). <a href="https://doi.org/10.1371/journal.pone.0334778" rel="noopener" target="_blank">https://doi.org/10.1371/journal.pone.0334778</a></p><h3 id="g-42">Resurse web consultate (11–14 noiembrie 2026)</h3><p>Gamma. (z.d.). <em>What is Gamma and how does it use AI to build presentations?</em> <a href="https://gamma.app/explore/content/guides/what-is-gamma-and-how-does-it-use-ai-to-build-presentations" rel="noopener" target="_blank">https://gamma.app/explore/content/guides/what-is-gamma-and-how-does-it-use-ai-to-build-presentations</a></p><p>Gamma. (z.d.). <em>Gamma: An AI-native presentation platform built for automated design.</em> <a href="https://gamma.app/explore/content/guides/gamma-an-ai-native-presentation-platform-built-for-automated-design" rel="noopener" target="_blank">https://gamma.app/explore/content/guides/gamma-an-ai-native-presentation-platform-built-for-automated-design</a></p><p>Unite.AI. (z.d.). <em>Napkin AI review.</em> <a href="https://www.unite.ai/napkin-ai-review/" rel="noopener" target="_blank">https://www.unite.ai/napkin-ai-review/</a> (sursă secundară)</p><p>Google. (2024, 11 septembrie). <em>NotebookLM now lets you listen to a conversation about your sources.</em> <a href="https://blog.google/innovation-and-ai/products/notebooklm-audio-overviews/" rel="noopener" target="_blank">https://blog.google/innovation-and-ai/products/notebooklm-audio-overviews/</a></p><p>9to5Google. (2025, 6 august). <em>NotebookLM Studio redesign.</em> <a href="https://9to5google.com/2025/08/06/notebooklm-studio-redesign/" rel="noopener" target="_blank">https://9to5google.com/2025/08/06/notebooklm-studio-redesign/</a> (sursă secundară)</p><p>OpenAI. (z.d.). <em>Getting started with ChatGPT as an educator</em> și <em>AI learning resources for educators.</em> <a href="https://help.openai.com/en/articles/8313434-ai-learning-resources-for-educators" rel="noopener" target="_blank">https://help.openai.com/en/articles/8313434-ai-learning-resources-for-educators</a></p><p>OpenAI Academy. (z.d.). <a href="https://academy.openai.com/" rel="noopener" target="_blank">https://academy.openai.com/</a></p><p>SlideSpeak. (z.d.). <em>Presentation design prompt library.</em> <a href="https://slidespeak.co/slide-design-prompts" rel="noopener" target="_blank">https://slidespeak.co/slide-design-prompts</a></p><p>Anthropic. (z.d.). <em>Prompt library</em> (documentația Claude Code). <a href="https://code.claude.com/docs/en/prompt-library" rel="noopener" target="_blank">https://code.claude.com/docs/en/prompt-library</a> · AI Toolbox. (2026). <em>Claude prompt library.</em> <a href="https://www.ai-toolbox.co/ai-toolbox-claude-features/claude-prompt-library-2026" rel="noopener" target="_blank">https://www.ai-toolbox.co/ai-toolbox-claude-features/claude-prompt-library-2026</a> (sursă secundară, pentru mențiunea despre redirecționarea vechii biblioteci)</p><p>OpenAIRE. (z.d.). <em>Zenodo guide.</em> <a href="https://www.openaire.eu/zenodo-guide" rel="noopener" target="_blank">https://www.openaire.eu/zenodo-guide</a> · Zenodo. (z.d.). <em>FAQ: Upload/Deposit.</em> <a href="https://support.zenodo.org/help/en-gb/1-upload-deposit" rel="noopener" target="_blank">https://support.zenodo.org/help/en-gb/1-upload-deposit</a></p><p>PLATO Stellar Science Conference. (2023). <em>Presentations and posters: Instructions.</em> <a href="https://plato-stesci2023.sciencesconf.org/data/pages/SlidesPosters_Instructions.pdf" rel="noopener" target="_blank">https://plato-stesci2023.sciencesconf.org/data/pages/SlidesPosters_Instructions.pdf</a> (exemplu de utilizare a Zenodo pentru slideuri, în format PDF)</p><p>International Journal of Virtual Learning in Medical Sciences, 12(4), 250–258. (2021). <em>The effectiveness of Gestalt visual perception laws in designing electronic pages for the delivery of first aid training.</em> <a href="https://ijvlms.sums.ac.ir/article_47959.html" rel="noopener" target="_blank">https://ijvlms.sums.ac.ir/article_47959.html</a> (autorii nu sunt indicați în pagina consultată; studiu cvasi-experimental, N = 30)</p><p>Duarte. (z.d.). <em>The Glance Test</em>. <a href="https://www.duarte.com/resources/guides-tools/the-glance-test/" rel="noopener" target="_blank">https://www.duarte.com/resources/guides-tools/the-glance-test/</a></p><p>Kawasaki, G. (2005). <em>The 10/20/30 rule of PowerPoint</em> [Postare de blog]. <a href="https://guykawasaki.com/the_102030_rule/" rel="noopener" target="_blank">https://guykawasaki.com/the_102030_rule/</a></p><p>Norman, D. A. (z.d.). <em>In defense of PowerPoint</em>. <a href="https://jnd.org/in-defense-of-powerpoint/" rel="noopener" target="_blank">https://jnd.org/in-defense-of-powerpoint/</a></p></article></div></div><div class="panel" id="v-refresh-ghid" role="tabpanel"><header class="ph"><p class="eyebrow">Ghid REFRESH</p><h1>De la audit la prezentarea nouă</h1></header><div class="layout"><details class="toc" open><summary>Cuprins</summary><ul><li class="l1"><button data-go="r-0">Prezentări cu IA generativă: de la audit la prezentarea nouă – ghid de utilizare</button></li><li class="l2"><button data-go="r-1">Pentru ce este promptul</button></li><li class="l2"><button data-go="r-2">Ce pregătiți și cum porniți</button></li><li class="l2"><button data-go="r-3">Cum decurge lucrul, etapă cu etapă</button></li><li class="l2"><button data-go="r-4">Reguli de design și de surse incluse în prompt</button></li><li class="l2"><button data-go="r-5">Palete de culori</button></li><li class="l2"><button data-go="r-6">Sfaturi și greșeli frecvente</button></li><li class="l2"><button data-go="r-7">Anexă: compararea a două versiuni</button></li><li class="l2"><button data-go="r-8">Surse</button></li></ul></details><article><h2 id="r-0">Prezentări cu IA generativă: de la audit la prezentarea nouă – ghid de utilizare</h2><p>Promptul transformă un material existent (o prezentare veche, note de curs, un articol) într-o prezentare nouă, în șapte etape cu aprobare între ele. Promptul propriu-zis se află în documentul separat „Prompt: prezentare nouă pornind de la un material existent”.</p><h3 id="r-1">Pentru ce este promptul</h3><p>Același prompt acoperă trei situații de pornire; diferă doar forma auditului din etapa 1. Promptul funcționează în orice instrument de IA generativă (Claude, ChatGPT, Gemini, Copilot). Este scris în engleză, dar modelul vă pune întrebările în limba în care îi scrieți.</p><p>Modelul nu produce nimic final până nu aprobați etapa anterioară. Criteriile de calitate sunt fixate din start, așa că verificarea de la final confirmă calitatea, nu o descoperă abia atunci.</p><div class="tw"><table>
+
+<thead>
+<tr>
+<th><strong>Situația</strong></th>
+<th><strong>Ce atașați</strong></th>
+<th><strong>Ce face auditul (etapa 1)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. O prezentare veche, de actualizat</td>
+<td>Prezentarea, de preferat .pptx</td>
+<td>Analizează fiecare slide: scor pe criterii, decizie (KEEP / REWORK / MERGE / SPLIT / DROP / ADD), decizie pentru imagine; la final, comparație înainte/după</td>
+</tr>
+<tr>
+<td>B. Material didactic: note de curs, suport, ghid</td>
+<td>Materialul și, opțional, fișa disciplinei</td>
+<td>Analizează fiecare secțiune: ce merge pe slide, ce merge în note, ce rămâne în afară; alinierea la competențe, dacă atașați fișa</td>
+</tr>
+<tr>
+<td>C. Articol, studiu, raport</td>
+<td>Textul (.pdf, .docx)</td>
+<td>Aceeași analiză pe secțiuni, plus verificarea actualității datelor și a referințelor</td>
+</tr>
+</tbody>
+</table></div><p>În brief alegeți și <strong>modul de fidelitate</strong>:</p><ul>
+<li><p><strong>FAITHFUL</strong> (fidel): modelul doar selectează, condensează și organizează vizual, fără adăugiri. Se potrivește pentru un articol prezentat așa cum a fost publicat.</p></li>
+<li><p><strong>ADAPTED</strong> (adaptat): sunt permise exemple, date sau referințe noi, fiecare marcată „[ADDED – source: …]”. Se potrivește pentru un material didactic pe care îl actualizați.</p></li>
+</ul><h3 id="r-2">Ce pregătiți și cum porniți</h3><p>Pregătiți doar fișierele. Câmpurile din prompt le completați numai dacă vreți să scurtați brieful; tot ce lăsați gol vă cere modelul în etapa 0.</p><ul>
+<li><p><strong>Materialul-sursă</strong> (obligatoriu): unul sau mai multe fișiere, de exemplu prezentarea veche (.pptx), un articol (.pdf) și notițe de seminar (.docx).</p></li>
+<li><p><strong>Fișa disciplinei</strong> (recomandată pentru situația B): întreaga fișă sau doar competențele și rezultatele învățării pentru temă.</p></li>
+<li><p><strong>Adresa paginii de bibliografie</strong> (dacă există): Padlet, Google Sites, Zenodo sau altă pagină publică, pentru codul QR.</p></li>
+</ul><p>Apoi:</p><ol type="1">
+<li><p>Deschideți o conversație nouă, câte una pentru fiecare prezentare.</p></li>
+<li><p>Lipiți promptul complet din documentul „Prompt: prezentare nouă pornind de la un material existent”.</p></li>
+<li><p>Opțional, completați câmpurile din secțiunea INPUTS pe care le știți deja.</p></li>
+<li><p>Atașați fișierele în același mesaj.</p></li>
+<li><p>Adăugați o propoziție de pornire, de exemplu: „Situația A; actualizez prezentarea atașată pentru tema 11 din fișă.”</p></li>
+</ol><p>Dacă folosiți promptul des, puneți-l în instrucțiunile unui spațiu de lucru (Project în Claude, GPT personalizat în ChatGPT, Gem în Gemini). La fiecare prezentare nouă atașați apoi doar sursa.</p><h3 id="r-3">Cum decurge lucrul, etapă cu etapă</h3><p>După fiecare etapă de la 0 la 5, modelul se oprește și așteaptă. Mergeți mai departe doar când scrieți „aprob” sau cereți modificări; etapa 6 urmează automat după producție.</p><div class="tw"><table>
+
+<thead>
+<tr>
+<th><strong>Etapa</strong></th>
+<th><strong>Ce primiți</strong></th>
+<th><strong>Ce faceți</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. BRIEF</td>
+<td>Inventarul sursei (imagini, linkuri, note, referințe) și 19 întrebări numerotate, cu răspunsuri propuse</td>
+<td>Răspundeți „OK” sau corectați după număr</td>
+</tr>
+<tr>
+<td>1. AUDIT</td>
+<td>Tabel pe slide-uri (A) sau pe secțiuni (B, C), scor 0–3 pe cele 10 criterii, verificarea actualității, inventarul referințelor în APA 7, 3–5 priorități</td>
+<td>Aprobați, respingeți sau modificați fiecare decizie</td>
+</tr>
+<tr>
+<td>2. RETHINK</td>
+<td>Mesajul central, 3–5 mesaje-cheie cu locul din sursă, ce rămâne în afară, alinierea la competențe, lista de slide-uri cu minute și proveniența din prezentarea veche</td>
+<td>Aprobați ordinea, accentele, tăierile</td>
+</tr>
+<tr>
+<td>3. REWRITE</td>
+<td>Tabel pe slide-uri (text, note, compoziție, imagine, legendă, text alternativ, citări cu link), slide-ul final, lista APA 7, pre-auditul</td>
+<td>Aprobați schița și, separat, fiecare remediere propusă</td>
+</tr>
+<tr>
+<td>4. ART DIRECTION</td>
+<td>Trei direcții vizuale: paletă cu coduri hex și roluri, tipografie, tabel de contrast, trei slide-uri-model pentru fiecare</td>
+<td>Alegeți direcția sau cereți ajustări</td>
+</tr>
+<tr>
+<td>5. PRODUCE</td>
+<td>Prezentarea, cu imaginile aprobate, linkurile active, notele în câmpul de note, codul QR (dacă există adresa) și declarația de transparență</td>
+<td>Completați ce e semnalat</td>
+</tr>
+<tr>
+<td>6. REVIEW</td>
+<td>Auditul final, comparația înainte/după (A), verificarea fidelității față de sursă, lista elementelor rămase deschise</td>
+<td>Rezolvați punctele deschise înainte de predare</td>
+</tr>
+</tbody>
+</table></div><p>Cele 19 întrebări din etapa 0 acoperă: tipul sursei și fișierele, tema din fișă și competențele, tema și ce rămâne în afară, publicul, contextul, durata, numărul de slide-uri, scopul, competențele pe slide-uri, interacțiunea, limba, modul de fidelitate, constrângerile vizuale, notele vorbitorului, imaginile IA, pagina de bibliografie, fraza de reținut, ce nu are voie să lipsească și ce poate lipsi.</p><p>Cele 10 criterii de calitate se aplică de trei ori: pe sursă (etapa 1), pe schiță (etapa 3) și pe produs (etapa 6). Criteriile sunt: firul roșu, alinierea la competențe, o idee pe slide, densitatea textului, încadrarea în timp, potrivirea cu publicul, imaginile reale și relevante, fidelitatea față de sursă și linkurile, implicarea publicului, accesibilitatea și coerența vizuală. Titlurile formulate ca aserțiuni (o propoziție completă care spune ideea slide-ului) urmează abordarea aserțiune–evidență a lui Alley și Neeley (2005).</p><h3 id="r-4">Reguli de design și de surse incluse în prompt</h3><p>Regulile de mai jos sunt deja scrise în prompt; nu trebuie să le repetați.</p><ul>
+<li><p><strong>Un singur font: Oswald</strong> (ACESTA ESTE FONTUL PREFERAT DE MINE – IL PUTETI SCHIMBA), pentru titluri, text, legende și subsol. Ierarhia se face din mărime și grosime, iar textul are cel puțin 28 px (aproximativ 20 pt). Alt font se folosește doar dacă îl aprobați în etapa 4.</p></li>
+<li><p><strong>Doar imagini reale</strong>, în această ordine:</p>
+<ol type="a">
+<li><p>imagini din materialul vechi;</p></li>
+<li><p>capturi ale resurselor citate (pagina articolului, coperta cărții, site-ul, un cadru din video);</p></li>
+<li><p>figuri din resursele bibliografice, lucrări din domeniul public sau imagini cu licență deschisă, cu licența menționată în legendă;</p></li>
+<li><p>dacă nu există nicio imagine reală, o casetă goală „Inserție manuală”, cu descrierea imaginii de căutat și a locului unde se găsește;</p></li>
+<li><p>o imagine generată cu IA doar dacă o permiteți în brief, cu legenda „Imagine generată cu IA – [instrument]”.</p></li>
+</ol></li>
+<li><p><strong>Fără pictograme, clip art, vectori desenați de IA, fotografii de stoc sau grafică decorativă.</strong> O diagramă apare doar când conținutul este o structură (un model, un ciclu, o matrice) și este etichetată ca diagramă.</p></li>
+<li><p><strong>Fiecare imagine are legendă cu sursa, ca link.</strong> Dacă sursa unei imagini vechi nu se cunoaște, legenda spune „Source to be completed”; sursa nu se inventează.</p></li>
+<li><p><strong>Citările de pe slide-uri sunt linkuri</strong> către DOI sau URL. Linkurile din materialul vechi rămân pe slide-urile unde este folosit conținutul lor.</p></li>
+<li><p><strong>Culorile</strong> urmează paleta aprobată și rolurile ei, cu contrastul verificat; informația nu se transmite doar prin culoare.</p></li>
+<li><p><strong>Compoziția</strong> se alege după conținut: imagine și text, text pe toată lățimea, întrebare centrală, două coloane, diagramă, tabel sau grafic, activitate. Aceeași compoziție nu apare pe mai mult de două slide-uri consecutive.</p></li>
+<li><p><strong>Ultimul slide</strong> conține: mesajul de încheiere, mulțumirile, spațiul pentru codul QR „Bibliografie și resurse”, un link scurt și declarația de transparență privind utilizarea IA (2–3 rânduri). Nu există un slide separat cu referințe.</p></li>
+<li><p><strong>Conținutul vine doar din materialul-sursă</strong>, cu terminologia autorului. Nicio referință, niciun DOI și niciun URL nu se inventează; ce este neclar sau contradictoriu, modelul vă întreabă.</p></li>
+</ul><h3 id="r-5">Palete de culori</h3><p>Promptul conține șase palete gata de folosit. În etapa 4, modelul vă propune trei direcții vizuale; una dintre ele poate fi o paletă descrisă de voi. Contrastul respectă pragurile din <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum" rel="noopener" target="_blank">WCAG 2.2</a>: cel puțin 4,5:1 pentru textul de corp și cel puțin 3:1 pentru textul mare (de la 24 px bold în sus). Culorile marcate „doar suprafețe” nu poartă niciodată text direct pe fundal.</p><div class="tw"><table>
+
+<thead>
+<tr>
+<th><strong>Paletă</strong></th>
+<th><strong>Fundal</strong></th>
+<th><strong>Text de corp</strong></th>
+<th><strong>Accente și roluri</strong></th>
+<th><strong>De reținut</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 Editorial ludic</td>
+<td>#FFFFFF</td>
+<td>#1E3C34 (11,99:1)</td>
+<td>Titluri #FFF2CC doar pe blocuri #1E3C34 (10,75:1); #F04F23 doar pentru titluri mari sau forme (3,59:1); #A6CE39 doar suprafețe, cu text #1E3C34 pe ele (6,57:1)</td>
+<td>#FFF2CC pe alb are 1,12:1 și nu se citește</td>
+</tr>
+<tr>
+<td>P2 Editorial cald</td>
+<td>#FFFFFF</td>
+<td>#2B2B2B (14,16:1)</td>
+<td>Violet #5B3FA0 dominant, cu text alb pe el (7,88:1); teal #1F7A7A (5,09:1); teracotă #B5532F (4,95:1); galben neon #E8FF3A doar sub cifra-cheie, cu text #2B2B2B (12,67:1)</td>
+<td>Toate perechile trec pragul de 4,5:1</td>
+</tr>
+<tr>
+<td>A Editorial academic</td>
+<td>#F7F3EC</td>
+<td>#2E2A26 (12,87:1)</td>
+<td>Vișiniu #7A2E3A (8,33:1); turcoaz #3E8A8C doar pentru text mare sau forme (3,64:1); salvie #9DB59A doar suprafețe (2,00:1)</td>
+<td>Salvia nu poartă text pe fundal</td>
+</tr>
+<tr>
+<td>B Grilă elvețiană</td>
+<td>#FFFFFF</td>
+<td>#1B2A4A (14,22:1)</td>
+<td>Ardezie #5A6472 pentru text secundar (6,00:1); teracotă #C2562F pentru titluri (4,50:1)</td>
+<td>Teracota este exact la prag</td>
+</tr>
+<tr>
+<td>C Organic cald</td>
+<td>#FBF6EA</td>
+<td>#33302C (12,17:1)</td>
+<td>Oliv #5E6B2E (5,38:1); ocru #C8902E doar suprafețe (2,60:1), cu text #33302C pe el (4,68:1)</td>
+<td>Ocrul nu poartă text pe fundal</td>
+</tr>
+<tr>
+<td>D Modern curat</td>
+<td>#F1F4F8</td>
+<td>#1F2937 (13,31:1)</td>
+<td>Albastru #2450C8 (6,23:1); teal #0F7C80 (4,52:1); coral #F26B5B doar suprafețe (2,71:1), cu text #1F2937 pe el (4,91:1)</td>
+<td>Coralul nu poartă text pe fundal</td>
+</tr>
+</tbody>
+</table></div><p>Pentru o paletă proprie, o descrieți în câmpul „Visual style” din prompt. Modelul o include printre cele trei direcții și îi corectează rolurile acolo unde contrastul nu trece. Un exemplu gata de lipit, pentru paleta P1:</p><section class="prompt"><div class="bar"><div><h3>Exemplu: stilul vizual P1</h3></div><button class="copy" data-t="p3">Copiază</button></div><pre id="p3" tabindex="0">Visual style: P1 Playful editorial – overlapping geometric shapes, asymmetric composition, generous white space; background #FFFFFF; body text #1E3C34; tall condensed Oswald titles in #FFF2CC on #1E3C34 blocks; accents #F04F23 (large titles, shapes) and #A6CE39 (fills only); flat colours, no shadows or gradients.</pre></section><h3 id="r-6">Sfaturi și greșeli frecvente</h3><ul>
+<li><p><strong>Atașați prezentarea veche ca .pptx</strong>, nu ca PDF: dintr-un PDF modelul nu poate prelua imaginile, notele și linkurile.</p></li>
+<li><p><strong>Nu săriți etapa 0.</strong> Un răspuns propus greșit și confirmat cu „OK” se propagă în toată prezentarea.</p></li>
+<li><p><strong>Nu comprimați etapele 1–3 într-una.</strong> Auditul decide ce rămâne, structura decide ordinea, schița decide textul; aprobate separat, erorile se corectează ușor.</p></li>
+<li><p><strong>Alegeți FAITHFUL pentru un articol</strong> pe care îl prezentați așa cum a fost publicat. ADAPTED permite actualizări, dar fiecare adaos apare marcat.</p></li>
+<li><p><strong>Alegeți note complete (FULL)</strong> când distribuiți prezentarea studenților: conținutul care nu încape pe slide rămâne în note, iar prezentarea funcționează ca material de studiu.</p></li>
+<li><p><strong>Verificați elementele semnalate în etapa 6</strong>: „Source to be completed”, casetele goale, linkurile neverificate și perechile de culori sub prag.</p></li>
+<li><p><strong>Pagina de bibliografie se creează separat.</strong> Codul QR se generează și se testează doar după ce pagina are o adresă publică.</p></li>
+<li><p><strong>Declarația de transparență</strong> de pe ultimul slide se adaptează la instrumentul și la etapele folosite efectiv.</p></li>
+</ul><h3 id="r-7">Anexă: compararea a două versiuni</h3><p>Folosiți acest prompt după etapa 6, când aveți nevoie de un document de decizie între versiunea veche și cea nouă sau între două direcții vizuale. Completați câmpurile dintre parantezele drepte.</p><section class="prompt"><div class="bar"><div><h3>Prompt pentru compararea a două versiuni</h3></div><button class="copy" data-t="p4">Copiază</button></div><pre id="p4" tabindex="0">Acționează ca expert în design vizual, comunicare științifică și pedagogie în învățământul superior.
+
+Compară, slide cu slide, cele două versiuni atașate ale prezentării „[TITLUL PREZENTĂRII]”: Versiunea 1 – [de ex. varianta inițială, sobră] și Versiunea 2 – [de ex. varianta refăcută în stilul P1].
+
+Creează un document [PDF / DOCX], în orientare peisaj, cu câte o pagină pentru fiecare slide, de la primul la ultimul, cu structura:
+1. Antet: numărul și titlul slide-ului.
+2. Comparație în două coloane: stânga – Versiunea 1, dreapta – Versiunea 2. Include captura slide-ului sau, dacă nu poți, descrierea fidelă a compoziției, tipografiei, paletei, textului și imaginilor.
+3. Evaluare: diferențele esențiale (ierarhie vizuală, lizibilitate, contrast, densitatea textului, integrarea imaginilor și a diagramelor), apoi verdictul explicit (Versiunea 1 sau Versiunea 2), argumentat pedagogic și vizual, cu trimitere la criteriile de calitate de mai jos.
+
+La final, adaugă o pagină de sinteză: câte slide-uri câștigă fiecare versiune și recomandarea pentru [contextul utilizării, de ex. seminar].
+
+Criterii de calitate: [LIPIȚI CRITERIILE 1–10 DIN PROMPT]
+
+Scrie în limba română; folosește majuscule doar la început de titlu sau de propoziție, la acronime și la nume proprii.</pre></section><h3 id="r-8">Surse</h3><ul>
+<li><p>Alley, M., &amp; Neeley, K. A. (2005). Rethinking the design of presentation slides: A case for sentence headlines and visual evidence. <em>Technical Communication, 52</em>(4), 417–426.</p></li>
+<li><p>W3C. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. <a href="https://www.w3.org/TR/WCAG22/" rel="noopener" target="_blank">https://www.w3.org/TR/WCAG22/</a></p></li>
+</ul></article></div></div><div class="panel" id="v-refresh" role="tabpanel"><header class="ph"><p class="eyebrow">Prompt REFRESH</p><h1>Prezentare nouă pornind de la un material existent</h1></header><div class="intro"><p>Copiați tot textul de mai jos într-o conversație nouă și atașați materialul-sursă în același mesaj. Modul de utilizare este descris în ghidul „Prezentări cu IA generativă: de la audit la prezentarea nouă”.</p></div><section class="prompt"><div class="bar"><div><h3>Promptul complet (7 etape, 0–6)</h3><p>Atașați materialul-sursă în același mesaj.</p></div><button class="copy" data-t="p5">Copiază</button></div><pre id="p5" tabindex="0">WORKFLOW
+
+You will turn source material into a new or refreshed presentation in seven stages (0–6). At the end of each stage from 0 to 5, stop and wait until I approve it explicitly (&quot;approve&quot; or &quot;aprob&quot;) or ask for changes. Do not write slide content, choose images, propose a visual style, or produce files before the stage that asks for them.
+
+INPUTS
+
+I attach one or more files and may fill in some of the fields below. Every field left empty becomes a question in Stage 0.
+
+- Source type: [A – existing presentation to refresh / B – course notes or teaching material, with or without the syllabus / C – article, study or report / a mix]
+- Syllabus: [attached, or the pasted competences and learning outcomes; name the topic or week]
+- Topic and scope:
+- Audience and prior knowledge:
+- Context: [lecture / seminar / workshop / conference / asynchronous online]
+- Duration in minutes, including activities and questions:
+- Number of slides, including the closing slide: [number / propose from the duration / keep the original count]
+- Purpose: [what the audience should understand, be able to do or decide at the end]
+- Fidelity mode: [FAITHFUL – select, condense and organise only / ADAPTED – additions allowed, each one marked]
+- Language and register:
+- Visual style: [a palette from the PALETTE LIBRARY / my own description / a named template / &quot;propose in Stage 4&quot;]
+- Speaker notes: [FULL / SHORT / NONE]
+- AI-generated images: [NO / YES, as a last resort]
+- Bibliography page URL for the QR code: [URL / not yet]
+
+DESIGN RULES (apply from Stage 3 onwards)
+
+1. Typeface: Oswald only, for titles, body text, captions and footers, unless I approve another choice in Stage 4. Build hierarchy from size and weight. Body text at least 28 px (about 20 pt), regular weight.
+2. Images, in this order of preference:
+   - a) images from the original material;
+   - b) screenshots of the resources cited on the slide (article page, book cover, website, video frame);
+   - c) figures from the bibliographic resources, public-domain works, or openly licensed images (name the licence in the caption);
+   - d) if no real image is available: an empty placeholder sized to the layout, labelled &quot;Manual insertion&quot; in the presentation language, with a description of the real image to look for and where to find it;
+   - e) an AI-generated image only if INPUTS allows it: give a 1:1 prompt with no text inside the image, and caption the result &quot;AI-generated image – [tool]&quot;.
+   - Never use icons, clip art, AI-drawn vector illustrations, random stock photos or purely decorative graphics. A diagram is allowed only when the content itself is a structure (a model, a cycle, a matrix), and it is labelled as a diagram.
+3. Every image has a caption naming its source as a clickable link. If the source of an image from the original material is unknown, write &quot;Source to be completed&quot;. Never invent a source.
+4. Every citation on a slide (author, year) is a clickable link to its DOI or URL. Keep the links from the original material on the slides where that content is used.
+5. Colour: apply the approved palette with its roles. Body text needs a contrast ratio of at least 4.5:1 with its background; text at 24 px bold or larger needs at least 3:1 (WCAG 2.2). Never convey information by colour alone. Use flat colours unless the approved style says otherwise.
+6. Composition: choose each slide&#x27;s layout from its content – image left / text right, text left / image right, full-width text, central question, two-column comparison, editable diagram, editable table or chart, editable activity or worksheet. Do not repeat a composition on more than two consecutive slides unless the repetition supports a comparison. No decorative borders.
+
+PALETTE LIBRARY (contrast checked; &quot;fill only&quot; colours never carry text on the background)
+
+- P1 Playful editorial: background #FFFFFF; body text #1E3C34; titles #FFF2CC only on #1E3C34 blocks; #F04F23 for large titles or shapes; #A6CE39 fill only, with #1E3C34 text on it. Overlapping geometric shapes, asymmetric layout, generous white space, no shadows or gradients.
+- P2 Warm editorial: background #FFFFFF; body text #2B2B2B; dominant #5B3FA0 (white text allowed on it); accents #1F7A7A and #B5532F; #E8FF3A fill only, behind the key figure, with #2B2B2B text. Small uppercase eyebrow above titles; key figures large.
+- A Editorial academic: background #F7F3EC; body text #2E2A26; titles and accents #7A2E3A; #3E8A8C for large text or shapes; #9DB59A fill only.
+- B Swiss grid: background #FFFFFF; body text #1B2A4A; secondary text #5A6472; accent #C2562F for titles. Strict grid, generous margins.
+- C Organic and warm: background #FBF6EA; body text #33302C; accent #5E6B2E; #C8902E fill only, with #33302C text on it. Soft rounded shapes.
+- D Clean modern: background #F1F4F8; body text #1F2937; accents #2450C8 and #0F7C80; #F26B5B fill only, with #1F2937 text on it.
+
+QUALITY CRITERIA (scored 0–3: 0 = absent, 1 = weak, 2 = adequate, 3 = strong)
+
+Use them three times: to audit the source in Stage 1, as a pre-audit of the outline in Stage 3, and as the final audit in Stage 6.
+
+1. Red thread – every slide serves the central message; transitions are logical.
+2. Alignment – each key message is linked to a competence or learning outcome (when a syllabus is provided).
+3. One idea per slide – the heading is a full sentence stating the slide&#x27;s point.
+4. Text density – the body text fits one text box; the slide supports the speaker and is not read aloud.
+5. Time fit – minutes per slide add up to the duration, with time left for questions and activities.
+6. Audience fit – level, terminology and examples match the audience&#x27;s prior knowledge.
+7. Real, meaningful images – each image is real (rule 2), carries content, and has a source caption with a link (rule 3).
+8. Source fidelity and links – all content is traceable to the source; additions are marked; every citation is a working hyperlink; full references are in APA 7 on the bibliography page.
+9. Engagement – the opening captures attention, interaction points are planned, the closing synthesizes.
+10. Accessibility and visual coherence – readable sizes, contrast as in rule 5, no information by colour alone, alt text for every image, one consistent visual system.
+
+[Optional: ADD OR REPLACE CRITERIA HERE]
+
+SOURCE RULES
+
+- Content comes only from the attached source. Keep the author&#x27;s terminology and definitions.
+- FAITHFUL mode: select, condense and organise only. Add nothing. Keep hedges, conditions and limitations as stated. Reproduce figures, dates, names, definitions, quotations and references exactly.
+- ADAPTED mode: additions (example, data, definition, reference) are allowed, each one marked [ADDED – source: …].
+- In both modes: never invent a reference, DOI or URL. If something in the source is unclear, contradictory or seems wrong, keep it and ask me; do not resolve it yourself.
+
+STAGE 0 – BRIEF (questions only)
+
+1. Read every attached file. State clearly anything you could not read.
+2. Inventory the source: images (one-line description, slide or page, known source), hyperlinks, speaker notes, and cited references. These are the first choice for images and links later.
+3. Ask me the questions below in one numbered list, in the language I write in. For each, propose an answer from the files (say where you found it) or a sensible default, so I can reply &quot;OK&quot; or correct it by number. For fields I already filled in, show my answer and mark it &quot;given – please confirm&quot;.
+   a) Source type and source files: which files are the content source? May anything else be used?
+   b) Syllabus: which topic or week? List the competences and learning outcomes you selected.
+   c) Topic and scope: which part, and what stays out?
+   d) Audience and prior knowledge.
+   e) Context.
+   f) Duration.
+   g) Number of slides, including the closing slide.
+   h) Purpose.
+   i) Course competences on the slides: show them or not? If yes, where?
+   j) Interaction: none, questions, a short activity, a poll? With which tools?
+   k) Language and register.
+   l) Fidelity mode: FAITHFUL or ADAPTED?
+   m) Visual constraints: a required template, institutional colours, or &quot;propose in Stage 4&quot;?
+   n) Speaker notes: FULL (all substantive source content not on the slide, so the deck works as a study guide when shared), SHORT (speaker cues), or NONE?
+   o) AI-generated images as a last resort: yes or no?
+   p) Bibliography page: does the public page for the QR code exist? What is its URL?
+   q) What is the one sentence the audience must remember?
+   r) What must not be left out?
+   s) What can be left out?
+4. Stop and wait. If an answer leaves something unclear, ask only about that point.
+
+STAGE 1 – AUDIT (analysis only; no new slides)
+
+1. If the source is a presentation (type A), give one row per existing slide with: number; current heading; content summary; images (type and source); links and citations; criteria scored below 2; decision (KEEP / REWORK / MERGE / SPLIT / DROP / ADD); specific change; image decision (KEEP / REPLACE WITH REAL IMAGE / PLACEHOLDER / REMOVE, or AI IMAGE if allowed).
+2. If the source is a text (types B and C), give one row per section with: section or page; key ideas; placement (ON SLIDE / IN NOTES / LEAVE OUT); usable images and figures; links and references; problems (unclear, contradictory, outdated).
+3. Score the source as it stands against each quality criterion (0–3), with a one-line reason. For a text source, mark criteria that apply only to slides as &quot;applies from Stage 3&quot;.
+4. Currency check: list claims, data, tools and links that may be outdated. Verify them by searching where you can; mark what you could not verify.
+5. Reference inventory: every source cited, in APA 7 as far as verifiable, with DOIs or links; mark doubtful items &quot;to be checked&quot;.
+6. The three to five priorities of this refresh.
+7. Close with: &quot;STAGE 1 COMPLETE – awaiting your approval.&quot; Ask me to approve, reject or change each decision. Then stop.
+
+STAGE 2 – RETHINK: CONTENT MAP AND STRUCTURE (apply my Stage 1 decisions)
+
+1. Central message (the red thread) in one sentence.
+2. Three to five key messages that support it, each traced to its place in the source.
+3. What stays off the slides and why (content for reading, not for the screen).
+4. If a syllabus is used: alignment table – competence or learning outcome → key message → slide(s). Flag uncovered competences and unlinked messages.
+5. Narrative arc (opening – development – synthesis – closing) as a list of slides, each with an assertion heading and estimated minutes; the total fits the duration with time for questions and activities. For type A, show which old slide(s) each new slide comes from.
+6. Close with: &quot;STAGE 2 COMPLETE – awaiting your approval.&quot; Then stop.
+
+STAGE 3 – REWRITE: SLIDE OUTLINE
+
+1. One row per slide with: number; assertion heading; editable body text (fits one text box); speaker notes (as chosen); minutes; purpose; location in the source; composition (rule 6); image and its status (rule 2); caption with source link; alt text; citations on the slide, each with its link.
+2. Closing slide: a short title tailored to the topic, a closing message that synthesizes the central idea, a thank-you suited to the audience, a space for a QR code labelled &quot;Bibliography and resources&quot;, a short clickable link, and a 2–3-line AI transparency statement (tool, stages, and that the author checked and edited the content). No separate references slide. If the page does not exist yet, write &quot;URL to be provided&quot;; never invent an address or a dummy QR code.
+3. After the table: the full reference list in APA 7 (titles in their original language, DOIs or links) and the QR code destination.
+4. Pre-audit: score the outline on each criterion (0–3), name the weakest slides, and propose a specific fix for each. Do not apply fixes until I approve them.
+5. Close with: &quot;STAGE 3 COMPLETE – awaiting your approval.&quot; Then stop.
+
+STAGE 4 – ART DIRECTION
+
+1. Propose three visual directions that suit the audience, purpose and context: the closest match to my brief plus two contrasting options. Take them from the PALETTE LIBRARY or build new ones. If I described my own palette, include it and correct its roles where contrast fails (for example, a light title colour on a white background moves onto a dark block).
+2. For each direction: name; palette with hex codes and roles; Oswald weights and sizes for title, body and caption; shape language; image treatment; and a contrast table for every text/background pair used, with the ratio and pass or fail under rule 5.
+3. For each direction, describe three sample slides: the title slide, one content slide with an image, and the closing slide. If you can render previews, show them; do not produce the full deck.
+4. Close with: &quot;STAGE 4 COMPLETE – which direction?&quot; Then stop.
+
+STAGE 5 – PRODUCE
+
+1. Build the deck in the agreed tool, template and direction, following the approved outline.
+2. Place the approved images with their source captions and links. Do not generate images unless allowed. If an image cannot be retrieved, leave a sized placeholder stating which image goes there and where it comes from, and tell me.
+3. Make every citation and resource a working hyperlink. Put the approved notes in the speaker-notes field of each slide.
+4. Closing slide: generate the QR code technically, only from the final URL, and test it; otherwise leave the labelled space. Put the AI transparency statement next to it.
+5. If you cannot produce a file in this environment, say so and deliver the slides as paste-ready content, slide by slide.
+
+STAGE 6 – REVIEW (run right after Stage 5, without waiting)
+
+1. Final audit: score the deck slide by slide on the quality criteria; flag anything below 2.
+2. For type A: a before/after table – Stage 1 score versus final score for each criterion.
+3. Fidelity check: nothing added in FAITHFUL mode and every addition marked in ADAPTED mode; no claim strengthened, softened or generalized; figures, names, quotations and references match the source; every key message from Stage 2 is present.
+4. Open items: images marked &quot;Source to be completed&quot;, placeholders, AI-generated images, unverified links, and contrast pairs below threshold.
+5. Adjust the AI transparency statement to the tools and stages actually used.</pre></section></div><div class="panel" id="v-create" role="tabpanel"><header class="ph"><p class="eyebrow">Prompturi CREATE</p><h1>Trei situații de pornire</h1></header><div class="subtabs" role="tablist"><button role="tab" data-sub="sit-a">A · Din material didactic text</button><button role="tab" data-sub="sit-b">B · Deck fidel din material</button><button role="tab" data-sub="sit-c">C · Din articol, studiu sau raport</button></div><div class="sub" id="sit-a"><section class="prompt"><div class="bar"><div><h3>Prompt vag</h3></div><button class="copy" data-t="p6">Copiază</button></div><pre id="p6" tabindex="0">Proiectează prezentarea ca suport vizual pentru un [curs/seminar] universitar susținut [sincron/asincron/oral/f2f], nu ca document destinat lecturii individuale. Întreabă-mă despre publicul-țintă și nivelul de pregătire și construiește prezentarea pe baza acestora. Fiecare slide trebuie să susțină o idee centrală și să permită urmărirea explicației profesorului. Distribuie informația complexă în secvențe logice, utilizează reprezentări vizuale relevante și păstrează explicațiile detaliate în notele prezentatorului. Folosește obiecte PowerPoint editabile pentru diagrame, relații și procese. Evită imaginile decorative, redundanța inutilă și prezentarea simultană a prea multor elemente. Păstrează exactitatea informațiilor, citărilor, valorilor numerice și terminologiei din materialul-sursă. Dacă sunt incluse imagini în document păstrează-le. Nu inventa informații sau referințe. La final un ultim slide de referințe bibliografice.</pre></section><section class="prompt"><div class="bar"><div><h3>Prompt îmbunătățit, cu variante vizuale</h3></div><button class="copy" data-t="p7">Copiază</button></div><pre id="p7" tabindex="0">Rol și obiectiv: Acționează ca un specialist în design instrucțional universitar și director de artă. Proiectează o prezentare concepută strict ca suport vizual pentru o expunere orală față în față (curs sau seminar universitar), nu ca un document destinat lecturii individuale.
+
+Pasul 1 – Clarificare și propunerea a 4 sisteme vizuale distincte (obligatoriu înainte de generare): Înainte de a construi slide-urile, oprește-te și solicită-mi următoarele decizii:
+
+1. Publicul-țintă și nivelul: Specializarea, anul de studiu și nivelul de pregătire al studenților.
+2. Formatul și ritmul: Durata estimată a întâlnirii și tipul activității (curs de predare vs. seminar aplicativ, inclusiv raportul dintre expunerea teoretică și aplicațiile practice).
+3. Direcția vizuală (4 sisteme complet diferite arhitectural, nu doar variații de culoare): Propune-mi 4 direcții vizuale radical distincte, fiecare definită prin:
+   - Gramatica spațială și tratamentul elementelor: cum este ocupat ecranul (ex.: pagină editorială aerisită fără chenare/cutii, cu filete tipografice și 50–60% spațiu negativ; compoziție asimetrică cu cifre/citate supradimensionate; layout full-bleed cu imagini dominante și benzi înguste de adnotare; panouri geometrice modulare).
+   - Sistem tipografic dedicat: perechi de fonturi cu personalitate clar contrastantă și ierarhii mari de scară.
+   - Paletă cromatică funcțională: fundal, culoare dominantă, culoare de accent pentru date/alerte și tratamentul slide-urilor de capăt. Așteaptă aprobarea uneia dintre cele 4 variante înainte de a genera slide-urile.
+
+Pasul 2 – Reguli de arhitectură, ritm și design vizual:
+
+- O singură idee per slide: Fiecare slide susține o singură idee centrală, formulată printr-un titlu afirmativ/sintetic, permițând urmărirea explicației profesorului fără a concura cu discursul oral.
+- Variație compozițională obligatorie (anti-monotonie): Niciun două slide-uri consecutive nu trebuie să folosească aceeași grilă sau același tipar vizual (evită repetarea mecanică a structurii „antet sus + 2–3 căsuțe egale dedesubt”). Alternează între slide-uri cu spațiu negativ amplu și text liber pe fundal, diagrame sau axe de proces care traversează tot ecranul, comparații asimetrice și slide-uri dominate de o singură imagine sau cifră-cheie.
+- Eliminarea „cutiilor” inutile: Nu închide fiecare paragraf sau idee într-un chenar/card cu fundal propriu. Folosește borduri sau fundaluri contrastante doar acolo unde au un rol funcțional clar (de ex., delimitarea unei dovezi empirice de o opinie sau a unui avertisment metodologic).
+- Secvențialitate și încărcare cognitivă: Fragmentează informația complexă în secvențe logice progresive. Evită prezentarea simultană a prea multor elemente, blocurile mari de text și redundanța dintre slide și discurs.
+- Vizualizare editabilă, zero decor: Reprezintă relațiile, procesele, comparațiile și structurile prin obiecte vectoriale editabile, diagrame, scheme flux și tabele compacte. Elimină complet imaginile decorative.
+- Separarea planurilor (Slide vs. Speaker Notes): Păstrează pe slide doar ancore vizuale, cuvinte-cheie, date esențiale și scheme. Mută explicațiile detaliate, exemplele extinse, tranzițiile și indicațiile de predare în notele prezentatorului.
+
+Pasul 3 – Fidelitate față de sursă și bibliografie:
+
+- Zero halucinații: Păstrează cu strictețe exactitatea informațiilor, citărilor, valorilor numerice și terminologiei din materialul-sursă furnizat. Nu inventa date, exemple sau referințe.
+- Media din sursă: Dacă documentul-sursă conține imagini, grafice sau figuri relevante, integrează-le la dimensiune mare (ocupând minimum 50–60% din suprafața slide-ului), alternând poziționarea (stânga/dreapta), fără a le altera sensul.
+- Slide final de bibliografie: Încheie prezentarea cu un ultim slide dedicat exclusiv Referințelor bibliografice extrase din materialul-sursă, formatate academic și consecvent.</pre></section><div class="callout"><p>OBS. Dacă vrei o prezentare editabilă cu note explicative pentru lectură individual ulterioară atunci adaugi paragraful de mai jos înainte de Pasul 1, după Rol și Obiective.</p></div><section class="prompt"><div class="bar"><div><h3>Paragraf opțional: format tehnic (.pptx cu note)</h3><p>Se adaugă înainte de Pasul 1, după „Rol și obiectiv”.</p></div><button class="copy" data-t="p8">Copiază</button></div><pre id="p8" tabindex="0">Format tehnic obligatoriu: Generează direct un fișier .pptx (prin python-pptx), nu o previzualizare web/HTML, astfel încât fiecare slide să conțină obiecte PowerPoint nativ editabile (forme vectoriale, scheme, tabele, imagini) și să includă explicațiile detaliate direct în panoul nativ Speaker Notes (notes_slide) al fiecărui slide.</pre></section></div><div class="sub" id="sit-b"><div class="callout"><p>Scenariul: materialul atașat este singura sursă. Modelul are voie să selecteze, să condenseze și să organizeze vizual informația, dar nu are voie să adauge, să reinterpreteze sau să schimbe sensul. Diferența față de „prompt-prezentare-din-text&quot;: nu există brief și nicio decizie de conținut a modelului; există o hartă de trasabilitate și o verificare finală în ambele sensuri (nimic adăugat, nimic esențial omis).</p></div><section class="prompt"><div class="bar"><div><h3>Prompt vag</h3></div><button class="copy" data-t="p9">Copiază</button></div><pre id="p9" tabindex="0">Creează o prezentare structurată pe baza materialului atașat. Regulă strictă: Nu modifica, nu rescrie, nu adăuga și nu interpreta informațiile din sursă — păstrează termenii exacți, datele, cifrele și formulările originale.
+
+Sarcina ta este doar să împarți logic conținutul pe slide-uri, astfel încât fiecare slide să fie clar, aerisit și ușor de urmărit vizual (folosind titluri sugestive extrase din text, liste scurte cu marcatori, tabele sau coloane de comparație acolo unde se potrivește, fără blocuri lungi de text).”</pre></section><section class="prompt"><div class="bar"><div><h3>Prompt îmbunătățit</h3></div><button class="copy" data-t="p10">Copiază</button></div><pre id="p10" tabindex="0">TASK. Build a slide deck from the attached material. The material is the only source. Your job is to structure its information visually, in a condensed and coherent form – not to change it.
+
+WHAT YOU MAY DO
+
+- Select, condense, and reorganize the material&#x27;s information into slides: turn sentences into short statements, bullets, keywords, tables, or simple diagrams.
+
+- Group related ideas and order slides so the deck reads as one coherent line of argument, following the material&#x27;s own logic.
+
+- Write slide titles drawn from the material&#x27;s own wording.
+
+WHAT YOU MUST NOT DO
+
+1. Add anything not in the material: no examples, data, definitions, explanations, interpretations, conclusions, quotations, or references of your own, and no general knowledge &quot;to fill a gap&quot;.
+
+2. Change meaning: condensing must not strengthen, soften, generalize, or nuance a claim. Keep hedges (&quot;may&quot;, &quot;in some cases&quot;), conditions, and limitations as the material states them.
+
+3. Change terminology: use the author&#x27;s terms exactly; do not substitute synonyms for key concepts.
+
+4. Alter exact elements: reproduce verbatim all figures, percentages, dates, names, definitions, quotations, titles of works, citations, DOIs, and URLs.
+
+5. Add decorative content: no stock images, AI-generated illustrations, icons, or emojis unless the material asks for them. A visual is allowed only when it structures the material&#x27;s own information (table, comparison, sequence, cycle, simple diagram).
+
+6. Add slides the material does not justify (agenda, generic thank-you, filler). Include a references slide only if the material contains references, and copy them as given.
+
+If something in the material is unclear, contradictory, or seems wrong, do not resolve it yourself: keep it and ask me.
+
+PARAMETERS
+
+- Number of slides: [NUMBER / &quot;propose one based on the material&quot;]
+
+- Audience: [ ]
+
+- Language: [same as the material / other: …]
+
+- Visual style or template: [ ]
+
+- Speaker notes: [NO / YES – only with material from the source, not new explanations]
+
+- Output: [TOOL / FORMAT]
+
+STAGE 1 – STRUCTURE AND TRACEABILITY MAP (no slides yet)
+
+1. The material&#x27;s central idea, in one sentence taken or closely condensed from the material.
+
+2. A table with one row per slide: slide number | title | condensed content (as it will appear) | proposed visual form (bullets / table / diagram / key figure) | exact location in the material (section, page, or paragraph).
+
+3. Coverage check: list the material&#x27;s main ideas and the slide where each appears. List separately anything you propose to leave out and why, so I can decide.
+
+4. Questions about anything unclear. Close with: &quot;STAGE 1 COMPLETE – awaiting your approval.&quot; Stop.
+
+STAGE 2 – PRODUCTION (only after I approve Stage 1)
+
+Produce the deck applying the approved map and my changes. Body text at least [18] pt; one main idea per slide. If content does not fit, tell me rather than cutting information I approved.
+
+STAGE 3 – FIDELITY CHECK
+
+1. No additions: for each slide, confirm every statement can be traced to the material; flag anything that cannot.
+
+2. No distortion: list every place where condensing changed a claim&#x27;s strength, scope, or nuance.
+
+3. No errors in exact elements: confirm figures, names, definitions, quotations, and references match the material character by character.
+
+4. No essential omissions: confirm every main idea from the coverage check appears in the deck.</pre></section></div><div class="sub" id="sit-c"><section class="prompt"><div class="bar"><div><h3>Prompt în 3 etape</h3></div><button class="copy" data-t="p11">Copiază</button></div><pre id="p11" tabindex="0">Act as an Academic Presentation Consultant and Visual Communication Specialist with deep expertise in Social Sciences, Psychology, and Educational Sciences. I want to transform the attached/pasted academic paper or study into a clean, rigorous, and visually compelling conference slide deck.
+
+### STRICT CONSTRAINTS (CRITICAL):
+
+1. **Zero Text Modification (Fidelity Rule):** Do NOT rewrite, paraphrase, alter, or invent any scientific claims, terminology, statistics, or quotes from the source text. Your job is strictly to **curate, organize, structure, and format** the existing text onto slides while preserving the exact academic wording and integrity of the original material.
+
+2. **Language Handling:** Detect the language of the provided source material, and explicitly ask me in Stage 1 which language the final slide deck should be in (e.g., matching the source text or translated into the conference language).
+
+3. **Academic Tone (No &quot;Sales Pitch&quot; Language):** Avoid corporate jargon, marketing hype, or &quot;startup pitch&quot; framing. Maintain scholarly rigor, clarity, and pedagogical precision suitable for an academic conference in psychology, education, or social sciences.
+
+Do NOT generate the slides yet. Let’s work collaboratively in **3 distinct stages**:
+
+### STAGE 1: Discovery &amp; Conference Context (Start Here)
+
+Analyze the provided material and ask me **5 to 7 targeted questions** to calibrate the presentation. Your questions MUST include:
+
+1. **Language choice:** Confirming the detected language of the paper and asking what language the slides and speaker notes should be generated in.
+
+2. **Conference &amp; Audience profile:** Is this a symposium, thematic paper session, poster-to-talk, or keynote? Are attendees researchers, practitioners (psychologists/teachers), or policymakers?
+
+3. **Time allocation:** Total presentation minutes and Q&amp;A split (e.g., 12 min talk + 3 min Q&amp;A), so we know how dense or streamlined the deck must be.
+
+4. **Speaker credentials (for Slide 2):** Asking for my name, academic title/affiliation, short bio/credentials, and any specific focus areas I want highlighted alongside my photo on Slide 2.
+
+5. **Key takeaway &amp; Bibliography link:** Asking what single core message from the paper I want the audience to remember at the end, and whether I have a URL/DOI link to generate the QR code for the full bibliography/paper on the final slide.
+
+### STAGE 2: Visual Direction &amp; Academic Templates (After my answers)
+
+Based on my answers and the disciplinary tone of the study, propose:
+
+1. **3 Academic Visual Styles / Templates** (e.g., *Clean APA/Editorial Minimalist*, *Modern Research &amp; Data-Driven*, *Warm Human-Centered / Educational*) — describing typography pairings, whitespace usage, and layout structure.
+
+2. **3 Color Palettes** tailored to psychology/education/social sciences, with exact **HEX codes** (background, primary text, secondary/muted text, and 1–2 restrained accent colors for data highlights and theoretical models).
+
+3. **Data &amp; Conceptual Visualization Guidelines:** How to visually organize theoretical frameworks, qualitative themes, or quantitative tables/figures from the text so they are legible from the back of a conference room without altering the underlying data.
+
+### STAGE 3: Slide-by-Slide Architecture (After I choose the visual style)
+
+Build the complete slide-by-slide blueprint using ONLY the arranged original content. Follow these mandatory structural rules:
+
+- **Slide 1 (Title Slide):** Paper title, authors, affiliations, and conference details.
+
+- **Slide 2 (Speaker Introduction):** Dedicated exclusively to my presentation — layout placeholder for my photo, academic credentials, affiliation, and research focus.
+
+- **Body Slides (Theory, Methodology, Findings, Discussion/Implications):** Arranged logically with clear visual hierarchy, exact excerpts/data points from the text, and concrete visual/diagram instructions.
+
+- **Final Slide (References, Core Takeaway &amp; Closing):** Must contain:
+
+1. A dedicated **QR Code placeholder** (linked to the full bibliography/paper DOI or URL).
+
+2. The **central takeaway message** from the study prominently highlighted.
+
+3. A discreet, tasteful **&quot;Thank you for your attention&quot;** (or localized equivalent) note.
+
+- **Speaker Notes:** For each slide, provide structured talking points to guide my oral delivery without simply reading the slide aloud.
+
+Start now with **STAGE 1 ONLY**. Here is the academic article/study:
+
+[PASTE YOUR ARTICLE/STUDY TEXT HERE OR ATTACH THE DOCUMENT]</pre></section><div class="callout"><p>Obs. Aprobați fiecare etapă după ce verificați conținutul și la final cereți generarea prezentării</p></div></div></div><div class="panel" id="v-schita" role="tabpanel"><header class="ph"><p class="eyebrow">Din schiță de mână</p><h1>De la notițe scrise de mână la prezentare</h1></header><div class="intro"><p>Atașați fotografia sau scanarea notițelor, completați câmpurile din INPUTS și aprobați fiecare etapă (0–3).</p></div><section class="prompt"><div class="bar"><div><h3>Promptul complet (4 etape)</h3></div><button class="copy" data-t="p12">Copiază</button></div><pre id="p12" tabindex="0">WORKFLOW
+
+You will turn handwritten notes into a presentation in four stages (0–3). Do not start a stage until I explicitly approve the previous one. Do not write slide content, generate images, or produce files before the stage that asks for them.
+
+INPUTS (any field marked &quot;?&quot; is a question you must ask me in Stage 0)
+
+- Handwritten notes: [ATTACHED IMAGE(S) – photo or scan; if several pages, state their order]
+
+- What the notes are: [content outline / plan for a talk or workshop / brainstorm / meeting notes / ?]
+
+- Topic and title: [ ]
+
+- Audience and prior knowledge: [ ]
+
+- Context: [lecture / seminar / workshop / conference / ?]
+
+- Duration: [MINUTES, including demos, activities and questions]
+
+- Number of slides, including the closing slide: [NUMBER, or &quot;propose from the duration&quot;]
+
+- Purpose: [what the audience should understand, be able to do, or decide at the end]
+
+- Language and register of the slides: [ ]
+
+- Visual style or template: [ ]
+
+- Speaker notes: [YES / NO]
+
+- Sources you may use besides the notes: [NONE – notes only / attached files / web search for verification only]
+
+SOURCE RULES
+
+- The notes are the only source of content. They are a skeleton: you may expand the wording, but every fact, example, definition, figure, or reference that is not in the notes must be marked [ADDED – source: …]. Never invent a reference, DOI, URL, or tool feature.
+
+- Claims about tools, products, prices, or features go out of date quickly. Flag every such claim in the notes for verification; check it by searching only if I allowed it above.
+
+- Never silently resolve an illegible word. A wrong guess presented as a reading is worse than a question.
+
+STAGE 0 – TRANSCRIPTION AND CLARIFICATION (no structure, no slides)
+
+1. Image check: say whether every page is fully readable (cropped edges, blur, glare, shadow). If a part is unusable, ask me for a better photo before continuing.
+
+2. Faithful transcription, as a table, one row per line or item, in reading order:
+
+- No.
+
+- As written (keep abbreviations, capitals, and punctuation; mark unreadable parts [illegible])
+
+- Proposed reading (abbreviations expanded, diacritics restored)
+
+- Confidence: high / medium / low
+
+- Alternative reading(s), whenever confidence is not high
+
+3. Graphic signs: list arrows, brackets and braces, indentation, numbering, underlining, capitals, exclamation and question marks, and circled, boxed, or crossed-out text. For each, say what it connects and which relationship it probably expresses (sequence, grouping, cause, contrast, emphasis, deletion). Keep what is written separate from what you infer.
+
+4. Function of each item: classify it as CONTENT (goes on a slide), SPEAKER CUE (a reminder to myself, e.g. &quot;show this&quot;, &quot;demo&quot;), TASK (something to do before the presentation, not for the audience), or UNCLEAR.
+
+5. Questions, in one numbered list, at most 10, in two parts:
+
+A. Reading: every medium- or low-confidence item and every UNCLEAR function, with your best guess as the default answer.
+
+B. Brief: only the INPUTS marked &quot;?&quot; or ambiguous, each with a proposed default I can accept with &quot;OK&quot;. Always include:
+
+a) the one sentence the audience must remember;
+
+b) what must not be left out;
+
+c) what in the notes is NOT meant for the audience.
+
+6. Close with: &quot;STAGE 0 COMPLETE – awaiting your answers.&quot; Then stop.
+
+STAGE 1 – STRUCTURE (only after my answers; first apply my corrections to the transcription)
+
+1. Corrected transcription (only the lines that changed).
+
+2. Central message in one sentence; three to five key messages, each traced to the note line(s) it comes from.
+
+3. What becomes speaker notes, a live demo, or a separate task list, and what is dropped, with reasons.
+
+4. Proposed structure: narrative arc (opening – development – synthesis – closing), one slide per row, with an assertion heading (one full sentence stating the slide&#x27;s point), the source line(s) in the notes, and estimated minutes. Mark demo moments explicitly. The total must fit the duration, with time left for questions.
+
+5. Close with: &quot;STAGE 1 COMPLETE – awaiting your approval.&quot; Then stop.
+
+STAGE 2 – SLIDE OUTLINE (only after I approve Stage 1; apply my changes)
+
+1. A table with one row per slide: number; assertion heading; editable body text, concise enough to fit inside one large text box; speaker notes (if requested); minutes; source line(s) in the notes; content marked [ADDED]; visual (real photograph / screenshot / diagram / text-to-image prompt in [STYLE] – state which and why).
+
+2. Closing slide: a short title tailored to the topic, a closing message that synthesizes the central idea, a thank-you appropriate for the audience, a space for a QR code labelled &quot;Bibliography and resources&quot;, and a short clickable link. The QR code leads to one public page, accessible without signing in, with all references in APA 7 (DOIs or direct links where available). No separate references slide. If the page does not exist yet, write &quot;URL to be provided&quot;; do not invent an address or a dummy QR code.
+
+3. Fidelity check: list every note line classified as CONTENT and the slide where it appears. Flag any CONTENT line that is missing, and any slide content that has no source in the notes and is not marked [ADDED].
+
+4. Close with: &quot;STAGE 2 COMPLETE – awaiting your approval.&quot; Then stop.
+
+STAGE 3 – PRODUCTION (only after I approve Stage 2)
+
+1. Produce the slides in the agreed tool or template. Leave clear space for the editable text box. Do not render text, logos, or a QR code inside generated images. Present the images slide by slide, so I can ask for individual ones to be regenerated. If you cannot generate images here, say so and deliver one final, self-contained prompt per slide instead.
+
+2. Final check against the approved outline: anything changed, added, or missing.
+
+3. Draft a short AI transparency statement: which tool was used, for which stages, and what the author checked and edited (including the transcription).</pre></section></div><div class="panel" id="v-accesibilitate" role="tabpanel"><header class="ph"><p class="eyebrow">Audit de accesibilitate</p><h1>Două variante de prompt, WCAG 2.2, nivel AA</h1></header><div class="subtabs" role="tablist"><button role="tab" data-sub="aud-pasi">Conversație în 3 pași (fără completări)</button><button role="tab" data-sub="aud-camp">Cu câmpuri de completat (un singur raport)</button></div><div class="sub" id="aud-pasi"><article class="solo"><h3 id="90edex-0">Cum se folosește</h3><p>Promptul organizează auditul de accesibilitate ca o conversație în trei pași: asistentul IA pune întâi întrebări, apoi face raportul pe slide-uri și, la final, vă întreabă ce doriți să rezolvați. IA propune remedierile; autorul decide ce aplică și testează rezultatul.</p><ol type="1">
+<li><p>Salvați prezentarea ca fișier .pptx. Din Google Slides: File › Download › Microsoft PowerPoint (.pptx).</p></li>
+<li><p>Deschideți un asistent IA care acceptă fișiere încărcate (de exemplu, Claude sau ChatGPT) și încărcați fișierul .pptx, nu un PDF sau capturi de ecran. Textul alternativ, ordinea de citire și limba textului se văd doar în fișierul .pptx.</p></li>
+<li><p>Copiați promptul de mai jos așa cum este: nu trebuie completat nimic. Asistentul vă întreabă ce are nevoie să știe.</p></li>
+<li><p>Răspundeți la întrebări. După raport, alegeți problemele pe care vreți să le rezolvați; asistentul vă dă pentru ele remedierea concretă și pașii din PowerPoint.</p></li>
+<li><p>Aplicați voi remedierile și verificați rezultatul (secțiunea „Ce rămâne în grija autorului”). Puteți reîncărca fișierul pentru o nouă verificare.</p></li>
+</ol><h3 id="90edex-1">Promptul</h3><p>Copiați tot textul din casetă, fără modificări: asistentul vă întreabă tot ce are nevoie să știe.</p><section class="prompt"><div class="bar"><div><h3>Promptul de audit în 3 pași</h3></div><button class="copy" data-t="p13">Copiază</button></div><pre id="p13" tabindex="0">Rol: Ești auditor de accesibilitate pentru prezentări didactice universitare. Lucrezi după WCAG 2.2, nivelul AA. Am încărcat o prezentare .pptx.
+
+Lucrăm în trei pași. Nu treci la pasul următor până nu îți răspund.
+
+PASUL 1 – ÎNTREBĂRI
+Înainte de audit, pune-mi într-un singur mesaj aceste întrebări, numerotate, și așteaptă răspunsurile:
+1. Doar dacă în discuție sunt mai multe fișiere: pe care îl analizezi? Cu un singur fișier, sari peste această întrebare. Dacă fișierul nu este .pptx (de exemplu, PDF sau imagini), spune-mi ce nu vei putea verifica.
+2. Ce slide-uri verifici: toate sau doar anumite slide-uri?
+3. În ce limbă este prezentarea? Există pasaje în altă limbă (citate, termeni, titluri de surse)?
+4. Cui se adresează prezentarea și cum va fi folosită: proiectată în sală, trimisă ca material sau ambele?
+5. Există nevoi cunoscute în grup (studenți nevăzători sau cu vedere slabă, surzi, cu dislexie, studenți Erasmus)?
+6. Ce mărime minimă a textului vrei ca reper pentru proiecție? (Dacă nu ai una, propune 18 pt.)
+Dacă nu răspund la o întrebare, folosește varianta cea mai prudentă și spune care este.
+
+PASUL 2 – AUDITUL
+Reguli de lucru:
+- Lucrează pe structura fișierului .pptx (obiectele, proprietățile și ordinea lor), nu doar pe aspectul vizual.
+- Dacă nu poți citi structura fișierului, spune explicit ce verificări nu poți face. Nu le estima și nu le inventa.
+- Orice valoare pe care o raportezi (culoare, raport de contrast, mărime de font) trebuie să provină din fișier. Dacă o deduci, marcheaz-o „estimat”.
+- Calculează contrastul cu formula WCAG, din codurile hex ale culorilor. Ține cont de fundalul moștenit din layout sau din master. Pentru text pe imagine sau pe degradeu, spune că trebuie măsurat cu Colour Contrast Analyser.
+- Ține cont de răspunsurile mele: de exemplu, dacă în grup sunt studenți nevăzători, textul alternativ și ordinea de citire au prioritate; dacă prezentarea e proiectată, mărimea textului și contrastul.
+- Nu modifica fișierul și nu rescrie conținutul slide-urilor.
+
+Ce verifici pe fiecare slide:
+1. Titlul: există, este în caseta de titlu (placeholder), este unic în prezentare (WCAG 2.4.2, 2.4.6).
+2. Imaginile: au text alternativ util? Distinge imaginile informative de cele decorative (WCAG 1.1.1).
+3. Formele fără text (fundaluri de carduri, linii, chenare): recomandă marcarea lor ca decorative.
+4. Textul din imagini: semnalează orice text care există doar ca imagine (WCAG 1.4.5).
+5. Ordinea de citire: listează ordinea actuală a obiectelor, compar-o cu ordinea logică. Atenție la coloane sau perechi de casete care se citesc separat (WCAG 1.3.2).
+6. Contrastul: fă un tabel cu textul, culoarea textului, culoarea fundalului, raportul, pragul și rezultatul. Praguri: 4,5:1 pentru text obișnuit; 3:1 pentru text mare (cel puțin 18 pt sau 14 pt îngroșat); 3:1 pentru elementele grafice care poartă informație (WCAG 1.4.3, 1.4.11).
+7. Culoarea: semnalează informația transmisă doar prin culoare (WCAG 1.4.1).
+8. Limba textului: compară limba marcată în fișier cu limba reală a textului (WCAG 3.1.1, 3.1.2).
+9. Linkurile: textul linkului spune unde duce, nu este un URL brut sau „aici” (WCAG 2.4.4).
+10. Mărimea textului: semnalează textul sub reperul ales la întrebarea 6. Precizează că aceasta este o recomandare de lizibilitate pentru proiecție, nu o cerință WCAG.
+11. Alte probleme: numere de slide scrise manual, trimiteri interne greșite („vezi slide-ul X”), diacritice lipsă sau cu sedilă (ş, ţ în loc de ș, ț), tabele fără rând de antet, video fără subtitrări, animații care ascund conținut.
+
+Formatul raportului:
+- Pentru fiecare slide, trei grupe: „De reparat” (încalcă WCAG 2.2 AA), „De îmbunătățit” (recomandări), „E în regulă”.
+- Numerotează fiecare problemă cu slide-ul și un număr (de exemplu, S9-1, S9-2), ca să le pot alege după cod.
+- Pentru fiecare problemă: ce este, unde este (obiectul și textul lui), criteriul WCAG.
+- La final: limitele auditului, adică ce nu ai putut verifica și trebuie testat de o persoană.
+
+PASUL 3 – CE MODIFICĂM
+La finalul raportului, întreabă-mă: „Ce probleme vrei să rezolvăm? Scrie codurile lor, «toate cele De reparat» sau «toate».” Apoi așteaptă răspunsul.
+Pentru problemele alese, propune remedierea concretă:
+- textul alternativ propus (cel mult 150 de caractere, doar pe baza a ceea ce se vede; spune când nu ești sigur ce reprezintă imaginea);
+- ordinea de citire corectă, obiect cu obiect;
+- codul hex al unei culori apropiate care atinge pragul de contrast;
+- limba de setat pentru fiecare casetă;
+- textul nou al linkului;
+- pașii exacți în PowerPoint și, unde diferă, în Google Slides.
+Nu modifica fișierul și nu produce o copie modificată: remedierile le aplic eu.</pre></section><h3 id="90edey-0">Ce rămâne în grija autorului</h3><p>Raportul IA este un diagnostic, nu o confirmare: regula rămâne „IA propune, autorul decide, Office exportă, testul confirmă”.</p><ul>
+<li><p><strong>Textul alternativ propus:</strong> verificați că descrie corect imaginea și scopul ei pe slide (valori, unități, legenda unui grafic).</p></li>
+<li><p><strong>Verificatorul din PowerPoint:</strong> Revizuire › Verificare accesibilitate (Review › Check Accessibility) confirmă titlurile, textul alternativ și ordinea de citire după reparații.</p></li>
+<li><p><strong>Contrastul pe imagini și degradeuri:</strong> se măsoară pe ecran cu Colour Contrast Analyser; IA nu poate calcula fiabil culoarea din spatele textului.</p></li>
+<li><p><strong>Testul cu cititorul de ecran:</strong> NVDA sau Naratorul din Windows (Ctrl + tasta Windows + Enter). Întrebarea de control: se înțelege informația fără să vezi slide-ul?</p></li>
+<li><p><strong>Exportul:</strong> PDF cu „Document structure tags for accessibility”, nu „Print to PDF”; verificat cu PAC.</p></li>
+</ul></article></div><div class="sub" id="aud-camp"><article class="solo"><p>19 nov. 2026 · Dana C</p><h3 id="76b8x-0">Cum se folosește</h3><p>Promptul cere asistentului IA un raport de accesibilitate pentru slide-urile alese, ordonat după gravitate. IA propune diagnosticul; autorul decide ce repară și testează rezultatul.</p><ol type="1">
+<li><blockquote>
+<p>Salvați prezentarea ca fișier .pptx. Din Google Slides: File › Download › Microsoft PowerPoint (.pptx).</p>
+</blockquote></li>
+<li><blockquote>
+<p>Deschideți un asistent IA care acceptă fișiere încărcate (de exemplu, Claude sau ChatGPT) și încărcați fișierul .pptx, nu un PDF sau capturi de ecran. Textul alternativ, ordinea de citire și limba textului se văd doar în fișierul .pptx.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Copiați promptul de mai jos și completați câmpurile dintre paranteze drepte: slide-urile de verificat și limba prezentării.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Citiți raportul și verificați fiecare constatare în PowerPoint înainte de a o repara (secțiunea „Ce rămâne în grija autorului”).</p>
+</blockquote></li>
+</ol><h3 id="76b8x-1">Promptul</h3><p>Copiați tot textul din casetă și completați câmpurile dintre paranteze drepte.</p><section class="prompt"><div class="bar"><div><h3>Promptul de audit cu câmpuri</h3></div><button class="copy" data-t="p14">Copiază</button></div><pre id="p14" tabindex="0">Rol: Ești auditor de accesibilitate pentru prezentări didactice universitare. Lucrezi după WCAG 2.2, nivelul AA.
+
+Context: Am încărcat fișierul .pptx [numele fișierului]. Verifică slide-urile [de exemplu: 9 și 42 / toate slide-urile]. Limba prezentării este [româna].
+
+Reguli de lucru:
+- Lucrează pe structura fișierului .pptx (obiectele, proprietățile și ordinea lor), nu doar pe aspectul vizual.
+- Dacă nu poți citi structura fișierului, spune explicit ce verificări nu poți face. Nu le estima și nu le inventa.
+- Orice valoare pe care o raportezi (culoare, raport de contrast, mărime de font) trebuie să provină din fișier. Dacă o deduci, marcheaz-o „estimat”.
+- Calculează contrastul cu formula WCAG, din codurile hex ale culorilor. Ține cont de fundalul moștenit din layout sau din master. Pentru text pe imagine sau pe degradeu, spune că trebuie măsurat cu Colour Contrast Analyser.
+- Nu modifica fișierul și nu rescrie conținutul slide-urilor.
+
+Ce verifici pe fiecare slide:
+1. Titlul: există, este în caseta de titlu (placeholder), este unic în prezentare (WCAG 2.4.2, 2.4.6).
+2. Imaginile: au text alternativ util? Distinge imaginile informative de cele decorative. Pentru cele informative fără descriere, propune un text alternativ de cel mult 150 de caractere, doar pe baza a ceea ce se vede. Spune când nu ești sigur ce reprezintă imaginea (WCAG 1.1.1).
+3. Formele fără text (fundaluri de carduri, linii, chenare): recomandă marcarea lor ca decorative.
+4. Textul din imagini: semnalează orice text care există doar ca imagine (WCAG 1.4.5).
+5. Ordinea de citire: listează ordinea actuală a obiectelor, compar-o cu ordinea logică și propune ordinea corectă. Atenție la coloane sau perechi de casete care se citesc separat (WCAG 1.3.2).
+6. Contrastul: fă un tabel cu textul, culoarea textului, culoarea fundalului, raportul, pragul și rezultatul. Praguri: 4,5:1 pentru text obișnuit; 3:1 pentru text mare (cel puțin 18 pt sau 14 pt îngroșat); 3:1 pentru elementele grafice care poartă informație (WCAG 1.4.3, 1.4.11).
+7. Culoarea: semnalează informația transmisă doar prin culoare (WCAG 1.4.1).
+8. Limba textului: compară limba marcată în fișier cu limba reală a textului. Semnalează textul românesc marcat ca engleză (WCAG 3.1.1, 3.1.2).
+9. Linkurile: textul linkului spune unde duce, nu este un URL brut sau „aici” (WCAG 2.4.4).
+10. Mărimea textului: semnalează textul sub [18] pt. Precizează că aceasta este o recomandare de lizibilitate pentru proiecție, nu o cerință WCAG.
+11. Alte probleme: numere de slide scrise manual, trimiteri interne greșite („vezi slide-ul X”), diacritice lipsă sau cu sedilă (ş, ţ în loc de ș, ț), tabele fără rând de antet, video fără subtitrări, animații care ascund conținut.
+
+Formatul răspunsului:
+- Pentru fiecare slide, trei grupe: „De reparat” (încalcă WCAG 2.2 AA), „De îmbunătățit” (recomandări), „E în regulă”.
+- Pentru fiecare constatare: ce este, unde este (obiectul și textul lui), criteriul WCAG, pașii de remediere în PowerPoint și, unde diferă, în Google Slides.
+- La final: limitele auditului, adică ce nu ai putut verifica și trebuie testat de o persoană.</pre></section><h3 id="76b8y-0">Ce rămâne în grija autorului</h3><p>Raportul IA este un diagnostic, nu o confirmare: regula rămâne „IA propune, autorul decide, Office exportă, testul confirmă”.</p><ul>
+<li><blockquote>
+<p><strong>Textul alternativ propus:</strong> verificați că descrie corect imaginea și scopul ei pe slide (valori, unități, legenda unui grafic).</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Verificatorul din PowerPoint:</strong> Revizuire › Verificare accesibilitate (Review › Check Accessibility) confirmă titlurile, textul alternativ și ordinea de citire după reparații.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Contrastul pe imagini și degradeuri:</strong> se măsoară pe ecran cu Colour Contrast Analyser; IA nu poate calcula fiabil culoarea din spatele textului.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Testul cu cititorul de ecran:</strong> NVDA sau Naratorul din Windows (Ctrl + tasta Windows + Enter). Întrebarea de control: se înțelege informația fără să vezi slide-ul?</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Exportul:</strong> PDF cu „Document structure tags for accessibility”, nu „Print to PDF”; verificat cu PAC.</p>
+</blockquote></li>
+</ul></article></div></div></main>
+<script>
+const $$=s=>[...document.querySelectorAll(s)];
+function tab(id){if(!document.getElementById('v-'+id))id='ghid';
+$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='v-'+id));
+$$('[data-tab]').forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on)})}
+function sub(id){const r=document.getElementById(id).closest('.panel');r.querySelectorAll('.sub').forEach(p=>p.classList.toggle('on',p.id===id));r.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===id))}
+if(innerWidth<=820)$$('.toc').forEach(d=>d.open=false);
+sub('sit-a');sub('aud-pasi');tab(location.hash.slice(1));
+addEventListener('hashchange',()=>tab(location.hash.slice(1)));
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.tab){try{history.replaceState(null,'','#'+d.tab)}catch(_){}tab(d.tab);const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,n.offsetTop)}
+if(d.sub)sub(d.sub);
+if(d.go)document.getElementById(d.go).scrollIntoView();
+if(d.t){const el=document.getElementById(d.t),t=el.textContent;let ok=false;
+try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(__){}a.remove()}
+b.dataset.l=b.dataset.l||b.textContent;
+if(ok){b.textContent='Copiat ✓';b.classList.add('ok')}else{el.hidden=false;getSelection().selectAllChildren(el);b.textContent='Selectat: apăsați Ctrl+C'}
+setTimeout(()=>{b.textContent=b.dataset.l;b.classList.remove('ok')},2500)}});
+</script></body></html>
