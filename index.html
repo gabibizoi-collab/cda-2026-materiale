@@ -152,8 +152,8 @@ main,header,footer{position:relative;z-index:1}
   <span class="when rv" style="--acc:var(--gold)">Film · 4 minute</span>
   <h2 class="rv" style="margin-top:10px">Fable</h2>
   <p class="rv">Un scurt-metraj realizat cu IA generativă, construit ca o fabulă cu personaje din basme. Este subtitrat în engleză, iar notele de subsol trimit la documentația publicată a modelelor de IA.</p>
-  <div class="screen rv"><video id="fable" controls preload="none" playsinline src="materiale/fable.mp4"></video></div>
-  <div class="acts rv" style="margin-top:18px;justify-content:center"><a class="btn" href="materiale/fable.mp4" download>Descarcă filmul (.mp4, 7 MB)</a></div>
+  <div class="screen rv"><video id="fable" controls preload="none" playsinline src="fable.mp4"></video></div>
+  <div class="acts rv" style="margin-top:18px;justify-content:center"><a class="btn" href="fable.mp4" download>Descarcă filmul (.mp4, 7 MB)</a></div>
   </div>
 </section>
 
@@ -217,7 +217,7 @@ dialog.view iframe{width:100%;height:calc(100% - 63px);border:0;background:#fff;
 <script>
 {
 const T = window.THUMBS || {};
-const M = 'materiale/';
+const M = '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- conținut ---------- */
